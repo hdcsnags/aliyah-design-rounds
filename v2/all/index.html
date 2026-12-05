@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah warm themes, side by side</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main class="wide">
+<a class="back" href="../">&larr; Warm themes</a>
+<h1>Warm and first versions, side by side</h1>
+<p class="lead">Each frame is a live design, shown at half size. Tap inside a frame to use it.</p>
+<div class="row">
+<div class="phone"><h2><a href="../a/">Design A, warm</a></h2><div class="fr"><iframe src="../a/" title="Design A, warm" loading="lazy"></iframe></div></div>
+<div class="phone"><h2><a href="../../a/">Design A, first version</a></h2><div class="fr"><iframe src="../../a/" title="Design A, first version" loading="lazy"></iframe></div></div>
+<div class="phone"><h2><a href="../b/">Design B, warm</a></h2><div class="fr"><iframe src="../b/" title="Design B, warm" loading="lazy"></iframe></div></div>
+<div class="phone"><h2><a href="../../b/">Design B, first version</a></h2><div class="fr"><iframe src="../../b/" title="Design B, first version" loading="lazy"></iframe></div></div>
+<div class="phone"><h2><a href="../c/">Design C, warm</a></h2><div class="fr"><iframe src="../c/" title="Design C, warm" loading="lazy"></iframe></div></div>
+<div class="phone"><h2><a href="../../c/">Design C, first version</a></h2><div class="fr"><iframe src="../../c/" title="Design C, first version" loading="lazy"></iframe></div></div>
+</div>
+</main>
+</body>
+</html>

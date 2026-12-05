@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design B warm theme: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; Warm themes</a>
+<h1>Design B, warm theme: the designer's notes</h1>
+<h1>Aliyah — theme repass</h1>
+<p><code>mockup.html</code> is replaced. Same 34 screens, same layouts, same features, same way through them. Only the theme changed.</p>
+<p>the founder's brief: warmer, "not pink but think in terms of pink", something that relaxes a parent at 3 am and doesn't feel like another business decision.</p>
+<h2>What was wrong with the old theme</h2>
+<p>It was deep teal on grey-cream with small capital-letter section labels and square-cornered blocks. That is the look of a bank or an accounting tool. The night theme was teal-black with a mint accent, which is cool light, the opposite of what a tired parent wants in a dark room.</p>
+<h2>The new theme in one line</h2>
+<p><strong>Day is lamplight, night is a nightlight.</strong> Every colour comes from the family next to pink (peach, apricot, blush, mulberry, cocoa) and none of them is pink.</p>
+<h2>Day: "Lamplight"</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Old</th>
+<th>New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page</td>
+<td>grey-cream <code>#F5F2EC</code></td>
+<td>peach-cream <code>#FAF0E6</code></td>
+</tr>
+<tr>
+<td>Cards</td>
+<td>pure white</td>
+<td>warm white <code>#FFFBF6</code></td>
+</tr>
+<tr>
+<td>Text</td>
+<td>green-black <code>#1B2321</code></td>
+<td>cocoa <code>#3A282B</code></td>
+</tr>
+<tr>
+<td>Buttons, selected chips, links</td>
+<td>teal <code>#1E4B45</code></td>
+<td>mulberry <code>#7B4458</code></td>
+</tr>
+<tr>
+<td>The big card on Today</td>
+<td>solid teal block</td>
+<td>peach-to-blush wash, cocoa text</td>
+</tr>
+<tr>
+<td>Info tags</td>
+<td>blue</td>
+<td>dusk violet</td>
+</tr>
+<tr>
+<td>"Fine" tags</td>
+<td>cool green</td>
+<td>sage</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Mulberry</strong> is the one strong colour. It is what you get when pink grows up: wine-plum, not candy.</li>
+<li><strong>The big status card</strong> on Today, Family and "While you were out" was the heaviest thing on screen. It is now a soft peach wash, the colour of a lamp through a shade.</li>
+<li><strong>No pure white and no pure black</strong> anywhere in the app.</li>
+</ul>
+<h2>Night: "Nightlight"</h2>
+<p>This is the 3 am screen, so it got the most care.</p>
+<ul>
+<li><strong>Background is cocoa-plum</strong> (<code>#171011</code>), not blue-black or green-black.</li>
+<li><strong>Text is candle-coloured</strong> (<code>#E6D3BE</code>), never white.</li>
+<li><strong>The accent is apricot</strong>, like one small lamp. The ＋ button has a faint glow and the Today card has a soft warm light in its corner.</li>
+<li><strong>Nothing is blue.</strong> The old blue tags and icons are a muted mauve at night.</li>
+<li><strong>Large filled areas are dimmed.</strong> Full-width buttons, selected chips and switches use a deeper apricot (<code>#C4906F</code>) than the text accent (<code>#E0AA84</code>), so a "Save" button is not a bright slab in a dark room.</li>
+<li><strong>Bright leftovers are toned down too:</strong> switch knobs, avatars, the formula tin picture and the printed visit summary.</li>
+<li><strong>Switching fades</strong> over about half a second instead of flashing.</li>
+</ul>
+<h2>Softer shapes and type (no layout change)</h2>
+<ul>
+<li><strong>Section labels</strong> were small tracked capitals ("COMING UP"). They are now quiet italic serif in sentence case ("Coming up"). This single change removes most of the dashboard feel.</li>
+<li><strong>Buttons, chips, tags and icon tiles are fully rounded.</strong> Cards went from 16 to 22 px corners.</li>
+<li><strong>Cards sit on a faint warm shadow</strong> in the day theme rather than relying on a hard outline.</li>
+<li><strong>The ＋ button is a circle.</strong></li>
+<li><strong>Text font asks for the phone's rounded system face first</strong> (San Francisco Rounded on an iPhone) and falls back to the normal system font elsewhere.</li>
+<li><strong>Welcome and the sitter's guest page</strong> have a soft peach glow behind the logo.</li>
+</ul>
+<p>Sizes, spacing, positions and every word of copy are as they were, with one exception: the Settings line describing night mode now reads "Night is one small lamp: dark, amber, nothing bright or blue."</p>
+<h2>What I deliberately kept</h2>
+<ul>
+<li><strong>Allergy and "never" warnings are still red.</strong> A warm palette puts red close to the brand colour, so the warning red is brighter and more orange than mulberry, the warning cards and tags gained a thin red outline, and they still carry the word and the icon. Safety colour is not the place to be soothing.</li>
+<li><strong>Amber for "worth a look" and "trying", green for "fine".</strong> Same meanings as before, warmer shades.</li>
+<li><strong>The mockup frame</strong> (top bar, screen list, All screens, Night, <code>?all</code>, <code>?night</code>) works the same. Its colours were warmed to match.</li>
+</ul>
+<h2>One bug fixed along the way</h2>
+<p>Initials inside some avatars were unreadable or pushed into a corner (Ruth's "R" and Dana's "D" in list rows on Family, Invite, Send and Emergency card). Two row styles were overriding the avatar's own. This existed in the previous version too. It is fixed.</p>
+<h2>What I checked</h2>
+<ul>
+<li><strong>Structure:</strong> 34 screens, no duplicate ids, every navigation target resolves, every icon exists, no undefined colour variables, no external URLs (the only <code>http</code> string is the SVG namespace in the script).</li>
+<li><strong>Nothing but theme moved:</strong> comparing the screen markup of old and new with colours masked, exactly one line differs, the Settings sentence above.</li>
+<li><strong>Click-through in headless Chrome, 18 steps, all pass, no script errors, zero network requests:</strong> opens on Today, hand over and back, ＋ sheet, feed tabs, each bottom tab, ticking a list item, sharing presets, all 34 screens via the dropdown, Night button, Settings night chip, All screens. Phone frame measured at 390×844.</li>
+<li><strong>Contrast:</strong> 24 text/background pairs in each theme computed by script. All are 4.5:1 or better (lowest is 4.62, red on its tint in day).</li>
+<li><strong>By eye:</strong> all 34 screens in day and all 34 in night, from screenshots.</li>
+</ul>
+<h2>What I did not check</h2>
+<ul>
+<li><strong>A real phone in a dark room.</strong> This is the test that matters for the 3 am claim, and a desktop screenshot cannot stand in for it. Night colours may want to go dimmer or warmer once seen on an OLED screen at low brightness.</li>
+<li><strong>Safari and Firefox.</strong> Chrome only. The red outline on warning cards uses <code>color-mix</code>, which older browsers (before 2023) ignore; the cards still render, without the outline.</li>
+<li><strong>The rounded font.</strong> It only appears on Apple devices; I worked on Windows and saw the fallback.</li>
+<li><strong>Colour-blind viewing and screen readers.</strong></li>
+<li><strong>Whether mulberry is "not pink" enough for the founder.</strong> That is his call. If it reads too rosy, the next step is to pull it toward cocoa-terracotta; the palette is twenty-odd variables at the top of the file, so it is a five-minute change.</li>
+</ul>
+<h2>Verdict</h2>
+<p><code>READY_TO_SHOW</code> (Q1, the theme).</p></main>
+</body>
+</html>

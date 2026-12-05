@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5e8d6">
+<title>Aliyah — Team Rivera</title>
+<style>
+:root{
+ color-scheme:light;
+ --bg:#f5e8d6;--paper:#faefdf;--ink:#49392f;--muted:#79614f;
+ --line:#dfccb4;--green:#825535;--soft:#eddbc1;--accent:#94502e;
+ --peach:#f2d1ad;--yellow:#eeddb2;--shadow:0 5px 18px #61402305;
+ --hero-start:#efd1ab;--hero-end:#e4b88e;--hero-ink:#493224;
+ --hero-muted:#67472f;--hero-pill:#ffffff42;--frame:#ead8c1;
+ --outside:#e6d2b8;--focus:#a46032;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--outside);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;color:inherit;border:0}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+svg{width:22px;height:22px;display:inline-block;vertical-align:middle;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.stage{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:80px;padding:32px}
+.exhibit{width:275px;align-self:center}
+.wordmark{font-family:Georgia,serif;font-size:39px;letter-spacing:-1.8px;font-weight:400;margin-bottom:42px}
+.wordmark small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:11px;letter-spacing:1.7px;text-transform:uppercase;display:block;font-weight:500;margin-top:12px;color:var(--muted)}
+.exhibit h1{font-size:43px;line-height:1.12;letter-spacing:-1.9px;font-weight:400;margin:0 0 24px}
+.exhibit p{font-size:16px;line-height:1.75;color:var(--muted)}
+.exhibit .caption{font-size:12px;border-top:1px solid var(--line);padding-top:22px;margin-top:34px;line-height:1.8}
+.phone{width:390px;height:844px;flex-shrink:0;background:var(--bg);position:relative;overflow:hidden;display:flex;flex-direction:column;border-radius:38px;border:7px solid var(--frame);box-shadow:0 28px 80px #6340261a,0 0 0 1px var(--line)}
+.status{height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:8px 23px 0;font-size:12px;font-weight:700}
+.status .system{display:flex;align-items:center;gap:6px}
+.status .system svg{width:14px;height:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:13px 20px 11px;min-height:66px;flex-shrink:0}
+.child-select{display:flex;align-items:center;text-align:left;gap:10px;background:transparent;padding:0;min-height:44px}
+.avatar{width:39px;height:39px;border-radius:15px;background:#e7c49e;color:#67442e;display:grid;place-items:center;font-size:15px;font-weight:650;flex-shrink:0}
+.avatar.small{width:34px;height:34px;border-radius:12px;font-size:12px}
+.avatar.sage{background:#dfd4b5;color:#5e573a}
+.avatar.blue{background:#dcd3bf;color:#5b5143}
+.avatar.rose{background:#ead0ac;color:#775039}
+.child-select strong{display:block;font-size:15px}
+.child-select small{display:block;color:var(--muted);font-size:10px;margin-top:3px;letter-spacing:.5px}
+.header-actions{display:flex;gap:7px}
+.icon-btn{background:var(--paper);border:1px solid var(--line);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.icon-btn.bare{background:transparent;border:0}
+main{flex:1;min-height:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;padding:9px 20px 25px}
+main::-webkit-scrollbar{display:none}
+.page-head{margin:7px 0 23px}
+.eyebrow{text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);font-size:10px;font-weight:700;margin:0 0 9px}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.1;font-weight:400;letter-spacing:-1px;margin-bottom:10px}
+h2{font-size:17px;font-weight:650;letter-spacing:-.3px;margin-bottom:13px}
+h3{font-size:15px;font-weight:650;margin-bottom:6px}
+p{line-height:1.5}
+.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.row{display:flex;gap:12px;align-items:center}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top{align-items:flex-start}
+.stack{display:flex;flex-direction:column;gap:12px}
+.section{margin-top:25px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card p:last-child{margin-bottom:0}
+.card.link{width:100%;text-align:left}
+.card.tint{background:var(--soft);border-color:transparent}
+.card.peach{background:var(--peach);border-color:transparent}
+.dark-card{background:linear-gradient(125deg,var(--hero-start),var(--hero-end));color:var(--hero-ink);border:0;position:relative;overflow:hidden}
+.dark-card .sub{color:var(--hero-muted)}
+.dark-card:after{content:"";position:absolute;width:160px;height:160px;border:1px solid #fff4df42;border-radius:50%;right:-82px;top:-40px;pointer-events:none;box-shadow:0 0 0 20px #fff4df0a,0 0 0 40px #fff4df08}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:650;background:var(--soft);color:var(--green);white-space:nowrap}
+.pill svg{width:12px;height:12px}
+.pill.peach{background:var(--peach);color:var(--accent)}
+.pill.light{background:var(--hero-pill);color:var(--hero-ink)}
+.pill.outline{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:12px 15px;border-radius:13px;font-weight:650;font-size:13px;background:var(--green);color:var(--paper);width:100%}
+.btn svg{width:18px;height:18px}
+.btn.secondary{background:var(--soft);color:var(--ink)}
+.btn.white{background:var(--paper);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:var(--peach);color:var(--accent)}
+.text-btn{background:transparent;padding:8px 0;color:var(--accent);font-size:12px;font-weight:650;min-height:36px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.stat{padding:13px 9px;background:var(--paper);border:1px solid var(--line);border-radius:16px;text-align:center}
+.stat svg{width:17px;height:17px;color:var(--accent);margin-bottom:8px}
+.stat strong{display:block;font-size:19px;letter-spacing:-.5px;font-weight:600}
+.stat small{color:var(--muted);font-size:10px;display:block;margin-top:4px}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.quick button{background:var(--paper);border:1px solid var(--line);border-radius:17px;min-height:78px;font-size:11px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px}
+.quick svg{color:var(--green)}
+.timeline{position:relative}
+.event{display:flex;align-items:flex-start;gap:12px;position:relative;padding:0 0 19px;width:100%;text-align:left;background:transparent}
+.event:not(:last-child):before{content:"";position:absolute;left:17px;top:35px;bottom:0;width:1px;background:var(--line)}
+.event .mark{width:35px;height:35px;background:var(--soft);border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.event .mark svg{width:17px;height:17px}
+.event .copy{padding-top:1px;flex:1}
+.event strong{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.event p{font-size:11px;color:var(--muted);margin:0;line-height:1.45}
+.event time{font-size:10px;color:var(--muted);padding-top:3px}
+.event .note{color:var(--ink);margin-top:6px}
+.nav{height:78px;flex-shrink:0;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 62px 1fr 1fr;padding:8px 9px 12px}
+.nav button{background:transparent;font-size:9px;color:var(--muted);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;border-radius:12px}
+.nav button.active{color:var(--green);font-weight:750;background:var(--soft)}
+.nav button.active svg{stroke-width:2.3}
+.nav .add{align-self:center;justify-self:center;background:var(--green);color:var(--paper);width:46px;height:46px;border-radius:16px;margin-top:-12px;box-shadow:0 5px 14px #71442518}
+.nav .add svg{width:23px;height:23px}
+.rule{height:1px;background:var(--line);margin:15px 0}
+.label{font-size:10px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;margin:0 0 6px;font-weight:650}
+.warning{border-left:3px solid var(--accent);background:var(--peach);padding:13px;border-radius:0 12px 12px 0;margin:12px 0}
+.warning p{font-size:12px;margin:5px 0 0}
+.bullet{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:6px}
+.guide-row{padding:13px 0;width:100%;background:transparent;text-align:left;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.guide-row:last-child{border-bottom:0;padding-bottom:0}
+.guide-row:first-child{padding-top:0}
+.guide-row .tile{display:grid;place-items:center;width:39px;height:43px;border-radius:12px;background:var(--soft);flex-shrink:0}
+.guide-row .tile svg{width:20px;height:20px}
+.guide-row .copy{flex:1}
+.guide-row strong{display:block;font-size:13px;margin-bottom:4px}
+.guide-row small{display:block;font-size:11px;color:var(--muted)}
+.chevron{color:var(--muted);width:16px;height:16px}
+.tabs{display:flex;gap:5px;background:var(--soft);border-radius:13px;padding:4px;margin:15px 0 21px}
+.tabs button{flex:1;min-height:36px;border-radius:9px;background:transparent;font-size:12px;color:var(--muted)}
+.tabs button.active{background:var(--paper);color:var(--ink);font-weight:650;box-shadow:0 2px 6px #64412608}
+.check-row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
+.check-row:last-child{border-bottom:0}
+.check{background:transparent;width:26px;height:26px;border-radius:9px;border:1.5px solid var(--muted);display:grid;place-items:center;flex-shrink:0}
+.check.done{background:var(--green);border-color:var(--green);color:var(--paper)}
+.check svg{width:16px;height:16px}
+.check-row.done strong{text-decoration:line-through;color:var(--muted)}
+.check-row strong{display:block;font-size:13px;margin-bottom:4px;font-weight:600}
+.check-row .copy{flex:1}
+.check-row small{display:block;font-size:10px;line-height:1.5;color:var(--muted)}
+.note-block{background:var(--yellow);border-radius:15px;padding:16px}
+.note-block p{font-family:Georgia,serif;font-size:17px;line-height:1.5;margin-bottom:10px}
+.person{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);text-align:left;width:100%;background:transparent}
+.person:last-child{border-bottom:0}
+.person strong{font-size:13px;display:block;margin-bottom:4px}
+.person small{font-size:11px;color:var(--muted)}
+.person .copy{flex:1}
+.back{display:flex;align-items:center;gap:5px;background:transparent;padding:0 0 16px;font-size:12px;color:var(--muted);min-height:36px}
+.back svg{width:16px;height:16px}
+.mini{font-size:10px;line-height:1.6;color:var(--muted)}
+.bar-chart{height:115px;display:flex;gap:11px;align-items:flex-end;margin:20px 0 12px}
+.bar-column{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:9px;color:var(--muted)}
+.bar-column .bar{width:100%;border-radius:6px 6px 3px 3px;background:var(--line);min-height:8px}
+.bar-column:last-child .bar{background:var(--green)}
+.bar-column b{font-size:10px;color:var(--ink)}
+.search{display:flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);padding:0 12px;border-radius:14px;margin-bottom:13px}
+.search svg{width:18px;color:var(--muted)}
+.search input{width:100%;border:0;background:transparent;min-height:47px;padding:0;outline:none;color:var(--ink)}
+.search:focus-within{outline:3px solid var(--focus);outline-offset:3px}
+.prompt{background:var(--soft);color:var(--ink);border-radius:25px;padding:11px 13px;font-size:11px;margin:0 4px 7px 0}
+.empty{padding:26px 15px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.memory-art{height:125px;display:grid;place-items:center;border-radius:14px;margin-bottom:15px;background:radial-gradient(ellipse at 50% 80%,var(--yellow),var(--peach));font-family:Georgia,serif;font-size:50px;color:var(--accent)}
+.memory-art svg{width:57px;height:57px;stroke-width:1}
+dialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(390px,100vw);max-width:100vw;max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:26px 26px 0 0;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 -15px 80px #37271b25}
+dialog::backdrop{background:#30241c70;backdrop-filter:blur(3px)}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;padding:19px 20px 7px;position:sticky;top:0;background:var(--bg);z-index:2}
+.sheet-head h2{margin:0;font-size:18px}
+.sheet-body{padding:12px 22px 28px}
+.sheet-body h1{font-size:29px}
+.sheet-body .icon-btn{width:36px;height:36px}
+.field{margin:0 0 16px}
+.field label{display:block;font-weight:650;font-size:12px;margin-bottom:8px}
+input:not([type=checkbox]),textarea,select{width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px;min-height:45px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+textarea{min-height:91px;resize:vertical;line-height:1.5}
+input[type=checkbox]{accent-color:var(--green);width:18px;height:18px}
+.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.permissions .field{display:grid;grid-template-columns:1fr 137px;align-items:center;gap:10px;margin:12px 0}
+.permissions label{margin:0}
+.permissions select{font-size:11px;padding:10px 7px}
+.toast{position:absolute;bottom:90px;left:20px;right:20px;padding:13px 16px;background:var(--ink);color:var(--bg);border-radius:13px;font-size:12px;line-height:1.5;box-shadow:0 4px 24px #432c202b;z-index:5;pointer-events:none}
+.toast:empty{display:none}
+.preview-label{background:var(--yellow);padding:11px;border-radius:12px;font-size:11px;line-height:1.6;margin-bottom:17px}
+.access-children{display:flex;gap:18px;margin-bottom:19px}
+.access-children label{display:flex;align-items:center;gap:7px;font-size:12px;min-height:36px}
+.error{color:var(--accent);font-size:12px;margin:0 0 12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body.dark{
+ color-scheme:dark;--bg:#251e1a;--paper:#302720;--ink:#f1dfc6;--muted:#c2ab90;
+ --line:#574536;--green:#e0b17d;--soft:#423225;--accent:#efbd89;
+ --peach:#503929;--yellow:#493d26;--shadow:none;
+ --hero-start:#493423;--hero-end:#3b2b20;--hero-ink:#f1dfc6;
+ --hero-muted:#d8ba96;--hero-pill:#f3d5aa12;--frame:#3b2e24;
+ --outside:#1c1714;--focus:#efbd89;
+}
+body.dark .btn:not(.secondary):not(.white):not(.ghost):not(.danger),
+body.dark .nav .add,body.dark .check.done{color:#251e1a}
+body.dark .avatar{background:#62452f;color:#f0d1ab}
+body.dark .avatar.sage{background:#48432f;color:#e0d4ae}
+body.dark .avatar.blue{background:#484034;color:#e2d2b8}
+body.dark .avatar.rose{background:#61452f;color:#efd0aa}
+@media(min-width:760px){dialog{top:50%;bottom:auto;transform:translateY(-50%);max-height:740px;border-radius:25px}}
+@media(max-width:760px){
+ .stage{padding:0;min-height:100dvh}.exhibit{display:none}
+ .phone{width:390px;max-width:100vw;height:100dvh;max-height:844px;border:0;border-radius:0;box-shadow:none}
+ .status{padding-top:max(8px,env(safe-area-inset-top))}
+ .nav{padding-bottom:max(12px,env(safe-area-inset-bottom));height:calc(66px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+ main>*{animation:enter .2s ease-out}
+ @keyframes enter{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+<aside class="exhibit">
+ <div class="wordmark">aliyah<span style="color:var(--accent)">.</span><small>A little more together</small></div>
+ <h1>Care is better<br>when it’s shared.</h1>
+ <p>A familiar place for the little details.<br>The right bottle. The bedtime song.<br>What the next person needs to know.</p>
+ <div class="caption">INTERACTIVE APP PREVIEW<br>Team Rivera · Friday, December 4<br>Sample records · changes stay in this browser</div>
+</aside>
+<div class="phone" aria-label="Aliyah app prototype">
+ <div class="status" aria-hidden="true">
+  <span>6:20</span>
+  <span class="system">
+   <svg viewBox="0 0 24 24"><path d="M4 18v-3m5 3v-6m5 6V9m5 9V6"/></svg>
+   <svg viewBox="0 0 24 24"><path d="M3 9c5-5 13-5 18 0M6 12c3-3 9-3 12 0m-9 3c2-2 4-2 6 0m-3 3h0"/></svg>
+   <svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4M5 10h12v4H5z"/></svg>
+  </span>
+ </div>
+ <header class="topbar">
+  <button class="child-select" onclick="childPicker()" aria-label="Switch child">
+   <span class="avatar" id="childAvatar">MR</span>
+   <span><strong id="childName">Maya Rivera</strong><small>TEAM RIVERA <span aria-hidden="true">⌄</span></small></span>
+  </button>
+  <div class="header-actions">
+   <button class="icon-btn" id="appearanceButton" onclick="state.dark=!state.dark;save();render()" aria-label="Use evening appearance" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>
+   </button>
+   <button class="icon-btn" onclick="go('find')" aria-label="Find in family records" id="searchButton"></button>
+  </div>
+ </header>
+ <main id="main" tabindex="-1"></main>
+ <nav class="nav" aria-label="Main navigation" id="nav"></nav>
+ <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <div class="sheet-head"><h2 id="sheetTitle"></h2><button class="icon-btn bare" onclick="closeSheet()" aria-label="Close" id="closeButton"></button></div>
+ <div class="sheet-body" id="sheetBody"></div>
+</dialog>
+<script>
+"use strict";
+const paths={
+ home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+ book:'M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1m0-15c3-2 6-2 9-1v15c-3-1-6-1-9 1V5Z',
+ calendar:'M7 3v4m10-4v4M3 10h18M5 5h14a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2Zm3 9h1m6 0h1m-8 3h1',
+ people:'M16 21v-2c0-3-2-5-5-5H8c-3 0-5 2-5 5v2M17 4a4 4 0 0 1 0 8m3 3c2 1 3 3 3 6M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+ plus:'M12 5v14M5 12h14',
+ search:'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',
+ close:'m6 6 12 12M6 18 18 6',
+ arrow:'m9 5 7 7-7 7',
+ back:'m15 5-7 7 7 7',
+ bottle:'m9 3 6 0v4l2 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10l2-3V3Zm0 4h6m-5 6h3m-3 4h3',
+ moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',
+ diaper:'M4 6h16l1 5-5 10H8L3 11l1-5Zm0 5h5l3 3 3-3h6M9 6v3m6-3v3',
+ note:'M5 3h14v18H5V3Zm4 5h6m-6 4h6m-6 4h3',
+ check:'m5 12 4 4L19 6',
+ shield:'m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Zm-4 9 3 3 5-6',
+ bag:'M5 7h14l2 14H3L5 7Zm3 0V6a4 4 0 0 1 8 0v1',
+ heart:'M12 20 4 12C-2 5 7 0 12 7c5-7 14-2 8 5l-8 8Z',
+ clock:'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+ leaf:'M20 3C9 2 2 8 5 15c4 7 14 3 15-12ZM4 21 15 10',
+ phone:'m5 3 4 4-2 3a15 15 0 0 0 7 7l3-2 4 4c-3 7-13 0-16-4C2 11 0 6 5 3Z',
+ chart:'M4 20V4m0 16h17M8 16v-5m5 5V7m5 9v-8',
+ star:'m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6Z',
+ settings:'M4 7h16M4 17h16M8 4v6m8 4v6',
+ lock:'M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5V10Zm7 5v2',
+ hand:'M4 16h4l4-4c2-2 4 0 2 2l-2 2h5l3-2c2-1 3 1 1 3l-5 4H8l-4-5ZM3 14v8',
+ export:'M12 3v12m-4-8 4-4 4 4M4 14v7h16v-7',
+ edit:'m14 5 5 5M4 20l5-1L21 7l-5-5L4 14v6Z',
+ sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z'
+};
+function icon(name,cls=''){return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]||paths.note}"/></svg>`}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+const e=escapeHTML;
+function can(member,area,write=false){return member.access[area]==='edit'||(!write&&member.access[area]==='view')}
+function addShopping(list,name){const clean=name.trim();if(!clean)return false;list.push({id:'s'+Date.now(),name:clean,detail:'Added by you · substitutions: ask first',done:false});return true}
+function recordEvent(kid,kind,detail,time,note){if(!detail.trim()||!time)return false;kid.events.unshift({id:'e'+Date.now(),kind,detail:detail.trim(),time,note:note.trim(),by:'You'});kid.events.sort((a,b)=>b.time.localeCompare(a.time));return true}
+const initial={
+ version:1,child:'maya',dark:false,carer:'Ella',handoff:false,nap:null,
+ handoffNote:'Her striped sleep sack is on the chair. If she wakes, try the little humming song before picking her up. We’ll be home by 9:30.',
+ privateNote:'I could use a quiet evening. No visitors tonight, please. — Ella',
+ kids:{
+  maya:{name:'Maya',full:'Maya Rivera',age:'8 months',initials:'MR',guideVersion:3,
+   guide:'Offer her usual bottle from the blue supply bin. The current tin is Little Field Original. Read and follow the instructions on that tin. We keep a spare, unopened tin on the pantry’s middle shelf.',
+   history:[
+    {version:3,by:'Ella',date:'Today · 4:10 PM',text:'Changed the current tin to Little Field Original. Spare is on the pantry’s middle shelf.'},
+    {version:2,by:'Daniel',date:'Nov 28 · 8:40 AM',text:'Moved bottle supplies into the blue bin.'}
+   ],
+   events:[
+    {id:'m1',kind:'Meal',detail:'Dinner · sweet potato & lentils',time:'18:05',note:'Ate a few spoonfuls. Reached for more sweet potato.',by:'Ella'},
+    {id:'m2',kind:'Diaper',detail:'Wet diaper',time:'17:40',note:'',by:'Daniel'},
+    {id:'m3',kind:'Feed',detail:'Bottle · 150 ml',time:'16:45',note:'Little Field Original. Finished the bottle.',by:'Daniel'},
+    {id:'m4',kind:'Sleep',detail:'Nap · 55 min',time:'14:10',note:'Woke at 3:05 PM. Settled with humming.',by:'Ella'},
+    {id:'m5',kind:'Meal',detail:'Lunch · avocado & rice',time:'13:00',note:'',by:'Ella'},
+    {id:'m6',kind:'Diaper',detail:'Wet & dirty diaper',time:'12:15',note:'',by:'Ella'},
+    {id:'m7',kind:'Feed',detail:'Bottle · 150 ml',time:'11:15',note:'',by:'Ella'},
+    {id:'m8',kind:'Sleep',detail:'Nap · 45 min',time:'09:45',note:'Woke at 10:30 AM.',by:'Ella'},
+    {id:'m9',kind:'Meal',detail:'Breakfast · oat cereal & banana',time:'09:00',note:'',by:'Daniel'},
+    {id:'m10',kind:'Diaper',detail:'Wet diaper',time:'07:30',note:'',by:'Daniel'},
+    {id:'m11',kind:'Feed',detail:'Nursing · 12 min',time:'07:00',note:'',by:'Ella'}
+   ],
+   memories:[{id:'mm1',title:'A very determined little wave',date:'December 2, 2026',text:'She waved at Rosa through the window, then kept waving at the curtains. We all waved back.'}]
+  },
+  leo:{name:'Leo',full:'Leo Rivera',age:'3 years',initials:'LR',guideVersion:1,
+   guide:'Leo uses the green cup at meals. He likes to pour his own water with a little help. His spare clothes are in the bottom hallway drawer.',
+   history:[{version:1,by:'Daniel',date:'Dec 1 · 9:00 AM',text:'Added Leo’s cup and spare-clothes location.'}],
+   events:[
+    {id:'l1',kind:'Meal',detail:'Dinner · pasta & peas',time:'18:00',note:'Helped set the table.',by:'Ella'},
+    {id:'l2',kind:'Note',detail:'A quiet afternoon',time:'16:00',note:'Built a train station. Asked to save it for tomorrow.',by:'Daniel'},
+    {id:'l3',kind:'Sleep',detail:'Quiet rest · 30 min',time:'13:15',note:'Read two books; did not sleep.',by:'Daniel'}
+   ],
+   memories:[{id:'lm1',title:'The longest train in the world',date:'December 3, 2026',text:'“It goes all the way to Grandma’s house.” Every block we own is now a train track.'}]
+  }
+ },
+ shopping:[
+  {id:'s1',name:'Little Field Original · infant formula',detail:'1 tin · same product only · for Maya',done:false},
+  {id:'s2',name:'Pampers Pure · size 3',detail:'1 pack · ask before substituting · for Maya',done:false},
+  {id:'s3',name:'Ripe pears',detail:'4 · any variety · Daniel is picking up',done:false},
+  {id:'s4',name:'Oat cereal · plain',detail:'1 box · check current food restrictions',done:true}
+ ],
+ tasks:[
+  {id:'t1',title:'Wash & air-dry bottles',owner:'Daniel',time:'Tonight',done:false},
+  {id:'t2',title:'Pack spare clothes for Saturday',owner:'Ella',time:'Tomorrow',done:false},
+  {id:'t3',title:'Put sleep sack by the cot',owner:'Ella',time:'Tonight',done:true}
+ ],
+ routine:[
+  {time:'18:45',title:'Bath & a quiet room',detail:'Maya · warm towel in the bathroom'},
+  {time:'19:00',title:'Bottle, book, humming song',detail:'Maya · follow her cues; the time can move'},
+  {time:'19:15',title:'Bedtime routine',detail:'Maya · striped sleep sack is ready'},
+  {time:'19:45',title:'Leo chooses two books',detail:'Leo · green pyjamas in his drawer'}
+ ],
+ members:[
+  {id:'ella',name:'Ella Rivera',role:'Parent · family owner',initials:'ER',color:'rose',children:['maya','leo'],expires:'Ongoing',access:{guide:'edit',logs:'edit',shopping:'edit',memories:'edit',private:'edit'}},
+  {id:'daniel',name:'Daniel Rivera',role:'Parent',initials:'DR',color:'blue',children:['maya','leo'],expires:'Ongoing',access:{guide:'edit',logs:'edit',shopping:'edit',memories:'edit',private:'edit'}},
+  {id:'rosa',name:'Rosa Rivera',role:'Grandma · caregiver',initials:'RR',color:'sage',children:['maya'],expires:'Tonight · 10:00 PM',access:{guide:'view',logs:'edit',shopping:'edit',memories:'none',private:'none'}}
+ ]
+};
+let state;
+try{const saved=JSON.parse(localStorage.getItem('aliyah-rivera-v1'));state=saved&&saved.version===1?saved:structuredClone(initial)}catch(_){state=structuredClone(initial)}
+let page='today',planTab='routine',toastTimer,previousFocus;
+const main=document.getElementById('main'),sheet=document.getElementById('sheet');
+function c(){return state.kids[state.child]}
+function save(){try{localStorage.setItem('aliyah-rivera-v1',JSON.stringify(state))}catch(_){toast('Browser storage is unavailable. Changes last for this visit.')}document.body.classList.toggle('dark',state.dark)}
+function toast(message){clearTimeout(toastTimer);document.getElementById('toast').textContent=message;toastTimer=setTimeout(()=>document.getElementById('toast').textContent='',4200)}
+function time(t){let [h,m]=t.split(':').map(Number);return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`}
+function kindIcon(kind){return ({Feed:'bottle',Meal:'leaf',Sleep:'moon',Diaper:'diaper',Note:'note',Growth:'chart',Milestone:'star'})[kind]||'note'}
+function head(kicker,title,sub=''){return `<div class="page-head"><p class="eyebrow">${kicker}</p><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div>`}
+function back(label='Today',target='today'){return `<button class="back" onclick="go('${target}')">${icon('back')}${label}</button>`}
+function rowButton(symbol,title,desc,action){return `<button class="guide-row" onclick="${action}"><span class="tile">${icon(symbol)}</span><span class="copy"><strong>${title}</strong><small>${desc}</small></span>${icon('arrow','chevron')}</button>`}
+function eventHTML(ev){return `<button class="event" onclick="eventDetail('${ev.id}')"><span class="mark">${icon(kindIcon(ev.kind))}</span><span class="copy"><strong>${e(ev.detail)}</strong><p>${e(ev.by)}${ev.edited?' · edited':''}</p>${ev.note?`<p class="note">${e(ev.note)}</p>`:''}</span><time>${time(ev.time)}</time></button>`}
+function go(next){page=next;render();main.scrollTop=0}
+function render(){
+ document.getElementById('childName').textContent=c().full;
+ document.getElementById('childAvatar').textContent=c().initials;
+ const views={today:todayView,timeline:timelineView,guide:guideView,plan:planView,family:familyView,handoff:handoffView,summary:summaryView,find:findView,memories:memoriesView,settings:settingsView,food:foodView,contacts:contactsView,welcome:welcomeView};
+ main.innerHTML=(views[page]||todayView)();
+ const group=({timeline:'today',handoff:'today',summary:'today',find:'today',food:'guide',contacts:'guide',memories:'family',settings:'family',welcome:'family'})[page]||page;
+ document.getElementById('nav').innerHTML=[
+  ['today','home','Today'],['guide','book','Guide'],['add','plus','Log'],['plan','calendar','Plan'],['family','people','Family']
+ ].map(([id,symbol,label])=>`<button class="${id==='add'?'add':group===id?'active':''}" ${group===id?'aria-current="page"':''} aria-label="${id==='add'?'Log care':label}" onclick="${id==='add'?'logPicker()':`go('${id}')`}">${icon(symbol)}${id==='add'?'':label}</button>`).join('');
+ document.body.classList.toggle('dark',state.dark);
+ const appearance=document.getElementById('appearanceButton');
+ appearance.setAttribute('aria-pressed',String(state.dark));
+ appearance.setAttribute('aria-label',state.dark?'Use daytime appearance':'Use evening appearance');
+ appearance.innerHTML=icon(state.dark?'sun':'moon');
+ document.querySelector('meta[name="theme-color"]').setAttribute('content',state.dark?'#251e1a':'#f5e8d6');
+}
+function todayView(){
+ const events=c().events, feeds=events.filter(x=>x.kind==='Feed'||x.kind==='Meal').length,diapers=events.filter(x=>x.kind==='Diaper').length;
+ const minutes=events.filter(x=>x.kind==='Sleep'&&!x.detail.startsWith('Quiet')).reduce((sum,x)=>sum+(Number((x.detail.match(/(\d+) min/)||[])[1])||0),0);
+ const sleeping=state.nap&&state.nap.child===state.child;
+ return head('Friday, December 4','A little more together.',`${c().name} · ${c().age} <span style="margin:0 5px">·</span> ${icon('check')} Saved on this device`)+
+ `<div class="between" style="margin-bottom:16px"><span class="row" style="gap:7px"><span class="avatar small sage">${state.carer==='Rosa'?'RR':'ER'}</span><span class="sub"><strong style="color:var(--ink)">${e(state.carer)}</strong> is caring now</span></span><button class="text-btn" onclick="go('handoff')">Handoff ${icon('arrow','chevron')}</button></div>`+
+ (sleeping?`<div class="card dark-card"><div class="between"><h3 style="margin:0">${icon('moon')} ${c().name} is sleeping</h3><span class="pill light" id="napElapsed">Timer running</span></div><p class="sub" style="margin:12px 0">Started at ${time(state.nap.time)} · by you</p><button class="btn white" onclick="stopNap()">End sleep & save</button></div>`:'')+
+ `<div class="card dark-card"><div class="between"><span class="pill light">${icon('hand')} A smooth change of hands</span><span style="font-size:10px;color:var(--hero-muted)">6:30 PM</span></div><h2 style="font-family:Georgia,serif;font-size:25px;line-height:1.15;font-weight:400;margin:15px 0 9px">${state.handoff?'You’re on the same page.':'Rosa’s coming over.'}</h2><p class="sub" style="margin-bottom:16px">${state.handoff?'Rosa reviewed the handoff. Ella’s return time is 9:30 PM.':'The evening plan, what changed, and the little things that help.'}</p><button class="btn white" onclick="go('handoff')">${state.handoff?'View acknowledged handoff':'Get the handoff ready'}${icon('arrow')}</button></div>`+
+ `<div class="stats"><div class="stat">${icon('bottle')}<strong>${feeds}</strong><small>feeds recorded</small></div><div class="stat">${icon('moon')}<strong>${Math.floor(minutes/60)}h ${minutes%60}m</strong><small>sleep recorded</small></div><div class="stat">${icon('diaper')}<strong>${diapers}</strong><small>diapers recorded</small></div></div>`+
+ `<div class="quick"><button onclick="logForm('Feed')">${icon('bottle')}Feed</button><button onclick="sleepOptions()">${icon('moon')}Sleep</button><button onclick="logForm('Diaper')">${icon('diaper')}Diaper</button><button onclick="logForm('Note')">${icon('note')}Note</button></div>`+
+ `<section class="section"><div class="between"><h2 style="margin:0">The day so far</h2><button class="text-btn" onclick="go('timeline')">See all ${icon('arrow','chevron')}</button></div><div class="timeline" style="margin-top:16px">${events.slice(0,3).map(eventHTML).join('')}</div></section>`+
+ `<button class="card tint link between" onclick="go('summary')"><span><h3 style="margin-bottom:5px">A little perspective</h3><span class="sub">Look back at the week’s records.</span></span>${icon('chart')}</button>`;
+}
+function timelineView(){return back()+head('Daily record',`${c().name}’s day`,'Friday, December 4 · Entries show when care happened.')+`<button class="btn secondary" style="margin-bottom:24px" onclick="logPicker()">${icon('plus')}Add an entry</button><div class="timeline">${c().events.map(eventHTML).join('')||'<p class="empty">No entries yet. Start with whatever helps your family.</p>'}</div><p class="mini">A missing entry means care was not recorded. It does not mean it did not happen.</p>`}
+function guideView(){return head('Care guide','The little things,<br>all in one place.','Current instructions from your family. Ready for the next pair of hands.')+
+ `<button class="card peach link" onclick="go('food')"><div class="between"><span class="pill peach">${icon('shield')} ${state.child==='maya'?'Important for Maya':'Food & preferences'}</span>${icon('arrow','chevron')}</div><h3 style="margin:13px 0 6px">${state.child==='maya'?'Egg allergy · family-recorded care instruction':'A little independence at mealtimes'}</h3><p class="sub">${state.child==='maya'?'Ella recorded a clinician-confirmed egg allergy. Read the current family note before offering food.':'Green cup, small pours, and room to try things himself.'}</p></button>`+
+ `<div class="card"><div class="between"><span class="label">Current feeding setup</span><span class="pill outline">v${c().guideVersion}</span></div><h2 style="font-family:Georgia,serif;font-weight:400;font-size:23px;margin-top:8px">${state.child==='maya'?'The blue bin is the one.':'The green cup is his.'}</h2><p style="font-size:13px;line-height:1.65">${e(c().guide)}</p><div class="between"><span class="mini">${e(c().history[0].by)} · ${e(c().history[0].date)}</span><button class="text-btn" onclick="editGuide()">${icon('edit')} Edit</button></div><div class="rule"></div><div class="between"><button class="text-btn" onclick="guideHistory()">Version history</button>${state.child==='maya'?`<button class="text-btn" onclick="addCurrentProduct()">${icon('bag')} Running low</button>`:''}</div></div>`+
+ `<div class="card">${rowButton('moon','Settling & bedtime','The family routine, with room to flex',"routineDetail()")}${rowButton('leaf','Foods & observations','What we use, what we noticed',"go('food')")}${rowButton('phone','People to call','Parents, clinician & emergency details',"go('contacts')")}</div>`+
+ `<button class="card tint link between" onclick="go('find')"><span><h3>Can’t remember where?</h3><span class="sub">Ask Aliyah to find it in your records.</span></span>${icon('search')}</button>`}
+function planView(){
+ return head('A shared plan','Less to keep<br>in your head.','Family routines, the next appointment, and the things to pick up.')+
+ `<div class="tabs" role="group" aria-label="Plan sections">${[['routine','Routine'],['shopping','Shopping'],['tasks','To do']].map(([id,label])=>`<button class="${planTab===id?'active':''}" aria-pressed="${planTab===id}" onclick="planTab='${id}';render()">${label}${id==='shopping'?` · ${state.shopping.filter(x=>!x.done).length}`:''}</button>`).join('')}</div>`+
+ (planTab==='routine'?`<div class="between"><h2 style="margin:0">This evening</h2><button class="text-btn" onclick="addRoutine()">Add a time</button></div><p class="mini" style="margin:8px 0 18px">Set by your family · a rhythm, not a prediction</p><div class="timeline">${state.routine.map((r,i)=>`<button class="event" onclick="routineEntry(${i})"><span class="mark">${icon(i===0?'sun':'moon')}</span><span class="copy"><strong>${e(r.title)}</strong><p>${e(r.detail)}</p></span><time>${time(r.time)}</time></button>`).join('')}</div><div class="card tint"><span class="label">Coming up · Tuesday, December 8</span><h3 style="margin-top:9px">Maya’s well-child visit</h3><p class="sub">10:00 AM · Riverbend Pediatrics<br>Daniel is taking her.</p><button class="text-btn" onclick="appointment()">Questions for the visit ${icon('arrow','chevron')}</button></div><p class="mini">In the full app, each person can choose which routine reminders they receive.</p>`:
+ planTab==='shopping'?`<div class="between"><h2 style="margin:0">For the family</h2><span class="pill">${icon('people')} Shared</span></div><div class="card" style="margin-top:13px">${state.shopping.map(s=>`<div class="check-row ${s.done?'done':''}"><button class="check ${s.done?'done':''}" onclick="toggleShopping('${s.id}')" aria-label="${s.done?'Uncheck':'Mark purchased'} ${e(s.name)}" aria-pressed="${s.done}">${s.done?icon('check'):''}</button><div class="copy"><strong>${e(s.name)}</strong><small>${e(s.detail)}</small></div></div>`).join('')}</div><button class="btn" onclick="shoppingForm()">${icon('plus')}Add to shopping</button><p class="mini" style="margin-top:14px">Exact product details travel with the list. If you’re unsure about a replacement, ask the family first.</p>`:
+ `<div class="card">${state.tasks.map(t=>`<div class="check-row ${t.done?'done':''}"><button class="check ${t.done?'done':''}" onclick="toggleTask('${t.id}')" aria-label="${t.done?'Reopen':'Complete'} ${e(t.title)}" aria-pressed="${t.done}">${t.done?icon('check'):''}</button><div class="copy"><strong>${e(t.title)}</strong><small>${e(t.owner)} · ${e(t.time)}</small></div></div>`).join('')}</div><button class="btn" onclick="taskForm()">${icon('plus')}Add a task</button>`);
+}
+function familyView(){return head('Team Rivera','Your people.<br>Your boundaries.','A private circle for the people you trust with care.')+
+ `<div class="card"><div class="between"><h2 style="margin:0">The care circle</h2><span class="pill">${icon('lock')} Private</span></div>${state.members.map(m=>`<button class="person" onclick="memberDetail('${m.id}')"><span class="avatar ${m.color}">${e(m.initials)}</span><span class="copy"><strong>${e(m.name)}</strong><small>${e(m.role)}</small></span>${icon('arrow','chevron')}</button>`).join('')}<button class="btn secondary" style="margin-top:15px" onclick="inviteForm()">${icon('plus')}Invite someone</button></div>`+
+ `<div class="card">${rowButton('heart','The growing-up bits','Milestones & little memories',"go('memories')")}${rowButton('lock','Parent notes','Only Ella & Daniel can see these by default',"privateNote()")}${rowButton('settings','Family settings','Appearance, data & this prototype',"go('settings')")}</div>`+
+ `<div class="note-block"><p>“She waved at Rosa through the window, then kept waving at the curtains.”</p><button class="text-btn" onclick="go('memories')">Keep the little things ${icon('arrow','chevron')}</button></div>`}
+function handoffView(){
+ const lastBottle=c().events.find(x=>x.kind==='Feed'),lastDiaper=c().events.find(x=>x.kind==='Diaper'),lastSleep=c().events.find(x=>x.kind==='Sleep');
+ return back()+head('Tonight · 6:30–9:30 PM',state.handoff?'All on the same page.':'A good place<br>to take over.',`Ella → Rosa · ${c().name}’s care`)+
+ `<div class="card tint"><div class="between"><h3>At a glance</h3><span class="pill">${icon('clock')} 6:20 PM snapshot</span></div>${[[lastBottle,'bottle','No milk feed recorded'],[lastDiaper,'diaper','No diaper recorded'],[lastSleep,'moon','No sleep recorded']].map(([ev,symbol,fallback])=>`<div class="row" style="margin-top:13px">${icon(symbol)}<div><strong style="font-size:13px">${ev?e(ev.detail):fallback}</strong><p class="sub">${ev?`${time(ev.time)} · ${e(ev.by)}`:'Check with the outgoing caregiver.'}</p></div></div>`).join('')}</div>`+
+ `${state.child==='maya'?`<div class="warning"><span class="label" style="color:var(--accent)">Changed today · 4:10 PM</span><h3 style="margin-top:7px">Check the current bottle setup</h3><p>${e(c().guide)}</p><button class="text-btn" onclick="go('guide')">Open current guide ${icon('arrow','chevron')}</button></div>`:''}`+
+ `<div class="note-block" style="margin-top:18px"><span class="label">From Ella</span><p style="margin-top:9px">${e(state.handoffNote)}</p><button class="text-btn" onclick="editHandoff()">Edit the handoff note</button></div>`+
+ `<section class="section"><h2>Next in the family plan</h2><div class="card"><h3>${state.child==='maya'?'6:45 PM · Start winding down':'7:45 PM · Choose two books'}</h3><p class="sub">${state.child==='maya'?'Bath, bottle, book, and her humming song. Follow her cues if the timing shifts.':'Leo chooses the books. Green pyjamas are in his drawer.'}</p></div></section>`+
+ `<button class="btn ghost" onclick="previewMember('rosa')">${icon('shield')}Review what Rosa can see</button>`+
+ (state.handoff?`<div class="card tint" style="margin-top:12px"><h3>${icon('check')} Rosa acknowledged the handoff</h3><p class="sub">Rosa is now shown as caring. Ella’s planned return is 9:30 PM.</p><button class="text-btn" onclick="returnCare()">Hand care back to Ella</button></div>`:`<button class="btn" style="margin-top:12px" onclick="acceptHandoff()">${icon('hand')}Preview Rosa taking over</button><p class="mini" style="margin-top:11px">Prototype: this button simulates Rosa’s acknowledgement on her own device.</p>`);
+}
+function summaryView(){
+ const count=c().events.filter(x=>['Feed','Meal'].includes(x.kind)).length;
+ const values=state.child==='maya'?[5,6,5,6,6,5,count]:[3,3,3,2,3,3,count];
+ return back()+head('November 28–December 4','A week of<br>little details.','A look at recorded care, without a score.')+
+ `<div class="card"><div class="between"><h3>Feeds recorded</h3><span class="pill">Last 7 days</span></div><div class="bar-chart">${values.map((v,i)=>`<div class="bar-column"><b>${v}</b><div class="bar" style="height:${Math.min(v*10,82)}px"></div><span>${['S','S','M','T','W','T','F'][i]}</span></div>`).join('')}</div><p class="mini">Includes milk and solid meals. Previous days are sample history; today reflects your edits.</p></div>`+
+ `<div class="card tint"><span class="label">From the records</span><h3 style="margin-top:9px">Humming helped at nap time.</h3><p class="sub">Ella mentioned humming in today’s nap note. You can keep useful details in the care guide.</p><button class="text-btn" onclick="go('guide')">Review the guide ${icon('arrow','chevron')}</button></div>`+
+ `<div class="card"><h3>Bring your own questions.</h3><p class="sub">Changes in recorded care can reflect a change in routine, or simply a change in what was logged.</p><button class="text-btn" onclick="appointment()">Add a question for the next visit</button></div>`}
+function findView(){return back()+head('Aliyah · family record finder','What would you<br>like to remember?','Find the details your family has written down.')+
+ `<form onsubmit="findRecords(event)"><label class="sr-only" for="query">Search family records</label><div class="search">${icon('search')}<input id="query" type="search" placeholder="Try “bottle”, “gas”, or “bedtime”" required></div><button class="btn" type="submit">Find in our records ${icon('arrow')}</button></form><div style="margin:18px 0"><button class="prompt" onclick="queryFor('bottle')">Which bottle setup?</button><button class="prompt" onclick="queryFor('gas')">What did we notice?</button><button class="prompt" onclick="queryFor('bedtime')">The bedtime routine</button></div><div id="results"><div class="card tint"><h3>${icon('lock')} Just your family’s information</h3><p class="sub">This preview searches saved entries and guide topics. It does not generate health advice or fill in missing information.</p></div></div>`}
+function memoriesView(){return back('Family','family')+head('The growing-up bits','Keep this feeling.','Small moments, safely inside your chosen circle.')+
+ c().memories.map(m=>`<div class="card"><div class="memory-art">${icon('heart')}</div><span class="label">${e(m.date)}</span><h2 style="font-family:Georgia,serif;font-size:24px;font-weight:400;margin-top:10px">${e(m.title)}</h2><p style="font-size:13px;line-height:1.7">${e(m.text)}</p><span class="pill outline">${icon('lock')} Shared with parents</span></div>`).join('')+
+ `<button class="btn" onclick="memoryForm()">${icon('plus')}Keep a moment</button>`}
+function foodView(){return back('Care guide','guide')+head('Foods & observations',state.child==='maya'?'Know what’s current.':'Mealtimes with Leo.','Family decisions and observations stay distinct.')+
+ (state.child==='maya'?`<div class="card peach"><span class="pill peach">${icon('shield')} Clinician-confirmed · entered by family</span><h2 style="margin-top:15px">Egg allergy</h2><p style="font-size:13px">Ella’s note: “Dr. Patel confirmed an egg allergy on November 12. Please do not offer foods containing egg. Check the care folder in the kitchen for the clinician’s written plan.”</p><p class="mini">Recorded by Ella · November 12<br>This is a family-entered record, not a verified medical document.</p></div><div class="card"><span class="pill outline">Family observation · not a diagnosis</span><h2 style="margin-top:15px">Pear purée & a gassy evening</h2><p class="sub">Nov 29 · Daniel offered pear purée at lunch. Ella recorded gas that evening. The family has paused the purée while keeping a food note.</p><div class="rule"></div><p class="sub">These entries happened on the same day. They do not establish that pear caused the gas.</p><button class="text-btn" onclick="logForm('Note')">Add an observation</button></div>`:
+ `<div class="card tint"><h2>Family preferences</h2><p class="sub">Leo likes peas on the side and a green cup. No allergy information has been entered for Leo. Ask a parent before offering unfamiliar foods.</p></div>`)+
+ `<div class="card"><h3>What’s working lately</h3><p class="sub">${state.child==='maya'?'Sweet potato, avocado, and plain oat cereal appear in recent meal notes. “Liked” is a family observation, not a safety guarantee.':'Small portions, eating together, and a chance to pour his own water.'}</p><button class="text-btn" onclick="logForm('Meal')">Record a meal ${icon('arrow','chevron')}</button></div>`}
+function contactsView(){return back('Care guide','guide')+head('People to call','A familiar voice.','Sample contact details for this app preview.')+
+ `<div class="card">${[['Ella Rivera','Parent · planned return 9:30 PM','202-555-0142'],['Daniel Rivera','Parent','202-555-0186'],['Riverbend Pediatrics','Dr. Patel · office','202-555-0118']].map(([name,role,num])=>`<div class="guide-row"><span class="tile">${icon('phone')}</span><div class="copy"><strong>${name}</strong><small>${role}<br>${num}</small></div></div>`).join('')}</div><div class="card peach"><h3>For urgent help</h3><p class="sub">Use your local emergency service when immediate help is needed. This preview does not place calls.</p></div>`}
+function settingsView(){return back('Family','family')+head('Family settings','Make room<br>for your family.','You choose what belongs in your circle.')+
+ `<div class="card"><div class="between"><div><h3>Evening appearance</h3><p class="sub">A softer screen for late hours.</p></div><button class="btn secondary" style="width:83px" aria-pressed="${state.dark}" onclick="state.dark=!state.dark;save();render()">${state.dark?'Dark':'Light'}</button></div></div>`+
+ `<div class="card">${rowButton('export','Export this family’s preview data','Download a JSON copy',"exportData()")}${rowButton('heart','Welcome to Aliyah','Walk through the idea',"go('welcome')")}${rowButton('shield','Privacy & access','Review the people in your circle',"go('family')")}</div>`+
+ `<div class="card tint"><h3>About this preview</h3><p class="sub">Data stays in this browser when storage is available. Invitations, notifications, accounts, and cross-device sharing are not connected.</p></div><button class="btn danger" onclick="resetPrompt()">Reset sample family</button><p class="mini" style="margin-top:15px">Removing someone’s access in a real shared app stops future access. It cannot retrieve information they already copied.</p>`}
+function welcomeView(){return back('Settings','settings')+head('Welcome to Aliyah','The details matter.<br>So do you.','A family care app built around the people who show up.')+
+ `<div class="card">${rowButton('clock','Record what happened','Feeds, sleep, diapers & observations',"go('today')")}${rowButton('book','Keep what works','Instructions that stay current',"go('guide')")}${rowButton('hand','Hand over with confidence','One clear briefing for the next caregiver',"go('handoff')")}${rowButton('shield','Choose what to share','A different view for each person',"go('family')")}</div><button class="btn" onclick="go('today')">Meet Team Rivera ${icon('arrow')}</button>`}
+function openSheet(title,html){previousFocus=document.activeElement;document.getElementById('sheetTitle').textContent=title;document.getElementById('sheetBody').innerHTML=html;if(!sheet.open)sheet.showModal();sheet.scrollTop=0}
+function closeSheet(){sheet.close();if(previousFocus&&previousFocus.isConnected)previousFocus.focus()}
+sheet.addEventListener('click',ev=>{if(ev.target===sheet){const r=sheet.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closeSheet()}});
+function childPicker(){openSheet('Your children',`<p class="sub" style="margin-bottom:13px">Every record and guide belongs to the child shown at the top.</p>${Object.entries(state.kids).map(([id,k])=>`<button class="person" onclick="chooseChild('${id}')"><span class="avatar ${id==='leo'?'sage':''}">${k.initials}</span><span class="copy"><strong>${k.full}</strong><small>${k.age}</small></span>${state.child===id?icon('check'):icon('arrow','chevron')}</button>`).join('')}`)}
+function chooseChild(id){if(!state.kids[id])return;state.child=id;save();closeSheet();render();main.scrollTop=0;toast(`${c().name}’s records are open.`)}
+function logPicker(){openSheet(`Log care for ${c().name}`,`<p class="sub" style="margin-bottom:20px">A little detail now can help the next person.</p><div class="quick" style="grid-template-columns:repeat(3,1fr)">${[['Feed','bottle'],['Meal','leaf'],['Sleep','moon'],['Diaper','diaper'],['Note','note'],['Growth','chart']].map(([type,symbol])=>`<button onclick="${type==='Sleep'?'sleepOptions()':`logForm('${type}')`}">${icon(symbol)}${type}</button>`).join('')}</div><button class="btn ghost" style="margin-top:16px" onclick="memoryForm()">${icon('star')}A milestone or memory</button>`)}
+const defaults={Feed:'Bottle · 120 ml',Meal:'Lunch · avocado',Sleep:'Nap · 45 min',Diaper:'Wet diaper',Note:'An observation for the next caregiver',Growth:'Weight · 8.2 kg'};
+function logForm(kind,id=''){
+ const ev=id?c().events.find(x=>x.id===id):null;
+ openSheet(`${ev?'Edit':'Record'} ${kind.toLowerCase()} · ${c().name}`,`<form onsubmit="saveLog(event,'${kind}','${id}')"><div class="field"><label for="logTime">Time care happened · today</label><input id="logTime" name="time" type="time" required value="${ev?e(ev.time):'18:20'}"></div><div class="field"><label for="logDetail">${kind==='Feed'?'Method & amount':kind==='Growth'?'Measurement & unit':'Details'}</label><input id="logDetail" name="detail" required maxlength="160" value="${ev?e(ev.detail):''}" placeholder="${e(defaults[kind]||'A little detail')}"></div><div class="field"><label for="logNote">Anything else? <span class="sub">Optional</span></label><textarea id="logNote" name="note" maxlength="1200" placeholder="What would help the next person?">${ev?e(ev.note):''}</textarea></div><p class="mini">This entry is for ${c().full}. ${ev?'The original author stays attached; your correction will be marked.':'Your name will appear with the entry.'}</p><button class="btn" type="submit">${ev?'Save correction':'Save entry'} ${icon('check')}</button></form>`);
+}
+function saveLog(ev,kind,id){ev.preventDefault();const f=new FormData(ev.target),detail=String(f.get('detail')),t=String(f.get('time')),note=String(f.get('note'));if(!detail.trim()||!t)return;
+ if(id){const item=c().events.find(x=>x.id===id);if(!item)return;Object.assign(item,{detail:detail.trim(),time:t,note:note.trim(),edited:true});c().events.sort((a,b)=>b.time.localeCompare(a.time))}
+ else recordEvent(c(),kind,detail,t,note);
+ save();closeSheet();render();toast(id?'Correction saved.':'Entry saved to this child’s day.')}
+function eventDetail(id){const ev=c().events.find(x=>x.id===id);if(!ev)return;openSheet(`${ev.kind} · ${time(ev.time)}`,`<span class="pill">${icon(kindIcon(ev.kind))}${c().name}</span><h1 style="margin-top:18px">${e(ev.detail)}</h1><p class="sub">Recorded by ${e(ev.by)}${ev.edited?' · corrected by you':''}</p>${ev.note?`<div class="card" style="margin-top:20px"><p style="font-size:14px">${e(ev.note)}</p></div>`:''}<div class="stack" style="margin-top:23px"><button class="btn secondary" onclick="logForm('${ev.kind}','${ev.id}')">${icon('edit')}Correct this entry</button><button class="btn ghost" onclick="confirmDelete('${ev.id}')">Delete entry</button></div>`)}
+function confirmDelete(id){openSheet('Delete this entry?',`<p>The entry will be removed from ${c().name}’s preview records.</p><div class="stack"><button class="btn danger" onclick="deleteEvent('${id}')">Delete entry</button><button class="btn ghost" onclick="eventDetail('${id}')">Keep entry</button></div>`)}
+function deleteEvent(id){c().events=c().events.filter(x=>x.id!==id);save();closeSheet();render();toast('Entry deleted.')}
+function sleepOptions(){if(state.nap&&state.nap.child===state.child){openSheet('Sleep is in progress',`<p class="sub">The timer belongs to ${c().name}. It started at ${time(state.nap.time)}.</p><button class="btn" style="margin-top:20px" onclick="stopNap()">End sleep & save</button>`);return}
+ openSheet(`Sleep · ${c().name}`,`<div class="stack"><button class="btn" onclick="startNap()">${icon('moon')}Start sleep timer</button><button class="btn secondary" onclick="logForm('Sleep')">${icon('clock')}Record an earlier sleep</button></div><p class="mini" style="margin-top:17px">The preview clock starts at 6:20 PM. The timer measures elapsed time after you tap start.</p>`)}
+function startNap(){if(state.nap){toast('End the other child’s running timer first.');return}state.nap={child:state.child,start:Date.now(),time:'18:20'};save();closeSheet();go('today');toast('Sleep timer started.')}
+function stopNap(){if(!state.nap)return;const kid=state.kids[state.nap.child],minutes=Math.max(0,Math.round((Date.now()-state.nap.start)/60000));recordEvent(kid,'Sleep',`Nap · ${minutes} min`,state.nap.time,'Recorded with the sleep timer.');state.nap=null;save();if(sheet.open)closeSheet();render();toast('Sleep saved. You can correct the time from the timeline.')}
+setInterval(()=>{const el=document.getElementById('napElapsed');if(el&&state.nap){const seconds=Math.floor(Math.max(0,Date.now()-state.nap.start)/1000);el.textContent=`${Math.floor(seconds/60)}m ${seconds%60}s`}},1000);
+function editGuide(){openSheet('Edit current instructions',`<form onsubmit="saveGuide(event)"><div class="field"><label for="guideText">Feeding setup · ${c().name}</label><textarea id="guideText" name="text" required maxlength="1800" style="min-height:190px">${e(c().guide)}</textarea></div><p class="mini">Your update becomes the current instruction. The previous version stays in history.</p><button class="btn" type="submit">Save current version ${icon('check')}</button></form>`)}
+function saveGuide(ev){ev.preventDefault();const text=String(new FormData(ev.target).get('text')).trim();if(!text)return;c().guide=text;c().guideVersion++;c().history.unshift({version:c().guideVersion,by:'You',date:'Just now',text});save();closeSheet();render();toast('Current guide updated.')}
+function guideHistory(){openSheet('Instruction history',c().history.map((h,i)=>`<div class="card"><div class="between"><span class="pill ${i?'outline':''}">${i?'Previous':'Current'} · v${h.version}</span><span class="mini">${e(h.by)}</span></div><p style="font-size:13px;margin:13px 0 8px">${e(h.text)}</p><span class="mini">${e(h.date)}</span></div>`).join(''))}
+function addCurrentProduct(){const product='Little Field Original · infant formula';if(state.shopping.some(x=>x.name===product&&!x.done)){toast('The current formula is already on the shopping list.');return}state.shopping.push({id:'s'+Date.now(),name:product,detail:'1 tin · same product only · from Maya’s guide',done:false});save();toast('Current product added to shopping.')}
+function routineDetail(){openSheet(`${c().name}’s bedtime rhythm`,`<div class="card tint"><h2 style="font-family:Georgia,serif;font-weight:400;font-size:26px">Slow things down.</h2><p style="font-size:13px">${state.child==='maya'?'A quiet room, her usual bottle, one short book, and the little humming song. The striped sleep sack is on the chair.':'Leo chooses two books. His green pyjamas are in his drawer. Leave the hallway light on while he settles.'}</p></div><p class="sub">Written by Ella · reviewed December 4<br>The times in Plan are the family’s preferred rhythm.</p><button class="btn" style="margin-top:20px" onclick="closeSheet();planTab='routine';go('plan')">See tonight’s plan</button>`)}
+function shoppingForm(){openSheet('Add to shopping',`<form onsubmit="saveShopping(event)"><div class="field"><label for="item">Exact product or item</label><input id="item" name="item" required maxlength="160" placeholder="Plain oat cereal"></div><div class="field"><label for="quantity">Quantity</label><input id="quantity" name="quantity" required maxlength="70" placeholder="1 box"></div><div class="field"><label for="substitution">If it’s unavailable</label><select id="substitution" name="substitution"><option>Ask before substituting</option><option>Same product only</option><option>Similar is okay</option></select></div><button class="btn" type="submit">Add to the list ${icon('bag')}</button></form>`)}
+function saveShopping(ev){ev.preventDefault();const f=new FormData(ev.target);if(!addShopping(state.shopping,String(f.get('item'))))return;state.shopping.at(-1).detail=`${String(f.get('quantity')).trim()} · ${f.get('substitution')} · added by you`;save();closeSheet();planTab='shopping';go('plan');toast('Added to the family list.')}
+function toggleShopping(id){const item=state.shopping.find(x=>x.id===id);if(item){item.done=!item.done;save();render()}}
+function toggleTask(id){const item=state.tasks.find(x=>x.id===id);if(item){item.done=!item.done;save();render()}}
+function taskForm(){openSheet('One less thing to remember',`<form onsubmit="saveTask(event)"><div class="field"><label for="task">What needs doing?</label><input id="task" name="task" required maxlength="150" placeholder="Pack the changing bag"></div><div class="field"><label for="owner">Who’s taking it?</label><select id="owner" name="owner"><option>Ella</option><option>Daniel</option><option>Rosa</option><option>Unassigned</option></select></div><div class="field"><label for="due">When?</label><select id="due" name="due"><option>Tonight</option><option>Tomorrow</option><option>This week</option></select></div><button class="btn" type="submit">Add task ${icon('check')}</button></form>`)}
+function saveTask(ev){ev.preventDefault();const f=new FormData(ev.target),title=String(f.get('task')).trim();if(!title)return;state.tasks.push({id:'t'+Date.now(),title,owner:String(f.get('owner')),time:String(f.get('due')),done:false});save();closeSheet();render();toast('Task added.')}
+function addRoutine(){openSheet('Add to the family routine',`<form onsubmit="saveRoutine(event)"><div class="field"><label for="routineTime">Preferred time</label><input id="routineTime" name="time" type="time" required value="19:30"></div><div class="field"><label for="routineTitle">What happens?</label><input id="routineTitle" name="title" required maxlength="120" placeholder="A quiet story together"></div><div class="field"><label for="routineDetail">Who & what helps</label><input id="routineDetail" name="detail" required maxlength="180" placeholder="${c().name} · favourite book by the chair"></div><button class="btn" type="submit">Save routine time</button></form>`)}
+function saveRoutine(ev){ev.preventDefault();const f=new FormData(ev.target);state.routine.push({time:String(f.get('time')),title:String(f.get('title')).trim(),detail:String(f.get('detail')).trim()});state.routine.sort((a,b)=>a.time.localeCompare(b.time));save();closeSheet();render();toast('Family routine updated.')}
+function routineEntry(i){const r=state.routine[i];openSheet(time(r.time),`<h1>${e(r.title)}</h1><p class="sub">${e(r.detail)}</p><p class="mini" style="margin-top:20px">This time was chosen by the family. Adjust the evening to the child in front of you.</p><button class="btn secondary" onclick="removeRoutine(${i})">Remove from routine</button>`)}
+function removeRoutine(i){state.routine.splice(i,1);save();closeSheet();render();toast('Removed from the family routine.')}
+function appointment(){openSheet('Questions for Dr. Patel',`<p class="label">Tuesday, December 8 · 10:00 AM</p><h1>Maya’s well-child visit</h1><form onsubmit="saveQuestions(event)"><div class="field"><label for="questions">Bring these up at the visit</label><textarea id="questions" name="questions" maxlength="2000" style="min-height:155px">${e(state.questions||'Ask about the food notes from last week.\nConfirm the current written allergy plan.\nBring the growth record.')}</textarea></div><button class="btn" type="submit">Save questions ${icon('check')}</button></form>`)}
+function saveQuestions(ev){ev.preventDefault();state.questions=String(new FormData(ev.target).get('questions'));save();closeSheet();toast('Questions saved for the visit.')}
+function editHandoff(){openSheet('A note for Rosa',`<form onsubmit="saveHandoffNote(event)"><div class="field"><label for="handoffNote">What would make tonight easier?</label><textarea id="handoffNote" name="note" required maxlength="1500" style="min-height:175px">${e(state.handoffNote)}</textarea></div><button class="btn" type="submit">Save handoff note</button></form>`)}
+function saveHandoffNote(ev){ev.preventDefault();state.handoffNote=String(new FormData(ev.target).get('note')).trim();save();closeSheet();render();toast('Handoff note updated.')}
+function acceptHandoff(){const rosa=state.members.find(x=>x.id==='rosa');if(!rosa||!rosa.children.includes(state.child)){toast('Rosa does not have access to this child. Review her access in Family.');return}openSheet('Rosa’s acknowledgement',`<p class="eyebrow">Caregiver view · preview</p><h1>I’m ready to take over.</h1><p class="sub">I’ve reviewed ${c().name}’s recent care, the current guide, and Ella’s note.</p><p style="font-size:13px;margin:18px 0">Rosa will be shown as caring until the family hands care back. Planned return: 9:30 PM.</p><button class="btn" onclick="confirmHandoff()">${icon('check')}Acknowledge as Rosa</button>`)}
+function confirmHandoff(){state.handoff=true;state.carer='Rosa';save();closeSheet();render();toast('Preview acknowledged. Rosa is caring now.')}
+function returnCare(){state.handoff=false;state.carer='Ella';save();render();toast('Care handed back to Ella.')}
+function privateNote(){openSheet('Parent notes',`<span class="pill">${icon('lock')} Parents only by default</span><form onsubmit="savePrivate(event)" style="margin-top:20px"><div class="field"><label for="privateText">A little space for the grown-ups</label><textarea id="privateText" name="text" maxlength="2000" style="min-height:160px">${e(state.privateNote)}</textarea></div><p class="mini">Review individual permissions in Family before including sensitive information.</p><button class="btn" type="submit">Save parent note</button></form>`)}
+function savePrivate(ev){ev.preventDefault();state.privateNote=String(new FormData(ev.target).get('text'));save();closeSheet();toast('Parent note saved.')}
+const areas={guide:'Care guide',logs:'Daily records',shopping:'Shopping',memories:'Memories',private:'Parent notes'};
+function memberDetail(id){const m=state.members.find(x=>x.id===id);if(!m)return;const parent=['ella','daniel'].includes(id);
+ openSheet(m.name,`<div class="row" style="margin-bottom:20px"><span class="avatar ${m.color}">${e(m.initials)}</span><div><h3>${e(m.role)}</h3><p class="sub">Access: ${e(m.expires)}</p></div></div>${parent?`<div class="card tint"><h3>Parent access</h3><p class="sub">Can manage children, members, care records, and family settings.</p></div><button class="btn secondary" onclick="previewMember('${id}')">Preview this person’s view</button>`:
+ `<form onsubmit="saveAccess(event,'${id}')"><label class="label">Children shared with ${e(m.name.split(' ')[0])}</label><div class="access-children">${Object.entries(state.kids).map(([key,k])=>`<label><input type="checkbox" name="children" value="${key}" ${m.children.includes(key)?'checked':''}>${k.name}</label>`).join('')}</div><div class="permissions">${Object.entries(areas).map(([key,label])=>`<div class="field"><label for="access-${key}">${label}</label><select id="access-${key}" name="${key}">${[['none','No access'],['view','Can view'],['edit',key==='guide'?'Can edit':key==='private'?'Can edit':'Can contribute']].map(([v,l])=>`<option value="${v}" ${m.access[key]===v?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')}</div><div class="field" style="margin-top:19px"><label for="expires">Access ends</label><select id="expires" name="expires">${['Tonight · 10:00 PM','Sunday · 8:00 PM','Ongoing'].map(v=>`<option ${v===m.expires?'selected':''}>${v}</option>`).join('')}</select></div><button class="btn" type="submit">Save access</button></form><button class="btn ghost" style="margin-top:10px" onclick="previewMember('${id}')">${icon('shield')}Preview saved access</button><button class="text-btn" style="width:100%;margin-top:8px" onclick="revokePrompt('${id}')">Remove from the care circle</button><p class="mini">Preview only: expiry is displayed here; production requires server-enforced expiry and revocation.</p>`}`)}
+function saveAccess(ev,id){ev.preventDefault();const m=state.members.find(x=>x.id===id),f=new FormData(ev.target);m.children=f.getAll('children');for(const key of Object.keys(areas))m.access[key]=String(f.get(key));m.expires=String(f.get('expires'));save();closeSheet();render();toast('Access choices saved in this preview.')}
+function previewMember(id){
+ const m=state.members.find(x=>x.id===id);if(!m)return;
+ const childId=m.children.includes(state.child)?state.child:m.children[0],kid=state.kids[childId];
+ openSheet(`${m.name.split(' ')[0]}’s view`,`<div class="preview-label">${icon('shield')} Preview of saved permissions. Only shared sections appear below.<br>Access ends: ${e(m.expires)}</div>${!kid?'<div class="empty">No children are shared with this person.</div>':
+ `<div class="row" style="margin-bottom:18px"><span class="avatar">${kid.initials}</span><div><h3>${kid.full}</h3><span class="sub">${kid.age} · ${m.children.map(key=>state.kids[key].name).join(' & ')} shared</span></div></div>`+
+ (can(m,'guide')?`<div class="card"><span class="label">Care guide · ${can(m,'guide',true)?'can edit':'view only'}</span><p style="font-size:13px;margin-top:10px">${e(kid.guide)}</p>${childId==='maya'?'<p class="sub">Important: family-recorded egg allergy. Read the current food note and written care plan.</p>':''}</div>`:'')+
+ (can(m,'logs')?`<div class="card"><span class="label">Daily records · ${can(m,'logs',true)?'can contribute':'view only'}</span>${kid.events.slice(0,3).map(ev=>`<p style="font-size:12px;margin:12px 0 0">${time(ev.time)} · ${e(ev.detail)}</p>`).join('')}</div>`:'')+
+ (can(m,'shopping')?`<div class="card"><span class="label">Shopping · ${can(m,'shopping',true)?'can contribute':'view only'}</span>${state.shopping.filter(x=>!x.done).map(s=>`<p style="font-size:12px;margin:12px 0 0">${e(s.name)}</p>`).join('')}</div>`:'')+
+ (can(m,'memories')?`<div class="card"><span class="label">Memories</span>${kid.memories.map(x=>`<p style="font-size:13px;margin-top:10px">${e(x.title)}</p>`).join('')}</div>`:'')+
+ (can(m,'private')?`<div class="card"><span class="label">Parent notes · explicitly shared</span><p style="font-size:13px;margin-top:10px">${e(state.privateNote)}</p></div>`:'')+
+ (!Object.keys(areas).some(key=>can(m,key))?'<div class="empty">No care sections are shared.</div>':'')
+ }<button class="btn ghost" onclick="memberDetail('${id}')">Back to access settings</button>`);
+}
+function revokePrompt(id){const m=state.members.find(x=>x.id===id);openSheet('Remove access?',`<p>${e(m.name)} will be removed from this preview’s care circle.</p><p class="sub" style="margin-bottom:20px">In a connected app, removal stops future access. Information already copied may remain with that person.</p><div class="stack"><button class="btn danger" onclick="revokeMember('${id}')">Remove from circle</button><button class="btn ghost" onclick="memberDetail('${id}')">Keep access</button></div>`)}
+function revokeMember(id){state.members=state.members.filter(x=>x.id!==id);if(id==='rosa'&&state.carer==='Rosa'){state.carer='Ella';state.handoff=false}save();closeSheet();render();toast('Member removed from the preview.')}
+function inviteForm(){openSheet('Invite someone you trust',`<p class="sub" style="margin-bottom:20px">Start small. Choose access before sharing an invitation.</p><form onsubmit="prepareInvite(event)"><div class="field"><label for="inviteName">Their name</label><input id="inviteName" name="name" required maxlength="70" placeholder="Sam Rivera"></div><div class="field"><label for="inviteRole">Start with</label><select id="inviteRole" name="role"><option value="sitter">Occasional caregiver</option><option value="regular">Regular caregiver</option><option value="relative">Relative · memories only</option></select></div><p class="mini">Occasional caregivers start with the current child’s guide and daily records. Parent notes stay private.</p><button class="btn" type="submit">Review invitation ${icon('arrow')}</button></form>`)}
+let pendingInvite=null;
+function prepareInvite(ev){ev.preventDefault();const f=new FormData(ev.target),name=String(f.get('name')).trim(),role=String(f.get('role'));if(!name)return;pendingInvite={id:'invite'+Date.now(),name,role:role==='relative'?'Relative':role==='regular'?'Regular caregiver':'Occasional caregiver',initials:name.split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase(),color:'sage',children:[state.child],expires:role==='regular'||role==='relative'?'Ongoing':'Tonight · 10:00 PM',access:role==='relative'?{guide:'none',logs:'none',shopping:'none',memories:'view',private:'none'}:{guide:'view',logs:'edit',shopping:role==='regular'?'edit':'none',memories:'none',private:'none'}};
+ openSheet('Review invitation',`<span class="pill">${icon('shield')} Nothing has been sent</span><h1 style="margin-top:18px">${e(name)}</h1><p class="sub">${e(pendingInvite.role)} · ${c().name}<br>Access ends: ${e(pendingInvite.expires)}</p><div class="card" style="margin-top:20px">${Object.entries(areas).map(([key,label])=>`<div class="between" style="padding:9px 0;font-size:12px"><span>${label}</span><strong>${({none:'Not shared',view:'Can view',edit:'Can contribute'})[pendingInvite.access[key]]}</strong></div>`).join('')}</div><button class="btn" onclick="createInvitePreview()">Create invitation preview</button><p class="mini" style="margin-top:13px">This prototype does not send messages, create accounts, or grant real access.</p>`)}
+function createInvitePreview(){if(!pendingInvite)return;state.members.push(pendingInvite);pendingInvite=null;save();closeSheet();go('family');toast('Invitation preview added. No one was contacted.')}
+function memoryForm(){openSheet(`Keep a moment · ${c().name}`,`<form onsubmit="saveMemory(event)"><div class="field"><label for="memoryTitle">Give it a little title</label><input id="memoryTitle" name="title" required maxlength="120" placeholder="That first little clap"></div><div class="field"><label for="memoryText">What do you want to remember?</label><textarea id="memoryText" name="text" required maxlength="1800" placeholder="The small details you’ll be glad you kept."></textarea></div><p class="mini">Visible to members who have access to ${c().name}’s memories.</p><button class="btn" type="submit">Keep this moment ${icon('heart')}</button></form>`)}
+function saveMemory(ev){ev.preventDefault();const f=new FormData(ev.target),title=String(f.get('title')).trim(),text=String(f.get('text')).trim();if(!title||!text)return;c().memories.unshift({id:'memory'+Date.now(),title,date:'December 4, 2026',text});save();closeSheet();go('memories');toast('A little moment, kept.')}
+function queryFor(q){document.getElementById('query').value=q;findRecords()}
+function findRecords(ev){
+ if(ev)ev.preventDefault();const q=document.getElementById('query').value.trim().toLowerCase();if(!q)return;
+ let results=[];
+ if(/bottle|formula|bin|cup|feed/.test(q))results.push({title:'Current feeding setup',text:c().guide,source:`Care guide · version ${c().guideVersion}`,target:'guide'});
+ if(/sleep|bed|settle|hum/.test(q))results.push({title:'The bedtime rhythm',text:state.child==='maya'?'A quiet room, her usual bottle, a short book, and the humming song.':'Two chosen books, green pyjamas, and the hallway light.',source:'Care guide · settling & bedtime',target:'guide'});
+ if(/gas|pear|food|egg|allerg/.test(q))results.push({title:'Food notes & restrictions',text:state.child==='maya'?'The family recorded a confirmed egg allergy and a separate observation of gas after pear purée. The latter does not establish a cause.':'Leo’s guide records food preferences; no allergy information has been entered.',source:'Care guide · foods & observations',target:'food'});
+ const words=q.split(/\s+/).filter(w=>w.length>2);
+ const matching=c().events.filter(x=>words.some(w=>(x.detail+' '+x.note).toLowerCase().includes(w))).slice(0,4);
+ results.push(...matching.map(x=>({title:x.detail,text:x.note||`Recorded by ${x.by} at ${time(x.time)}.`,source:`Today’s timeline · ${time(x.time)}`,target:'timeline'})));
+ document.getElementById('results').innerHTML=results.length?`<p class="mini">${results.length} matching record${results.length===1?'':'s'} · ${c().name}</p>`+results.map(r=>`<button class="card link" onclick="go('${r.target}')"><h3>${e(r.title)}</h3><p class="sub">${e(r.text)}</p><p class="mini" style="margin:12px 0 0;color:var(--accent)">${e(r.source)} →</p></button>`).join(''):`<div class="card tint"><h3>That detail isn’t in these records.</h3><p class="sub">Try a shorter word, check the care guide, or ask a parent. Aliyah won’t guess.</p></div>`;
+}
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='aliyah-team-rivera-preview.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Family preview exported as JSON.')}
+function resetPrompt(){openSheet('Start fresh with Team Rivera?',`<p>This removes your local preview changes and restores the sample family.</p><div class="stack"><button class="btn danger" onclick="resetDemo()">Reset sample family</button><button class="btn ghost" onclick="closeSheet()">Keep my changes</button></div>`)}
+function resetDemo(){state=structuredClone(initial);save();closeSheet();planTab='routine';go('today');toast('Sample family restored.')}
+document.getElementById('searchButton').innerHTML=icon('search');
+document.getElementById('closeButton').innerHTML=icon('close');
+render();
+</script>
+</body>
+</html>

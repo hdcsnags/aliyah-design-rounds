@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design A warm theme: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; Warm themes</a>
+<h1>Design A, warm theme: the designer's notes</h1>
+<h1>Aliyah — Theme Repass Notes ("Warm Nursery &amp; 3 AM Salt-Lamp Calm")</h1>
+<h2>1. What Felt Wrong in Pass 1 (And Why It Felt Like a Business Decision)</h2>
+<p>Looking back at the first mockup through the founder's feedback, the layout and features held up, but the visual theme pulled in the wrong emotional direction:</p>
+<ul>
+<li><strong>Cool corporate palette</strong>: Deep forest sage (<code>#2F5D50</code>), steel slate-blue (<code>#455980</code>), stark <code>#FFFFFF</code> cards, and dark green-charcoal ink (<code>#1F2421</code>) read like a finance or productivity dashboard rather than a home nursery.</li>
+<li><strong>Blue-light 3 AM Night Mode</strong>: The dark mode used greenish-black obsidian (<code>#121513</code>), cool mint (<code>#6CA592</code>), and steel-blue sleep highlights (<code>#8EA8D6</code>)—plus hardcoded light pastel brand/avatar tiles that popped brightly in the dark. Blue-shifted contrast wakes a parent's brain up at 3 AM instead of helping them exhale.</li>
+<li><strong>Dashboard chrome</strong>: Uppercase tracked section labels, flat rectangular pills, and crisp grid-like borders made routine baby care look like reviewing quarterly KPIs.</li>
+</ul>
+<hr />
+<h2>2. The New Color Direction ("Think in Terms of Pink, Not Pink")</h2>
+<p>To capture the emotional warmth of pink without ever tipping into bubblegum, baby-girl, or cliché pastel pink, the entire app now sits in a <strong>sun-warmed rosewood, peach-linen, cinnamon-apricot, and twilight-plum</strong> spectrum—gender-neutral, organic, and comforting for mom, dad, grandparents, and sitters alike.</p>
+<h3>Daylight Mode — <em>Warm Peach-Linen &amp; Rosewood Clay</em></h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Old Pass 1</th>
+<th>New Pass 2</th>
+<th>Emotional &amp; Functional Intent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Canvas (<code>--bg</code>)</td>
+<td><code>#F7F5F0</code> (cool alabaster)</td>
+<td><code>#FAF3EC</code> (warm peach-linen)</td>
+<td>Feels like sunlit oatmilk and soft muslin; zero stark glare</td>
+</tr>
+<tr>
+<td>Card Surface (<code>--surface</code>)</td>
+<td><code>#FFFFFF</code> (stark white)</td>
+<td><code>#FFFBF7</code> (sunlit cream)</td>
+<td>Gently warm paper-white that relaxes tired eyes</td>
+</tr>
+<tr>
+<td>Soft Nested Panel (<code>--surface-2</code>)</td>
+<td><code>#F0ECE4</code></td>
+<td><code>#F4E8DE</code> (peach-sand)</td>
+<td>Warm swaddle linen for notes, dosing cards, and summaries</td>
+</tr>
+<tr>
+<td>Primary Ink (<code>--ink</code>)</td>
+<td><code>#1F2421</code> (cold charcoal)</td>
+<td><code>#3B2823</code> (warm espresso)</td>
+<td>Deep, soft legibility (13.47:1 on cards) without harsh black</td>
+</tr>
+<tr>
+<td>Secondary / Muted Ink</td>
+<td><code>#555E58</code> / <code>#848D87</code></td>
+<td><code>#6B534B</code> / <code>#836A61</code> (cocoa &amp; rose-taupe)</td>
+<td>Keeps every caption warm and AA-legible (&gt;= 4.55:1)</td>
+</tr>
+<tr>
+<td>Primary Brand (<code>--rose</code>)</td>
+<td><code>#2F5D50</code> (corporate sage)</td>
+<td><code>#A9584A</code> (rosewood terracotta)</td>
+<td>In the warm neighborhood of pink without being pink—earthy, tender, grounded</td>
+</tr>
+<tr>
+<td>Primary Soft Tint (<code>--rose-soft</code>)</td>
+<td><code>#E5EFEA</code></td>
+<td><code>#F6E2DA</code> (soft peach-blush)</td>
+<td>Warm halo for On-Duty bar, active nav tab, and avatar wells</td>
+</tr>
+<tr>
+<td>Secondary Accent (<code>--peach</code>)</td>
+<td><code>#C46D4E</code></td>
+<td><code>#A85A36</code> / <code>#FAEBE0</code> (cinnamon-apricot)</td>
+<td>Warm golden-clay complement for diapers, alerts, and blessings</td>
+</tr>
+<tr>
+<td>Sleep / Rest (<code>--sleep</code>)</td>
+<td><code>#455980</code> / <code>#EBF0F8</code> (steel blue)</td>
+<td><code>#72516B</code> / <code>#F3EBF1</code> (dusk plum)</td>
+<td>Replaces cold blue with twilight fig/plum—restful and lullaby-like</td>
+</tr>
+<tr>
+<td>Safe / Watch / Avoid</td>
+<td><code>#286A50</code> / <code>#9A5B0B</code> / <code>#B23834</code></td>
+<td><code>#4E6B4B</code> (herbal olive) / <code>#9B5F18</code> (honey amber) / <code>#A83F3B</code> (muted cranberry-brick)</td>
+<td>Clear safety hierarchy with warm undertones instead of clinical traffic lights</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3 AM Night Mode — <em>Himalayan Salt-Lamp Sanctuary</em></h3>
+<p>Designed specifically for a parent soothing a baby in a dark nursery at 3 AM:</p>
+<ul>
+<li><strong>Zero blue-light dark surfaces</strong>: Deep warm cocoa-umber canvas (<code>#171110</code>), warm espresso cards (<code>#221917</code>), and soft cocoa nested panels (<code>#2C201D</code>) replace cold black/green obsidian.</li>
+<li><strong>Candlelit cream text</strong>: <code>#F3E7DE</code> primary ink and <code>#C3AEA3</code> secondary ink avoid glaring pure-white halos on OLED screens.</li>
+<li><strong>Low-glare button fills vs. readable text tokens</strong>: Separated <code>--rose</code> (<code>#E09684</code>, 7.27:1 for links/icons on dark cards) from <code>--rose-btn</code> (<code>#9F5245</code> with <code>#FAF0E8</code> text, 4.96:1) so solid buttons never flash like neon beacons at 3 AM.</li>
+<li><strong>Theme-aware brand &amp; Care Circle swatches</strong>: Replaced the hardcoded light hex colors on Active Brand thumbnails and Care Circle avatars with CSS variables (<code>var(--rose-soft)</code>, <code>var(--sleep-bg)</code>, <code>var(--peach-soft)</code>, <code>var(--watch-bg)</code>) so nothing blinds you when switching to 3 AM Night Mode.</li>
+<li><strong>Subtle salt-lamp glow</strong>: A soft radial ambient wash at the top of the phone (<code>rgba(214, 126, 98, 0.15)</code> in 3 AM Night, <code>rgba(242, 194, 172, 0.42)</code> in Daylight) gives the screen the calm atmosphere of a warm bedside lamp.</li>
+</ul>
+<hr />
+<h2>3. De-Corporatizing Surface Details (While Keeping 100% of Layouts &amp; Features)</h2>
+<p>No screens, tabs, sub-tabs, modals, or flows were removed or rearranged. Every change below is pure theme craft:</p>
+<ol>
+<li><strong>Humanized typography moments</strong>: Section headers (<code>Today's Timeline</code>, <code>Active Brands</code>, <code>Keepsake Milestones</code>, etc.) and the hero awake/nap timer switched from uppercase dashboard kickers to warm serif (<code>Iowan Old Style</code> / <code>Palatino</code> / <code>Georgia</code>), while timestamps, dosing numbers, and totals stay crisp sans-serif for instant 3 AM scanning.</li>
+<li><strong>Softer, pillowier geometry &amp; shadows</strong>: Slightly rounder corners (<code>22px</code> cards, <code>17px</code> quick-log tiles, pill-shaped compact buttons, soft active tab pill in bottom nav) and warm espresso-tinted whisper shadows (<code>rgba(74, 42, 33, 0.045)</code>) instead of crisp corporate outlines.</li>
+<li><strong>Warmer Sanctuary &amp; Growth visuals</strong>:
+   - The Sanctuary affirmation card now uses a sunset rosewood-to-dusk-plum gradient (<code>--sanctuary-grad</code>) instead of dark forest green.
+   - The <strong>3 AM Calm Breathing</strong> circle glows like a warm amber-peach nightlight (<code>--breath-grad</code> + soft rose halo).
+   - The Growth Trajectory chart adds a gentle warm blush gradient fill beneath the rosewood curve so it reads like a baby book keepsake rather than a stock ticker.</li>
+<li><strong>Cohesive Studio Stage</strong>: Updated the outer preview bar, phone bezel (warm espresso bronze), side guide, and 6-screen Storyboard shell so the entire presentation feels calm from the first glance—both in Daylight and when toggled to <strong>3 AM Night</strong>.</li>
+</ol>
+<hr />
+<h2>4. Verification Summary</h2>
+<ul>
+<li>Verified WCAG AA contrast (<code>&gt;= 4.55:1</code>) across all primary, secondary, muted, button, and status color pairs in both Daylight and 3 AM Night modes.</li>
+<li>Audited <code>mockup.html</code> to confirm zero leftover cool-green/slate-blue tokens, zero undefined CSS custom properties, and zero external network requests.</li>
+<li>Executed a headless Node DOM verification pass across all 23 screen/modal/theme/unit/storyboard states with zero runtime errors.</li>
+</ul></main>
+</body>
+</html>
