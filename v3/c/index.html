@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf6ee">
+<title>Aliyah — The next small thing</title>
+<style>
+:root{
+ color-scheme:light;
+ --bg:#faf6ee;--paper:#fffdf8;--ink:#352d3f;--muted:#716776;
+ --line:#e4ddd8;--soft:#eee8f0;--gold:#f1cc6e;--peach:#f5d9c6;
+ --accent:#594266;--orbit:#f7eac9;--outside:#e8dfd7;--focus:#97623c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--outside);color:var(--ink);font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button svg{pointer-events:none}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}
+h1,h2,p{margin-top:0}
+h1{font:normal 36px/1.06 Georgia,serif;letter-spacing:-1.35px;margin-bottom:10px}
+h2{font-size:16px;line-height:1.3;letter-spacing:-.3px;margin-bottom:12px}
+small{display:block;font-size:11px;line-height:1.5}
+b{font-weight:650}
+.stage{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:72px;padding:30px}
+.exhibit{width:270px}
+.wordmark{font:normal 48px Georgia,serif;letter-spacing:-3px;margin-bottom:46px}
+.wordmark span{color:#a95e3d}
+.exhibit h1{font-size:45px;line-height:1.12}
+.exhibit p{font-size:16px;color:var(--muted);line-height:1.75}
+.exhibit .caption{font-size:11px;letter-spacing:.5px;line-height:1.8;border-top:1px solid var(--line);padding-top:22px;margin-top:35px}
+.phone{width:390px;height:844px;flex-shrink:0;position:relative;overflow:hidden;background:var(--bg);border-radius:30px;display:flex;flex-direction:column;box-shadow:0 25px 85px #352d3f24,0 0 0 1px #352d3f14}
+.status{height:30px;flex-shrink:0;padding:9px 24px 0;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700}
+.status svg{width:51px;height:17px}
+.header{padding:12px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.child-button{display:flex;align-items:center;gap:10px;text-align:left;background:none;padding:0;min-height:46px}
+.child-art{height:42px;width:42px;display:grid;place-items:center;background:var(--peach);border-radius:50% 50% 44% 44%;font:italic 30px Georgia,serif}
+.child-button b{display:block;font-size:15px}
+.child-button small{color:var(--muted);font-size:10px;margin-top:1px}
+#phase{display:flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:0 12px;min-height:44px;font-size:11px;font-weight:650}
+#phase svg{width:17px;height:17px}
+#content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 28px;scrollbar-width:none}
+#content::-webkit-scrollbar{display:none}
+.heading{margin-bottom:20px}
+.eyebrow{font-size:9px;line-height:1.4;font-weight:750;letter-spacing:1.65px;margin-bottom:11px}
+.muted{color:var(--muted)}
+.heading>.muted{font-size:12px;margin-bottom:0}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grow{flex:1;min-width:0;text-align:left}
+.grow b{display:block;font-size:12px}
+.grow small{color:var(--muted);margin-top:3px}
+.tiny{font-size:10px}
+.orbit-card{position:relative;overflow:hidden;background:var(--orbit);padding:65px 16px 15px;border-radius:22px}
+.orbit{position:absolute;top:0;left:0;width:100%;height:72px;color:#ab8858;pointer-events:none}
+.orbit-card .eyebrow{margin:0;letter-spacing:1px;font-size:9px}
+.rhythm{font:normal 22px/1.25 Georgia,serif;letter-spacing:-.45px;margin:10px 0 15px}
+.orbit-card>small{font-size:9px;text-align:center;margin-top:10px}
+.primary,.soft{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;padding:12px 15px;border-radius:14px;font-size:13px;font-weight:650}
+.primary{background:var(--ink);color:var(--bg)}
+.soft{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.text{background:none;min-height:44px;padding:8px 0;font-size:11px;font-weight:700;white-space:nowrap}
+.danger{color:#a2443c}
+.wide{width:100%}
+.section-title{margin-top:18px;margin-bottom:9px}
+.section-title h2{margin:0}
+.last-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.last-grid button{background:var(--paper);border:1px solid var(--line);padding:13px 7px;border-radius:15px;text-align:left}
+.last-grid svg{width:19px;height:19px;display:block;margin-bottom:6px;color:var(--accent)}
+.last-grid span{font-size:10px;color:var(--muted);display:block}
+.last-grid b{display:block;font-size:11px;margin-top:3px}
+.visit{display:flex;align-items:center;gap:11px;text-align:left;width:100%;padding:14px 12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;margin-bottom:10px}
+.visit>.grow small{font-size:10px;line-height:1.55}
+.visit>svg{width:16px}
+.date-tile{background:var(--soft);border-radius:12px;width:45px;min-height:59px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0}
+.date-tile small{text-transform:uppercase;font-size:9px;letter-spacing:.8px}
+.date-tile b{font:normal 25px Georgia,serif}
+.reminder{font-size:9px;font-weight:650;display:block;margin-top:7px;color:var(--accent)}
+.handoff{display:flex;gap:10px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.handoff .grow small{font-size:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:11px;font-weight:700;flex-shrink:0}
+.avatar.peach{background:var(--peach)}
+.footnote{font-size:10px;color:var(--muted);line-height:1.6;margin:16px 0 0}
+.dock-wrap{background:var(--bg);padding:9px 14px 7px;flex-shrink:0;border-top:1px solid var(--line)}
+.dock-caption{font-size:8px;letter-spacing:1.6px;color:var(--muted);text-align:center;margin-bottom:7px}
+#dock{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+#dock button{min-height:57px;background:var(--soft);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:5px;flex-direction:column}
+#dock button span{font-size:10px;font-weight:650}
+#dock svg{width:20px;height:20px}
+#dock .feed-button{background:var(--ink);color:var(--bg)}
+#nav{display:grid;grid-template-columns:repeat(4,1fr);padding:4px 13px 17px;background:var(--bg);flex-shrink:0}
+#nav button{background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:48px;padding:7px 0 0;border-radius:12px}
+#nav svg{width:18px;height:18px}
+#nav span{font-size:9px}
+#nav button[aria-current]{color:var(--ink);font-weight:750}
+#nav button[aria-current] svg{stroke-width:2.2}
+#toast{position:absolute;left:12px;right:12px;bottom:157px;z-index:10;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 15px;box-shadow:0 6px 20px #0002;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+#toast[hidden]{display:none}
+#toast button{background:none;color:var(--gold);min-height:44px;font-weight:750;padding:0 7px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:none}
+.chip{border:1px solid var(--line);background:var(--paper);min-height:44px;border-radius:22px;padding:0 15px;font-size:11px;white-space:nowrap}
+.selected{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.date-heading{font-size:11px;letter-spacing:1px;margin:21px 0 7px;text-transform:uppercase}
+.record{display:flex;align-items:center;gap:11px;background:none;width:100%;padding:15px 0;border-bottom:1px solid var(--line);text-align:left}
+.record time{font-size:10px;color:var(--muted)}
+.tile{display:grid;place-items:center;width:40px;height:43px;border-radius:14px;background:var(--soft)}
+.tile.feed{background:var(--orbit)}
+.tile.diaper{background:var(--peach)}
+.tile svg{width:20px;height:20px}
+.paper{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin:17px 0}
+.paper p{font-size:12px;line-height:1.65}
+.paper .rhythm{font-size:25px}
+.paper .between h2{margin:0}
+.paper.compact{margin:15px 0}
+.paper.compact p{margin-bottom:10px}
+.paper.compact p:last-child{margin:0}
+.notice{padding:15px;background:var(--soft);border-radius:15px;font-size:11px;line-height:1.7;color:var(--muted);margin-top:18px}
+.profile{display:flex;align-items:center;gap:15px;margin:25px 0}
+.profile .child-art{width:64px;height:64px;font-size:44px}
+.profile h2{margin-bottom:3px}
+.profile p{font-size:11px;margin-bottom:0}
+.person{display:flex;align-items:center;gap:10px;padding:13px 0}
+.pill{font-size:9px;background:var(--soft);padding:5px 8px;border-radius:12px;white-space:nowrap}
+.switch{width:51px;height:32px;border-radius:24px;background:var(--line);padding:4px;flex-shrink:0}
+.switch span{display:block;width:24px;height:24px;border-radius:50%;background:var(--paper);box-shadow:0 1px 3px #0002}
+.switch[aria-checked=true]{background:var(--accent)}
+.switch[aria-checked=true] span{transform:translateX(19px)}
+.empty{padding:30px 20px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);margin-top:20px;text-align:center;font-size:12px}
+.sleep-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:16px;padding:12px;margin-top:13px;font-size:11px}
+.sleep-banner svg{width:16px}
+.sleep-banner b{display:block;font-size:10px;padding-left:22px;margin-top:3px}
+.small-button{background:var(--paper);border-radius:11px;min-height:44px;padding:0 12px;font-size:11px;font-weight:700}
+dialog{width:390px;max-width:100vw;max-height:min(740px,90dvh);padding:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:26px 26px 0 0;margin:0 auto;top:auto;bottom:max(0px,calc((100dvh - 844px)/2));box-shadow:0 -10px 80px #0002;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#251c2d75}
+.sheet-head{padding:18px 20px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--bg);z-index:2}
+.sheet-head h2{font:normal 25px/1.15 Georgia,serif;margin:0;letter-spacing:-.5px}
+.close{display:grid;place-items:center;background:var(--soft);border-radius:50%;width:44px;height:44px;flex-shrink:0}
+.close svg{width:19px}
+.sheet-body{padding:10px 20px 25px}
+.sheet-body>p{font-size:13px;line-height:1.65}
+.field{display:block;font-size:11px;font-weight:650;margin-bottom:17px}
+input,textarea,select{display:block;width:100%;min-width:0;min-height:48px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:7px;font-size:16px}
+textarea{min-height:106px;resize:vertical;line-height:1.5}
+input::placeholder{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sheet-body form>.primary{position:sticky;bottom:0;z-index:1;box-shadow:0 -8px 14px var(--bg)}
+.gap{height:10px}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.option{background:var(--paper);border:1px solid var(--line);padding:15px;min-height:76px;border-radius:16px;display:flex;align-items:center;justify-content:flex-start;gap:12px;font-size:12px;text-align:left}
+.phase-options{display:grid;gap:9px}
+.phase-options .option{min-height:64px}
+.phase-options span{flex:1}
+.phase-options small{font-size:11px}
+.reminder-box{display:flex;align-items:center;gap:12px;padding:15px;background:var(--soft);border-radius:15px;margin-bottom:23px}
+.reminder-box b{font-size:12px}
+.reminder-box small{color:var(--muted);margin-top:4px;font-size:10px}
+.check-row{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:12px;min-height:51px}
+.check-row input{width:22px;height:22px;min-height:22px;margin:0;accent-color:var(--accent)}
+.check-row:last-of-type{margin-bottom:22px}
+body[data-phase=night]{color-scheme:dark;--bg:#211e27;--paper:#2b2633;--ink:#f1e8dd;--muted:#bfb1c4;--line:#484050;--soft:#39303f;--gold:#c6a56e;--peach:#614638;--accent:#d6badf;--orbit:#37303b;--focus:#efbd7d}
+@media(max-width:760px){
+ .stage{padding:0;min-height:100dvh}
+ .exhibit{display:none}
+ .phone{width:100%;max-width:390px;height:100dvh;max-height:844px;border-radius:0;box-shadow:none}
+ dialog{bottom:0}
+ #nav{padding-bottom:max(13px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:background .15s,transform .15s}
+ button:active{transform:scale(.98)}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+ <aside class="exhibit">
+  <div class="wordmark">aliyah<span>.</span></div>
+  <h1>The next<br>small thing.</h1>
+  <p>A little less to remember.<br>A little more room to be here.</p>
+  <div class="caption">INTERACTIVE DESIGN PREVIEW<br>The Imani family · December 4, 2026<br><br>Use the time chip to explore a full day.<br>Sample changes stay in this browser.</div>
+ </aside>
+ <div class="phone" aria-label="Aliyah interactive app">
+  <div class="status" aria-hidden="true">
+   <span id="clock">6:42 PM</span>
+   <svg viewBox="0 0 60 20"><path d="M2 15v-3m4 3V9m4 6V6m4 9V3M21 7q7-7 14 0m-11 3q4-4 8 0m-5 3h2"/><rect x="41" y="5" width="15" height="10" rx="2"/><path d="M59 8v4M44 8h9v4h-9z"/></svg>
+  </div>
+  <header class="header">
+   <button class="child-button" onclick="A.go('circle')" aria-label="View Nora’s family profile">
+    <span class="child-art" aria-hidden="true">n.</span>
+    <span><b>Nora</b><small>5 months · your little circle</small></span>
+   </button>
+   <button id="phase" onclick="A.phase()" aria-label="Explore times of day"></button>
+  </header>
+  <main id="content" aria-label="Current page"></main>
+  <div class="dock-wrap">
+   <div class="dock-caption">KEEP A LITTLE DETAIL</div>
+   <div id="dock" role="group" aria-label="Quick care logging"></div>
+  </div>
+  <nav id="nav" aria-label="Main navigation"></nav>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+ </div>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+ <div class="sheet-head">
+  <h2 id="sheetTitle"></h2>
+  <button class="close" onclick="A.close()" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+ </div>
+ <div class="sheet-body" id="sheetBody"></div>
+</dialog>
+<script>
+(function aliyah(){
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={
+sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11',
+feed:'M9 3h6v4l2 3v11H7V10l2-3V3m0 4h6m-5 6h3m-3 4h3',
+sleep:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11',
+diaper:'M4 6h16l1 5-5 10H8L3 11l1-5m0 5h5l3 3 3-3h6',
+plus:'M12 5v14M5 12h14',
+today:'M3 11l9-8 9 8v10h-7v-7h-4v7H3V11',
+journal:'M5 3h14v18H5V3m4 5h6m-6 4h6m-6 4h3',
+plan:'M7 3v4m10-4v4M3 10h18M3 5h18v16H3V5',
+circle:'M16 21v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2M17 4a4 4 0 0 1 0 8m3 3 2 6M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+close:'M6 6l12 12M6 18 18 6',
+arrow:'M5 12h14m-5-5 5 5-5 5',
+check:'m5 12 4 4L19 6',
+note:'M5 3h14v18H5V3m4 5h6m-6 4h6',
+meal:'M5 3v7m3-7v7M3 7h7m-4 3v11M17 3v18m0-18c-4 2-4 9 0 9'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]||paths.note}"/></svg>`;
+const seed={
+version:2,phase:'evening',left:false,carer:'Amal',
+handoff:'Sleep sack is in the top drawer. The humming song helped this afternoon.',
+routine:'Bottle, a book, then the humming song.',
+bed:'19:00',nap:null,
+events:[
+{id:'a',kind:'feed',date:'2026-12-04',time:'17:15',detail:'Bottle · 120 ml',note:'',by:'Jules'},
+{id:'b',kind:'diaper',date:'2026-12-04',time:'16:50',detail:'Wet diaper',note:'',by:'Amal'},
+{id:'c',kind:'sleep',date:'2026-12-04',time:'14:05',detail:'Nap · 48 min',note:'Woke at 2:53 PM.',by:'Jules'}
+],
+visits:[{
+id:'v1',title:'Well-child visit',date:'2026-12-08',time:'10:00',
+place:'Dr. Chen · Maple Pediatrics',
+remind:'Day before + 1 hour before',
+questions:'Ask about starting solids.\nReview our sleep notes.',
+packed:[false,false,false]
+}]
+};
+let s;
+try{
+ s=JSON.parse(localStorage.getItem('aliyah-now-v2'));
+ if(s?.version!==2)s=null;
+}catch{}
+s=s||structuredClone(seed);
+let page='today',filter='all',undo=null,toastTimer,opener;
+const phases={
+morning:{
+time:'07:20',label:'Morning',title:'A little room\nto begin.',
+sub:'The first small things, in one place.',
+next:'Your morning, together',
+body:'A fresh diaper, a feed, a little time together. Follow Nora’s lead.',
+action:'Add a morning note',sky:'sun'
+},
+afternoon:{
+time:'13:40',label:'Afternoon',title:'Find your\nafternoon rhythm.',
+sub:'Less remembering. More being here.',
+next:'Pick up where you left off',
+body:'A quiet moment? Start a sleep timer without leaving this screen.',
+action:'Start sleep timer',sky:'sun'
+},
+evening:{
+time:'18:42',label:'Evening',title:'An easy landing\nfor both of you.',
+sub:'The day is winding down. You can, too.',
+next:'Your evening rhythm',body:'',action:'View bedtime plan',sky:'moon'
+},
+night:{
+time:'02:10',label:'Night',title:'Small hours.\nA little less effort.',
+sub:'The essentials, with the lights turned down.',
+next:'Here for the next wake-up',
+body:'Feed, change, settle. Record only what helps you.',
+action:'Log a feed',sky:'moon'
+}
+};
+const now=()=>phases[s.phase].time;
+const pretty=t=>{
+ const [h,m]=t.split(':').map(Number);
+ return `${h%12||12}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`;
+};
+const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+function save(){
+ try{localStorage.setItem('aliyah-now-v2',JSON.stringify(s))}
+ catch{toast('Storage is unavailable. Changes last for this visit.')}
+}
+function toast(t,canUndo=false){
+ clearTimeout(toastTimer);
+ $('toast').innerHTML=`<span>${esc(t)}</span>${canUndo?'<button onclick="A.undo()">Undo</button>':''}`;
+ $('toast').hidden=false;
+ toastTimer=setTimeout(()=>{$('toast').hidden=true},6500);
+}
+function change(fn,message){
+ undo=JSON.stringify(s);fn();save();render();
+ if(message)toast(message,true);
+}
+function open(title,body){
+ opener=document.activeElement;
+ $('sheetTitle').textContent=title;
+ $('sheetBody').innerHTML=body;
+ if(!$('sheet').open)$('sheet').showModal();
+}
+function close(){
+ $('sheet').close();
+ if(opener?.isConnected)opener.focus();
+}
+function button(text,action,cls='primary'){
+ return `<button class="${cls}" onclick="${action}">${text}</button>`;
+}
+function field(label,name,value='',type='text',extra=''){
+ return `<label class="field">${label}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;
+}
+function area(label,name,value=''){
+ return `<label class="field">${label}<textarea name="${name}" maxlength="1800">${esc(value)}</textarea></label>`;
+}
+function eventRow(r){
+ return `<button class="record" onclick="A.entry('${r.id}')">
+ <span class="tile ${r.kind}">${icon(r.kind)}</span>
+ <span class="grow"><b>${esc(r.detail)}</b><small>${esc(r.by)}${r.note?' · Note added':''}</small></span>
+ <time>${pretty(r.time)}</time></button>`;
+}
+function visitCard(v){
+ return `<button class="visit" onclick="A.visit('${v.id}')">
+ <span class="date-tile"><small>${new Date(v.date+'T12:00:00').toLocaleDateString('en-US',{month:'short'})}</small><b>${Number(v.date.slice(-2))}</b></span>
+ <span class="grow"><b>${esc(v.title)}</b><small>${pretty(v.time)} · ${esc(v.place)}</small>
+ <span class="reminder">◷ ${esc(v.remind==='Off'?'Reminder off':v.remind)}</span></span>${icon('arrow')}</button>`;
+}
+function today(){
+ const p=phases[s.phase];
+ const ev=s.events.filter(r=>r.date==='2026-12-04'&&r.time<=now()).sort((a,b)=>b.time.localeCompare(a.time));
+ const recent=k=>ev.find(r=>r.kind===k);
+ return `<div class="heading">
+ <p class="eyebrow">FRIDAY, DECEMBER 4</p>
+ <h1>${p.title.replace('\n','<br>')}</h1><p class="muted">${p.sub}</p></div>
+ <div class="orbit-card">
+ <svg class="orbit" viewBox="0 0 320 100" aria-hidden="true">
+ <path d="M-30 100Q160-65 350 100" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6"/>
+ <circle cx="${s.phase==='morning'?50:s.phase==='afternoon'?160:270}" cy="${s.phase==='afternoon'?18:60}" r="23" fill="var(--gold)"/>
+ <path d="M260 47a14 14 0 0 0 18 18 14 14 0 1 1-18-18" fill="var(--ink)" opacity="${s.phase==='evening'||s.phase==='night'?1:0}"/></svg>
+ <div class="between"><span class="eyebrow">${p.next}</span><span class="tiny">${s.phase==='evening'?pretty(s.bed):'FAMILY PACE'}</span></div>
+ <p class="rhythm">${esc(s.phase==='evening'?s.routine:p.body)}</p>
+ ${button(p.action,"A.context()",'soft')}
+ <small class="muted">Your family’s rhythm. Always room to adjust.</small></div>
+ ${s.nap?`<div class="sleep-banner"><span>${icon('sleep')} Sleep in progress <b id="elapsed"></b></span>${button('End sleep','A.endSleep()','small-button')}</div>`:''}
+ <div class="between section-title"><h2>Last little things</h2>${button('Journal →',"A.go('journal')",'text')}</div>
+ <div class="last-grid">${['feed','sleep','diaper'].map(k=>`<button onclick="A.log('${k}')">${icon(k)}<span>${k==='diaper'?'Diaper':k==='feed'?'Feed':'Sleep'}</span><b>${recent(k)?pretty(recent(k).time):'No entry yet'}</b></button>`).join('')}</div>
+ ${s.visits.length?`<div class="between section-title"><h2>Coming up</h2>${button('Plan →',"A.go('plan')",'text')}</div>${visitCard([...s.visits].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0])}`:''}
+ <div class="handoff"><span class="avatar">${s.carer[0]}</span><span class="grow"><b>${esc(s.carer)} is caring now</b><small>${esc(s.handoff)}</small></span>${button('Handoff','A.handoff()','text')}</div>
+ <p class="footnote">Sample day · entries shown up to ${pretty(now())}. Saved on this device.</p>`;
+}
+function journal(){
+ const ev=[...s.events].filter(r=>filter==='all'||r.kind===filter).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+ let last='';
+ return `<p class="eyebrow">THE DETAILS YOU KEPT</p><h1>Nora’s journal.</h1><p class="muted">A record of care, without a score.</p>
+ <div class="chips">${['all','feed','sleep','diaper','note','meal'].map(k=>button(k==='all'?'All':k[0].toUpperCase()+k.slice(1),`A.filter('${k}')`,filter===k?'chip selected':'chip')).join('')}</div>
+ ${ev.length?ev.map(r=>{
+ let label=last!==r.date?`<h2 class="date-heading">${dateLabel(r.date)}</h2>`:'';
+ last=r.date;return label+eventRow(r);
+ }).join(''):'<div class="empty">No entries here yet. Add what matters to you.</div>'}
+ <p class="footnote">Missing entries mean care wasn’t recorded.</p>`;
+}
+function plan(){
+ return `<div class="between"><p class="eyebrow">MAKE SPACE FOR WHAT’S NEXT</p></div>
+ <h1>A little ahead.</h1><p class="muted">Appointments, questions, and the familiar rhythm.</p>
+ ${button(icon('plus')+' Add appointment','A.visit()','primary')}
+ <h2 class="section-title">Appointments</h2>
+ ${s.visits.length?[...s.visits].sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).map(visitCard).join(''):'<div class="empty">Nothing scheduled. Add your next appointment above.</div>'}
+ <div class="paper"><div class="between"><h2>Evening rhythm</h2>${button('Edit','A.routine()','text')}</div>
+ <p class="rhythm">${pretty(s.bed)}</p><p>${esc(s.routine)}</p>
+ <small class="muted">A time your family chose, not a sleep prediction.</small></div>
+ <div class="notice">Reminders appear inside this preview. Phone notifications need a connected app and your permission.</div>`;
+}
+function circle(){
+ return `<p class="eyebrow">THE PEOPLE & LITTLE THINGS</p><h1>Nora’s circle.</h1>
+ <div class="profile"><span class="child-art">n.</span><div><h2>Nora Imani</h2><p class="muted">5 months · The Imani family</p></div></div>
+ <div class="paper"><h2>Care, together.</h2>
+ <div class="person"><span class="avatar">A</span><span class="grow"><b>Amal Imani</b><small>Parent · you</small></span><span class="pill">${s.carer==='Amal'?'Caring now':'Parent'}</span></div>
+ <div class="person"><span class="avatar peach">J</span><span class="grow"><b>Jules Imani</b><small>Parent · sample profile</small></span><span class="pill">${s.carer==='Jules'?'Caring now':'Parent'}</span></div>
+ ${button('Prepare a handoff','A.handoff()','soft')}</div>
+ <div class="paper"><h2>What helps Nora</h2><p>${esc(s.handoff)}</p>${button('Edit care note','A.careNote()','text')}</div>
+ <div class="paper"><h2>Make it yours</h2><div class="between"><span>Prefer your left thumb?</span>
+ <button class="switch" role="switch" aria-checked="${s.left}" aria-label="Left thumb layout" onclick="A.hand()"><span></span></button></div>
+ <p class="muted tiny">Moves Feed to the left and More to the right.</p></div>
+ <div class="notice">Interactive sample · stored in this browser only. No family accounts or messages are connected.</div>
+ ${button('Reset sample family','A.reset()','text danger')}`;
+}
+function render(){
+ document.body.dataset.phase=s.phase;
+ $('clock').textContent=pretty(now());
+ $('phase').innerHTML=icon(phases[s.phase].sky)+phases[s.phase].label+' ⌄';
+ $('content').innerHTML=({today,journal,plan,circle})[page]();
+ $('nav').innerHTML=['today','journal','plan','circle'].map(k=>`<button aria-label="${k[0].toUpperCase()+k.slice(1)}" ${page===k?'aria-current="page"':''} onclick="A.go('${k}')">${icon(k)}<span>${k[0].toUpperCase()+k.slice(1)}</span></button>`).join('');
+ $('dock').innerHTML=(s.left?['feed','sleep','diaper','plus']:['plus','diaper','sleep','feed']).map(k=>`<button class="${k==='feed'?'feed-button':''}" onclick="A.${k==='plus'?'more()':`log('${k}')`}">${icon(k)}<span>${k==='plus'?'More':k[0].toUpperCase()+k.slice(1)}</span></button>`).join('');
+ tick();
+}
+function go(p){page=p;render();$('content').scrollTop=0}
+function phase(){
+ open('A day with Nora',`<p class="muted">Explore what comes forward at different times. This changes the sample clock, not your records.</p>
+ <div class="phase-options">${Object.keys(phases).map(k=>button(`${icon(phases[k].sky)}<span>${phases[k].label}</span><small>${pretty(phases[k].time)}</small>`,`A.setPhase('${k}')`,s.phase===k?'option selected':'option')).join('')}</div>`);
+}
+function log(kind,id){
+ if(kind==='sleep'&&id===undefined){
+ open('A little rest',s.nap?
+ `<p>Sleep started at ${pretty(s.nap.time)}.</p>${button('End sleep & save','A.endSleep()')}`:
+ `<p class="muted">Start now, or add sleep that already happened.</p>${button('Start sleep timer','A.startSleep()')}<div class="gap"></div>${button('Add a past sleep',`A.sleepForm()`,'soft')}`);
+ return;
+ }
+ const r=id?s.events.find(x=>x.id===id):null;
+ const detail=r?.detail||({feed:'Bottle · 120 ml',diaper:'Wet diaper',sleep:'Nap · 45 min',note:'',meal:''})[kind];
+ open(r?'Edit entry':({feed:'A feed, remembered.',diaper:'A fresh start.',sleep:'Record past sleep',note:'Keep a little detail.',meal:'A little on the menu.'})[kind],
+ `<form onsubmit="A.saveEntry(event,'${kind}','${id||''}')">
+ ${kind==='diaper'?
+ `<label class="field">Diaper<select name="detail">${['Wet diaper','Dirty diaper','Wet & dirty diaper','Dry diaper'].map(d=>`<option ${detail===d?'selected':''}>${d}</option>`).join('')}</select></label>`:
+ kind==='feed'?
+ `<label class="field">Feed type<select name="feedType" onchange="A.feedType(this.value)">
+ <option ${!detail?.startsWith('Nursing')?'selected':''}>Bottle</option>
+ <option ${detail?.startsWith('Nursing')?'selected':''}>Nursing</option></select></label>
+ <div id="feedAmount">${field(detail?.startsWith('Nursing')?'Duration (minutes)':'Amount (ml)','amount',r?(detail.match(/\d+/)||['120'])[0]:120,'number','required min="1" max="2000" step="1"')}</div>`:
+ field(kind==='sleep'?'What happened?':kind==='meal'?'Food offered':'What would you like to remember?','detail',detail,'text','required maxlength="180"')}
+ <div class="two">${field('Date','date',r?.date||'2026-12-04','date','required')}${field('Time','time',r?.time||now(),'time','required')}</div>
+ ${area('Note (optional)','note',r?.note||'')}
+ <button type="submit" class="primary">${r?'Save changes':'Save '+(kind==='diaper'?'diaper':kind==='feed'?'feed':'entry')}</button></form>
+ ${r?button('Delete entry',`A.deleteEntry('${id}')`,'text danger wide'):''}`);
+}
+function saveEntry(ev,kind,id){
+ ev.preventDefault();
+ const f=new FormData(ev.target);
+ const detail=kind==='feed'?`${f.get('feedType')} · ${f.get('amount')} ${f.get('feedType')==='Bottle'?'ml':'min'}`:String(f.get('detail')).trim();
+ if(!detail)return;
+ const r={
+ id:id||crypto.randomUUID(),kind,date:String(f.get('date')),time:String(f.get('time')),
+ detail,note:String(f.get('note')).trim(),by:'Amal'
+ };
+ if(id)r.by=s.events.find(x=>x.id===id)?.by||'Amal';
+ close();
+ change(()=>{s.events=s.events.filter(x=>x.id!==id);s.events.push(r)},'Entry saved.');
+}
+function more(){
+ open('What would you like to keep?',`<div class="more-grid">
+ ${['feed','sleep','diaper','meal','note'].map(k=>button(icon(k)+k[0].toUpperCase()+k.slice(1),`A.log('${k}')`,'option')).join('')}
+ ${button(icon('plan')+'Appointment','A.visit()','option')}</div>
+ <p class="footnote">Your record can be as simple as your day needs.</p>`);
+}
+function startSleep(){
+ close();
+ change(()=>{s.nap={start:Date.now(),time:now(),date:'2026-12-04'}},'Sleep timer started.');
+}
+function tick(){
+ if(s.reminder&&Date.now()>=s.reminder.at&&!$('sheet').open){
+ const id=s.reminder.id;s.reminder=null;save();reminder(id);
+ }
+ const n=$('elapsed');
+ if(n&&s.nap){
+ const m=Math.max(0,Math.floor((Date.now()-s.nap.start)/60000));
+ n.textContent=m<1?'Just started':`${m} min`;
+ }
+}
+function endSleep(){
+ if(!s.nap)return;
+ const n=s.nap,m=Math.max(1,Math.round((Date.now()-n.start)/60000));
+ close();
+ change(()=>{
+ s.events.push({
+ id:crypto.randomUUID(),kind:'sleep',date:n.date,time:n.time,
+ detail:`Sleep · ${m} min`,note:'Recorded with the sleep timer.',by:'Amal'
+ });
+ s.nap=null;
+ },'Sleep saved.');
+}
+function visit(id){
+ const v=s.visits.find(x=>x.id===id);
+ if(!v){visitForm();return}
+ open(v.title,`<p class="eyebrow">${dateLabel(v.date)} · ${pretty(v.time)}</p><p>${esc(v.place)}</p>
+ <div class="reminder-box">${icon('plan')}<div><b>${esc(v.remind==='Off'?'Reminders off':v.remind)}</b><small>In-app preview · phone alerts aren’t connected</small></div></div>
+ <h2>Ready when you are.</h2>
+ ${['Bring care notes','Pack a spare outfit','Bring insurance details'].map((t,i)=>`<label class="check-row"><input type="checkbox" ${v.packed[i]?'checked':''} onchange="A.pack('${id}',${i},this.checked)"><span>${t}</span></label>`).join('')}
+ <form onsubmit="A.questions(event,'${id}')">${area('Questions for the visit','questions',v.questions)}
+ <button class="primary" type="submit">Save questions</button></form>
+ <div class="gap"></div>${button('Preview reminder',`A.reminder('${id}')`,'soft')}
+ <div class="gap"></div>${button('Edit appointment & reminders',`A.visitForm('${id}')`,'soft')}`);
+}
+function visitForm(id){
+ const v=s.visits.find(x=>x.id===id);
+ open(v?'Edit appointment':'A date to remember.',
+ `<form onsubmit="A.saveVisit(event,'${id||''}')">
+ ${field('Appointment','title',v?.title||'','text','required maxlength="100" placeholder="Well-child visit"')}
+ <div class="two">${field('Date','date',v?.date||'2026-12-08','date','required')}${field('Time','time',v?.time||'10:00','time','required')}</div>
+ ${field('Clinician or location','place',v?.place||'','text','maxlength="140" placeholder="Who you’re seeing, and where"')}
+ <label class="field">Remind me<select name="remind">
+ ${['Day before + 1 hour before','Day before','1 hour before','Off'].map(t=>`<option ${t===(v?.remind||'Day before + 1 hour before')?'selected':''}>${t}</option>`).join('')}</select></label>
+ <p class="footnote">Saved as an in-app reminder in this preview.</p>
+ <button class="primary" type="submit">Save appointment</button></form>
+ ${v?button('Delete appointment',`A.deleteVisit('${id}')`,'text danger wide'):''}`);
+}
+function saveVisit(ev,id){
+ ev.preventDefault();
+ const f=new FormData(ev.target),old=s.visits.find(x=>x.id===id);
+ const v={
+ id:id||crypto.randomUUID(),title:String(f.get('title')).trim(),
+ date:String(f.get('date')),time:String(f.get('time')),
+ place:String(f.get('place')).trim(),remind:String(f.get('remind')),
+ questions:old?.questions||'',packed:old?.packed||[false,false,false]
+ };
+ if(!v.title)return;
+ close();
+ change(()=>{s.visits=s.visits.filter(x=>x.id!==id);s.visits.push(v)},'Appointment saved.');
+}
+function reminder(id){
+ const v=s.visits.find(x=>x.id===id);
+ if(!v)return;
+ open('A date for Nora.',
+ `<p class="eyebrow">APPOINTMENT REMINDER · PREVIEW</p>
+ <h2>${esc(v.title)}</h2>
+ <p>${dateLabel(v.date)} · ${pretty(v.time)}<br>${esc(v.place)}</p>
+ ${button('Review visit',`A.visit('${id}')`)}<div class="gap"></div>
+ ${button('Remind me in 15 minutes',`A.snooze('${id}')`,'soft')}
+ <p class="footnote">Snooze works while this preview is open. Phone notifications aren’t connected.</p>`);
+}
+function routine(){
+ open('Your evening rhythm',`<form onsubmit="A.saveRoutine(event)">
+ ${field('A time that works for you','bed',s.bed,'time','required')}
+ ${area('The little things that help','routine',s.routine)}
+ <button type="submit" class="primary">Save rhythm</button></form>`);
+}
+function careNote(){
+ open('What helps Nora',`<form onsubmit="A.saveNote(event)">
+ ${area('For the next pair of hands','note',s.handoff)}
+ <button class="primary" type="submit">Save care note</button></form>`);
+}
+function handoff(){
+ open('A softer change of hands.',`<p class="muted">Recent care and the little things that help.</p>
+ <div class="paper compact">${s.events.filter(r=>r.date==='2026-12-04'&&r.time<=now()).sort((a,b)=>b.time.localeCompare(a.time)).slice(0,3).map(r=>`<p><b>${pretty(r.time)}</b> · ${esc(r.detail)}</p>`).join('')||'<p>No entries yet at this time.</p>'}</div>
+ <p>${esc(s.handoff)}</p>
+ <p class="footnote">Switching the caregiver updates this local preview only.</p>
+ ${button(`Hand care to ${s.carer==='Amal'?'Jules':'Amal'}`,'A.transfer()')}`);
+}
+function reset(){
+ open('Start fresh?',`<p>This clears changes to the sample family on this device.</p>
+ ${button('Reset sample family','A.confirmReset()','primary')}`);
+}
+window.A={
+ go,phase,log,more,startSleep,endSleep,visit,visitForm,saveVisit,saveEntry,reminder,routine,careNote,handoff,reset,close,
+ snooze:id=>{
+ s.reminder={id,at:Date.now()+900000};save();close();
+ toast('Reminder snoozed for 15 minutes while the preview is open.');
+ },
+ setPhase:k=>{s.phase=k;close();save();render()},
+ context:()=>s.phase==='evening'?routine():s.phase==='afternoon'?log('sleep'):log(s.phase==='night'?'feed':'note'),
+ filter:k=>{filter=k;render()},
+ entry:id=>{const r=s.events.find(x=>x.id===id);if(r)log(r.kind,id)},
+ sleepForm:()=>log('sleep',''),
+ feedType:t=>{
+ $('feedAmount').innerHTML=field(t==='Bottle'?'Amount (ml)':'Duration (minutes)','amount',t==='Bottle'?120:10,'number','required min="1" max="2000" step="1"');
+ },
+ deleteEntry:id=>{
+ close();change(()=>{s.events=s.events.filter(x=>x.id!==id)},'Entry deleted.');
+ },
+ deleteVisit:id=>{
+ close();change(()=>{s.visits=s.visits.filter(x=>x.id!==id)},'Appointment deleted.');
+ },
+ pack:(id,i,val)=>{s.visits.find(v=>v.id===id).packed[i]=val;save()},
+ questions:(ev,id)=>{
+ ev.preventDefault();
+ s.visits.find(v=>v.id===id).questions=String(new FormData(ev.target).get('questions')).trim();
+ save();close();toast('Questions saved.');
+ },
+ saveRoutine:ev=>{
+ ev.preventDefault();const f=new FormData(ev.target);close();
+ change(()=>{s.bed=String(f.get('bed'));s.routine=String(f.get('routine')).trim()},'Evening rhythm saved.');
+ },
+ saveNote:ev=>{
+ ev.preventDefault();const note=String(new FormData(ev.target).get('note')).trim();close();
+ change(()=>{s.handoff=note},'Care note saved.');
+ },
+ transfer:()=>{
+ close();change(()=>{s.carer=s.carer==='Amal'?'Jules':'Amal'},'Caregiver updated.');
+ },
+ hand:()=>{s.left=!s.left;save();render()},
+ undo:()=>{
+ if(!undo)return;s=JSON.parse(undo);undo=null;save();render();toast('Change undone.');
+ },
+ confirmReset:()=>{
+ close();s=structuredClone(seed);undo=null;save();go('today');toast('Sample family restored.');
+ }
+};
+$('sheet').addEventListener('click',ev=>{
+ if(ev.target===$('sheet')){
+ const r=$('sheet').getBoundingClientRect();
+ if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)close();
+ }
+});
+render();
+setInterval(tick,15000);
+})();
+</script>
+</body>
+</html>

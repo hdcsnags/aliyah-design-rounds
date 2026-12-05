@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design A creative pass: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; Creative pass</a>
+<h1>Design A, creative pass: the designer's notes</h1>
+<h1>Aliyah — Creative Pass Notes ("Living Rhythm, One-Thumb Care")</h1>
+<h2>1. The Product Shift: From Static Tracker to a Living, One-Handed Care Companion</h2>
+<p>the founder's brief for this final Round 1 pass asked for four things simultaneously:
+1. <strong>Allow a parent to add necessary data while surfacing pertinent data at different times of the day.</strong>
+2. <strong>Make appointment reminders and clinical visit prep a real feature of the app.</strong>
+3. <strong>Design genuinely for a parent using the app with one hand</strong> (while holding a baby, a bottle, or a stroller).
+4. <strong>Keep it a true, shippable go-to-market product</strong> — not an experimental wireframe that sacrifices clarity or everyday trust.</p>
+<p>Looking honestly at our previous mockup (<code>notes.md</code> + <code>theme-notes.md</code>), the warm nursery visual system and shared family Playbook were strong, <strong>but three real-world ergonomic and product gaps kept it from feeling like a category-defining 2027 App Store product</strong>:
+- <strong>Top-corner reach penalty</strong>: The child switcher, <code>Ask Aliyah</code>, theme toggle, and all sub-tabs (<code>Brands / Foods / What Works / Sleep Plan</code>) sat at the very top of the 844px screen—forcing a two-handed grip or awkward palm-shimmy every time a parent switched views.
+- <strong>Time-blind dashboard</strong>: The <code>Today</code> screen looked structurally identical at 7:30 AM, 1:20 PM, 6:50 PM, and 2:45 AM, forcing parents to scan past midday groceries or sleep charts during a bleary-eyed 3 AM feed.
+- <strong>No appointment or visit-prep loop</strong>: Parents had a 14-day pediatrician export tucked away in Insights, but nowhere to track upcoming checkups, arm reminders, jot down 3 AM questions for the doctor, or prepare for AAP well-child visits.</p>
+<p>This creative pass rebuilds the interaction architecture around <strong>Circadian Pertinence + Thumb-First Ergonomics + Pediatric Visit Intelligence</strong>, while keeping 100% of the shared-family features that make Aliyah uniquely defensible (Active vs. Retired Brands, Food &amp; Reaction Ledger, Granular Care Circle Sharing Switches, Zero-Install Grandparent Web Link, Double-Dose Med Protection, and Quiet Sanctuary).</p>
+<hr />
+<h2>2. Design Research &amp; How It Shaped Every Decision</h2>
+<h3>A. One-Handed Ergonomics &amp; Touch Target Standards</h3>
+<ul>
+<li><strong>Steven Hoober's Mobile Grip &amp; Thumb-Zone Research</strong> (<em>Designing Mobile Interfaces</em>, UXmatters / Smashing Magazine field studies): Found that <strong>~49% of mobile users operate phones one-handed</strong> and <strong>~75% of all touch interactions are driven by the thumb</strong>. On a modern <code>390×844</code> phone, the bottom third is the <strong>Natural Comfort Arc</strong>, the middle is the <strong>Stretch Zone</strong>, and the top corners are the <strong>Hard-to-Reach Danger Zone</strong>—a problem amplified dramatically when the other arm is cradling a 19 lb baby.</li>
+<li><strong>Apple Human Interface Guidelines (44×44 pt minimum hit target) &amp; Material Design 3 (48×48 dp, ≥8dp spacing)</strong>: Bottom sheets with full-width bottom CTAs and expanded hit regions drastically cut mis-taps during low-sleep, one-handed use.</li>
+</ul>
+<p><strong>How we translated this into <code>mockup.html</code>:</strong>
+- <strong>Horizon vs. Cockpit Split</strong>: The top ~30% of the screen is now a <strong>read-only Ambient Horizon</strong> (warm circadian glow, child identity, and our custom <strong>24-Hour Circadian Day Arc SVG</strong>). You <em>read</em> the top; you <em>act</em> in the bottom 40%.
+- <strong>Two-Tier Bottom Thumb Cockpit</strong>:
+  - <strong>Bottom-Anchored Sub-Tabs</strong>: On <code>Visits</code>, <code>Playbook</code>, and <code>Team</code>, sub-tabs (<code>Upcoming / Patterns / Growth</code>, <code>Brands / Foods / Rules / Sleep</code>, <code>Circle / Groceries / Handoff / Calm</code>) sit directly above the bottom dock—inside the green natural thumb arc—just like Safari's bottom address bar.
+  - <strong>One-Tap Express Rail (on <code>Now</code>)</strong>: Context-smart 1-tap logging pills tailored to the hour (<code>5 oz Bobbie</code>, <code>Vit D3</code>, <code>Start Nap</code>, <code>Quiet Diaper</code>, <code>Ask Aliyah</code>) with an immediate <strong>Thumb-Reachable Undo Toast</strong> so accidental taps are stress-free.
+  - <strong>Dominant-Side <code>+</code> Action Orb + Right/Left Thumb Flip</strong>: A <code>52×52px</code> tactile <code>+</code> orb anchors to the right thumb by default and flips cleanly to the left edge for left-handed use (<code>Right Thumb ↔ Left Thumb</code>, available both in the Studio Bar and inside <code>Team → Calm</code>).
+  - <strong>Bottom-Anchored Quick-Add Sheet</strong>: Category tabs (<code>Milk / Solids / Diaper / Sleep / Meds / Visit</code>), <code>48×44px</code> <strong>Thumb Steppers</strong> (<code>− / +</code> for oz/mL and minutes), and the full-width Save CTA all live at the bottom edge of the drawer—zero top-corner reaching.
+  - <strong>Interactive "Thumb Arc Guide" Overlay</strong>: Toggling <strong>Thumb Arc Guide</strong> overlays Steven Hoober's green comfort arc, yellow stretch arc, and red horizon directly on the 390×844 screen (and mirrors when flipping Right ↔ Left thumb), visually proving every daily action sits inside comfortable one-handed reach.</p>
+<h3>B. Competitive Baby-App Friction (2025–2026 Market Analysis)</h3>
+<ul>
+<li><strong>Parent UX feedback on Huckleberry &amp; Nara Baby</strong> (Reddit <em>r/beyondthebump</em>, App Store &amp; product UX analyses):</li>
+<li>Parents love <strong>Nara Baby's</strong> calm clarity and separate caregiver accounts, but resent its sudden paywall shift and occasional small-button mis-taps at 3 AM.</li>
+<li>Parents value <strong>Huckleberry's</strong> predictive SweetSpot® nap windows, but complain of dashboard clutter, promotional upsells, and harsh visual transitions in dark nurseries.</li>
+<li>Across every app, the #1 complaint is <strong>"tracking feels like data entry"</strong>—parents want 1-tap presets, reliable live timers, zero 3 AM glare, and effortless partner/grandparent sync without sharing a single login.</li>
+</ul>
+<p><strong>How Aliyah differentiates to win the market:</strong>
+- <strong>Zero-clutter 3 AM Salt-Lamp Sanctuary</strong>: At 2:45 AM, Aliyah automatically strips away midday clutter (no charts, no grocery counts) and swaps to <strong>4 oversized, low-glare thumb pads</strong> (<code>Log 5 oz Bottle</code>, <code>Nurse · Right</code> remembering Left was last, <code>Quiet Diaper</code>, <code>Back to Sleep</code>) plus double-dose med safety and a 1-tap <code>+ Save Q for Dr. Patel</code>.
+- <strong>Shared Family Operating Manual (Team + Playbook + Zero-Install Web Link)</strong>: Competitors treat grandparents and sitters as an afterthought. Aliyah gives them a zero-install mobile web link with giant bottom-anchored log buttons and hard-to-miss <em>Avoid Foods / Active Formula</em> guardrails, governed by per-member Sharing Switches.</p>
+<h3>C. Pediatric Visit &amp; Appointment Prep Research (AAP Bright Futures)</h3>
+<ul>
+<li><strong>AAP Bright Futures 9-Month Well-Child Guidelines</strong> (AAP.org, KidsHealth, pediatric intake UX literature):</li>
+<li>At 9 months, parents juggle milestone checks (sitting unsupported, waving bye-bye, pincer grasp, babbling, pulling to stand), anemia/lead screenings, seasonal vaccines, table-food transitions, and night-waking anxiety—and frequently <strong>blank out on their questions</strong> once inside the exam room.</li>
+<li>Best-in-class pediatric UX bridges home life to the clinic via: (1) a running <strong>"What's on your mind?" question pad</strong> collected over days/weeks, (2) bite-sized visual milestone check-ins instead of waiting-room clipboards, (3) transparent vaccine expectations + weight-based fever dosing guidance, and (4) a clean one-screen <strong>Doctor Visit Agenda</strong>.</li>
+</ul>
+<p><strong>How we built Appointments &amp; Reminders into Aliyah:</strong>
+- <strong>Promoted to Tab 2 (<code>Visits</code>) + Surfaced on <code>Now</code></strong>:
+  - Upcoming visits (<code>9-Month Checkup · Today 10:30 AM</code>, <code>First Pediatric Dental Check · Dec 10</code>, <code>Peanut Butter Allergy Trial · Dec 12</code>, <code>Sitter Shift · Dec 18</code>) carry customizable multi-stage reminders (<code>1 Day Before</code>, <code>2 Hrs Before</code>, <code>30m Before</code>) and automatically surface as the <strong>Pertinent Priority Card on <code>Now</code></strong> when the day arrives.
+  - <strong>The 3 AM → 10:30 AM Question Loop</strong>: A parent awake at 2:45 AM taps <code>+ Save Q</code> with one thumb; that question lands immediately in Maya's <strong>10:30 AM Visit Prep Agenda</strong> and auto-populates into the <strong>14-Day Pediatrician Summary PDF</strong>.
+  - <strong>Full Creation Flow</strong>: Tap the <code>+</code> Orb → <code>Visit</code> (or <code>+ Add</code> in <code>Visits</code>) to schedule a new Pediatrician, Vaccine, Dental, Allergy Trial, or Sitter reminder in seconds with one hand.</p>
+<hr />
+<h2>3. Circadian Pertinence Map (How <code>Now</code> Adapts Across 24 Hours)</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Day-Part</th>
+<th>Atmosphere &amp; Palette</th>
+<th>Pertinent Data Surfaced</th>
+<th>Smart 1-Tap Thumb Rail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Morning · 7:30 AM</strong></td>
+<td><em>Sunrise Honey-Peach</em> (<code>#FCF6EE</code> + warm gold glow)</td>
+<td>Overnight stretch (<code>10h 45m</code>), <strong>10:30 AM 9m Checkup countdown</strong> + <code>Open Visit Prep</code>, daily <strong>Vitamin D3</strong> 1-tap lock, Safe oat breakfast idea</td>
+<td><code>5 oz Bobbie</code>, <code>Vit D3</code>, <code>Breakfast</code>, <code>Wet Diaper</code>, <code>Ask Aliyah</code></td>
+</tr>
+<tr>
+<td><strong>Midday · 1:20 PM</strong></td>
+<td><em>Warm Peach-Linen</em> (<code>#FAF3EC</code> sunlit muslin)</td>
+<td><strong>Circadian Day Arc</strong> at Nap 2 window (<code>2:15 PM</code>), live Start/End Nap timer, lunch Avocado tummy-watch note, <strong>Grandma Rosa 3:30 PM</strong> handoff strip</td>
+<td><code>Start Nap</code>, <code>Diaper + GI</code>, <code>5 oz Bobbie</code>, <code>Solids</code>, <code>Ask Aliyah</code></td>
+</tr>
+<tr>
+<td><strong>Evening · 6:50 PM</strong></td>
+<td><em>Rosewood Dusk</em> (<code>#F6ECE6</code> + soft plum twilight)</td>
+<td>Interactive <strong>Bedtime Wind-Down Checklist</strong> (Bath / 6 oz Bobbie / Rain 50% / 1.0 TOG Sack), full-day balance totals, tonight's <strong>On-Duty shift</strong> (David), next appointment preview</td>
+<td><code>6 oz Bed Bottle</code>, <code>Start Bedtime</code>, <code>Diaper</code>, <code>+ Q for Dr.</code>, <code>Ask Aliyah</code></td>
+</tr>
+<tr>
+<td><strong>3 AM Night · 2:45 AM</strong></td>
+<td><em>Himalayan Salt-Lamp</em> (<code>#16100F</code> warm cocoa, zero blue light)</td>
+<td>Time since last feed (<code>3h 25m</code>), last nursing side (<code>Start Right</code>), <strong>Night Meds Clear</strong> (Tylenol <code>3.75 mL</code> / Gas Drops), <strong>4 oversized thumb pads</strong>, <code>+ 3 AM Q for Dr.</code>, 4-4-4 breathing</td>
+<td><code>5 oz Bottle</code>, <code>Quiet Diaper</code>, <code>+ 3 AM Q</code>, <code>Ask Aliyah</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>4. Go-to-Market Information Architecture (4 Clean Tabs)</h2>
+<ol>
+<li><strong><code>Now</code></strong>: Living circadian command center, 24h Day Arc, time-of-day pertinent card, 1-tap express rail, live timeline with anchored caregiver notes.</li>
+<li><strong><code>Visits</code></strong>: Appointments &amp; smart reminders (<code>Upcoming</code>), Visit Prep sheet (Bright Futures checklist, parent question pad, vaccine/dosing care, 14-day PDF), clinical <code>Patterns</code>, and <code>Growth</code> + Keepsake Milestones.</li>
+<li><strong><code>Playbook</code></strong>: Active vs. Retired <code>Brands</code> (<code>Running Low → Groceries</code>), searchable <code>Foods</code> &amp; Reaction Ledger, What Works / Meds <code>Rules</code>, and age-adjusted <code>Sleep</code> Plan.</li>
+<li><strong><code>Team</code></strong>: <code>Circle</code> &amp; Granular Sharing Switches (with instant Sitter Pass revoke), Playbook-linked <code>Groceries</code> (with SMS export), Shift <code>Handoff</code> + Zero-Install Web Link, and <code>Calm</code> (One-Handed Right/Left Thumb settings, Thumb-Zone guide, Quiet Sanctuary flip cards &amp; 4-4-4 breathing).</li>
+</ol>
+<hr />
+<h2>5. How to Explore <code>mockup.html</code></h2>
+<p>Open <code>mockup.html</code> in any browser (zero external requests, fully self-contained):
+- Tap <strong>7:30 AM → 1:20 PM → 6:50 PM → 2:45 AM</strong> in the top bar (or tap the time pill inside the phone) to experience the circadian shift in palette, Circadian Arc beacon, pertinent priority cards, and 1-tap express defaults.
+- Toggle <strong>Thumb Arc Guide</strong> and flip <strong>Right Thumb ↔ Left Thumb</strong> to verify Steven Hoober's natural comfort zone across every screen and bottom sheet.
+- Tap <strong>Open Visit Prep</strong> (or the <code>Visits</code> tab) to toggle reminders, check off Bright Futures 9m milestones, add a doctor question, and generate the 14-day Pediatrician Summary.
+- Tap the <strong><code>+</code> Rosewood Orb</strong> on the dominant thumb side to log a feed, GI diaper, solid food, or schedule a new appointment—then test the <strong>Undo</strong> button on the confirmation toast.
+- Switch to <strong>6 Screens</strong> for a full side-by-side storyboard across all four day-parts, Visits, and Playbook.</p></main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design C creative pass: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; Creative pass</a>
+<h1>Design C, creative pass: the designer's notes</h1>
+<p>Creative notes — <code>creative-notes.md</code></p>
+<p>The pass is <strong>“The next small thing.”</strong> Aliyah becomes a calm place to see what matters now and record care with one hand.</p>
+<ul>
+<li><strong>A home that changes with the day.</strong> Morning, afternoon, evening, and night bring forward different information. A visible sample-clock control makes every state reviewable. Night also changes the palette.</li>
+<li><strong>A permanent thumb dock.</strong> Feed, sleep, diaper, and additional entries stay within reach. A left-thumb preference reverses the dock. Forms open from the bottom.</li>
+<li><strong>Appointments become useful before the appointment.</strong> Create and edit visits, choose reminder timing, prepare questions, check packing items, and preview or snooze a reminder.</li>
+<li><strong>Care stays editable.</strong> Entries support correction, deletion, and undo. Sleep timing survives a reload. Handoffs combine recent care with a family-written note.</li>
+<li><strong>Warmth without clutter.</strong> Butter yellow, deep plum, apricot, and a small sun-to-moon illustration replace the previous all-brown treatment. Copy avoids scores, predictions, and pressure.</li>
+</ul>
+<p>I inspected the existing <code>mockup.html</code>; neither notes file was present. I used no external research. Reachability, contextual hierarchy, and forgiving corrections are design judgments in this pass.</p>
+<p>Verification: <strong>31 code assertions passed</strong>, covering navigation, time states, entries, sleep, appointments, reminder preview and snooze, questions, checklists, escaping, handoff, handedness, and reset. Browser rendering and physical one-handed use remain untested.</p>
+<p>The workspace is read-only, so I could not replace or create files. Below is the complete replacement for <code>mockup.html</code>. It stores sample changes locally and makes no external requests. Production delivery still needs authenticated family sharing and permission-based notification delivery.</p>
+<p><strong>Q1 — READY_TO_SHOW</strong>, as an interactive design prototype.</p></main>
+</body>
+</html>

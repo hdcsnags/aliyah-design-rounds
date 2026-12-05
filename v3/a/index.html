@@ -1,0 +1,4154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliyah — One-Handed Circadian Family Care App (Creative Pass)</title>
+<style>
+  :root {
+    /* Base Warm Peach-Linen & Rosewood Daylight Palette (Midday Default) */
+    --bg: #FAF3EC;
+    --surface: #FFFBF7;
+    --surface-2: #F4E8DE;
+    --surface-3: #EAD9CC;
+    --border: #ECDDD0;
+    --border-strong: #DFC9B8;
+    --ink: #3B2823;
+    --ink-2: #685048;
+    --ink-3: #7E655C;
+
+    /* Primary Warm Rosewood-Terracotta */
+    --rose: #A9584A;
+    --rose-btn: #A55345;
+    --rose-soft: #F6E2DA;
+    --rose-ink: #7A382D;
+    --rose-glow: rgba(169, 88, 74, 0.24);
+
+    /* Secondary Warm Apricot-Cinnamon */
+    --peach: #A45733;
+    --peach-btn: #A45733;
+    --peach-soft: #FAEBE0;
+    --peach-ink: #864322;
+
+    /* Harmonized Warm Status & Sleep Tones */
+    --safe: #496746;
+    --safe-bg: #EBF1E6;
+    --watch: #945914;
+    --watch-bg: #FCF0DC;
+    --avoid: #A53D39;
+    --avoid-btn: #A53D39;
+    --avoid-bg: #FAEAE7;
+    --avoid-border: rgba(165, 61, 57, 0.24);
+    --sleep: #6D4E67;
+    --sleep-bg: #F3EBF1;
+
+    /* Atmospheric Surfaces & Interactive Inks */
+    --btn-ink: #FFFBF7;
+    --dock-bg: rgba(255, 251, 247, 0.96);
+    --ambient-glow: rgba(242, 194, 172, 0.48);
+    --horizon-tint: rgba(246, 226, 218, 0.42);
+    --sanctuary-grad: linear-gradient(155deg, #AA594B 0%, #73404B 100%);
+    --breath-grad: radial-gradient(circle at 35% 30%, #F7DFD3 0%, #BC6B5B 62%, #8A586B 100%);
+    --shadow-sm: 0 2px 8px rgba(74, 42, 33, 0.045);
+    --shadow-md: 0 12px 28px rgba(74, 42, 33, 0.10);
+    --shadow-orb: 0 8px 22px rgba(145, 67, 54, 0.34);
+    --shadow-phone: 0 32px 80px rgba(58, 32, 24, 0.24), 0 6px 20px rgba(58, 32, 24, 0.11);
+
+    /* Studio Chrome */
+    --studio-bg: #F2E7DD;
+    --studio-panel: #FBF5EF;
+    --studio-border: #E5D4C6;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+    --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --radius-lg: 22px;
+    --radius-md: 16px;
+    --radius-sm: 11px;
+  }
+
+  /* Circadian Shift: Morning Sun (7:30 AM) */
+  .day-morning {
+    --bg: #FCF6EE;
+    --surface: #FFFDF9;
+    --surface-2: #F7ECE0;
+    --ambient-glow: rgba(247, 206, 152, 0.56);
+    --horizon-tint: rgba(252, 232, 204, 0.55);
+  }
+
+  /* Circadian Shift: Evening Dusk (6:50 PM) */
+  .day-evening {
+    --bg: #F6ECE6;
+    --surface: #FFF9F5;
+    --surface-2: #EFE1D8;
+    --surface-3: #E4D0C4;
+    --border: #E5D3C8;
+    --ambient-glow: rgba(196, 138, 156, 0.36);
+    --horizon-tint: rgba(235, 217, 224, 0.52);
+  }
+
+  /* Circadian Shift: 3 AM Himalayan Salt-Lamp Sanctuary (Zero Blue Light) */
+  .theme-dark {
+    --bg: #16100F;
+    --surface: #221917;
+    --surface-2: #2C201D;
+    --surface-3: #382925;
+    --border: #382925;
+    --border-strong: #4C3933;
+    --ink: #F3E7DE;
+    --ink-2: #C6B2A7;
+    --ink-3: #9D877D;
+
+    --rose: #E39987;
+    --rose-btn: #9F5245;
+    --rose-soft: #382420;
+    --rose-ink: #F4C0B2;
+    --rose-glow: rgba(227, 153, 135, 0.25);
+
+    --peach: #E5A57E;
+    --peach-btn: #9B5A38;
+    --peach-soft: #36241B;
+    --peach-ink: #F2BF9D;
+
+    --safe: #9DBB94;
+    --safe-bg: #222D21;
+    --watch: #E8BA7C;
+    --watch-bg: #332619;
+    --avoid: #E58E87;
+    --avoid-btn: #A8423E;
+    --avoid-bg: #361F1E;
+    --avoid-border: rgba(229, 142, 135, 0.28);
+    --sleep: #CCA6C2;
+    --sleep-bg: #2D202A;
+
+    --btn-ink: #FAF0E8;
+    --dock-bg: rgba(34, 25, 23, 0.96);
+    --ambient-glow: rgba(218, 128, 96, 0.18);
+    --horizon-tint: rgba(56, 36, 32, 0.45);
+    --sanctuary-grad: linear-gradient(155deg, #6E3932 0%, #3E232D 100%);
+    --breath-grad: radial-gradient(circle at 35% 30%, #B97663 0%, #83453B 62%, #523342 100%);
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.48);
+    --shadow-orb: 0 8px 22px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background: radial-gradient(circle at 18% 0%, #F8EEE5 0%, var(--studio-bg) 60%, #EADBD0 100%);
+    color: #3B2823;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.page-dark {
+    background: radial-gradient(circle at 50% 0%, #221714 0%, #0F0A09 65%);
+    color: #F3E7DE;
+  }
+
+  /* =====================================================================
+     STUDIO PRESENTATION BAR (FOR DESKTOP REVIEW)
+     ===================================================================== */
+  .studio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(251, 245, 239, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--studio-border);
+    padding: 9px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  body.page-dark .studio-bar {
+    background: rgba(22, 16, 15, 0.94);
+    border-bottom-color: #352723;
+  }
+
+  .studio-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .studio-logo {
+    width: 31px;
+    height: 31px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #BA6555 0%, #8C4742 100%);
+    display: grid;
+    place-items: center;
+    color: #FFFBF7;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(140, 71, 66, 0.25);
+  }
+
+  .studio-title { font-weight: 700; font-size: 13.5px; letter-spacing: -0.01em; }
+  .studio-sub { font-size: 11.5px; opacity: 0.72; }
+
+  .studio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .seg-group {
+    display: inline-flex;
+    background: rgba(59, 40, 35, 0.075);
+    padding: 3px;
+    border-radius: 11px;
+    gap: 2px;
+  }
+
+  body.page-dark .seg-group { background: rgba(243, 231, 222, 0.08); }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.16s, color 0.16s;
+    white-space: nowrap;
+  }
+
+  .seg-btn.active {
+    background: #FFFBF7;
+    color: #3B2823;
+    box-shadow: 0 1px 4px rgba(59, 40, 35, 0.12);
+  }
+
+  body.page-dark .seg-btn.active {
+    background: #9F5245;
+    color: #FAF0E8;
+  }
+
+  .seg-toggle {
+    border: 1px solid rgba(59, 40, 35, 0.16);
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .seg-toggle.active {
+    background: #496746;
+    border-color: #496746;
+    color: #FFFBF7;
+  }
+
+  body.page-dark .seg-toggle { border-color: rgba(243, 231, 222, 0.22); }
+
+  /* =====================================================================
+     STAGE & SIDE GUIDE
+     ===================================================================== */
+  .stage {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+  }
+
+  .interactive-layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 34px;
+  }
+
+  .side-guide {
+    width: 325px;
+    background: var(--studio-panel);
+    border: 1px solid var(--studio-border);
+    border-radius: 24px;
+    padding: 20px;
+    position: sticky;
+    top: 72px;
+    box-shadow: 0 8px 28px rgba(74, 42, 33, 0.06);
+  }
+
+  body.page-dark .side-guide {
+    background: #1B1412;
+    border-color: #352723;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .side-guide h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .side-guide p {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    opacity: 0.82;
+  }
+
+  .guide-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    opacity: 0.62;
+    margin: 14px 0 7px;
+  }
+
+  .tour-btn {
+    width: 100%;
+    text-align: left;
+    border: 1px solid rgba(59, 40, 35, 0.1);
+    background: rgba(255, 251, 247, 0.82);
+    color: inherit;
+    border-radius: 14px;
+    padding: 9px 12px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.14s, border-color 0.16s;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  body.page-dark .tour-btn {
+    background: rgba(243, 231, 222, 0.04);
+    border-color: #352723;
+  }
+
+  .tour-btn:hover { border-color: #A9584A; transform: translateY(-1px); }
+  body.page-dark .tour-btn:hover { border-color: #E39987; }
+  .tour-btn strong { font-size: 12.5px; font-weight: 700; }
+  .tour-btn span { font-size: 11px; opacity: 0.74; }
+
+  /* =====================================================================
+     PHONE HARDWARE FRAME (390x844 INNER SCREEN)
+     ===================================================================== */
+  .phone-bezel {
+    width: 414px;
+    padding: 12px;
+    border-radius: 52px;
+    background: linear-gradient(160deg, #332623 0%, #1F1715 100%);
+    box-shadow: var(--shadow-phone);
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .phone-screen {
+    width: 390px;
+    height: 844px;
+    border-radius: 40px;
+    overflow: hidden;
+    background-color: var(--bg);
+    background-image: radial-gradient(135% 270px at 50% -26px, var(--ambient-glow), transparent 72%);
+    color: var(--ink);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.28s ease, color 0.25s ease;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    height: 44px;
+    padding: 11px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+  }
+
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    top: 9px;
+    transform: translateX(-50%);
+    width: 106px;
+    height: 27px;
+    background: #140E0D;
+    border-radius: 20px;
+  }
+
+  .status-icons { display: flex; align-items: center; gap: 5px; color: var(--ink); }
+
+  /* Calm Glanceable Top Horizon (Read-Only Primary; Zero Required Top-Corner Reach) */
+  .horizon-header {
+    padding: 4px 18px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .horizon-family {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .child-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 12px;
+    background: var(--rose-soft);
+    color: var(--rose-ink);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .horizon-kicker {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rose);
+    line-height: 1.15;
+  }
+
+  .horizon-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .daypart-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .daypart-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rose);
+  }
+
+  /* Scrollable Screen Body */
+  .screen-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 4px 16px 18px;
+    scrollbar-width: none;
+  }
+
+  .screen-body::-webkit-scrollbar { display: none; }
+
+  /* =====================================================================
+     THUMB-FIRST BOTTOM COCKPIT (ALL PRIMARY ACTIONS IN GREEN THUMB ARC)
+     ===================================================================== */
+  .thumb-cockpit {
+    flex-shrink: 0;
+    background: var(--dock-bg);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    z-index: 15;
+    padding-bottom: 12px;
+  }
+
+  /* Tier A: Express One-Tap Rail (on Now) OR Bottom-Anchored Sub-Tabs */
+  .cockpit-rail {
+    padding: 8px 14px 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cockpit-rail::-webkit-scrollbar { display: none; }
+
+  .express-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.1s, border-color 0.14s, background 0.14s;
+  }
+
+  .express-pill:active { transform: scale(0.96); }
+  .express-pill.primary {
+    background: var(--rose-soft);
+    border-color: var(--rose);
+    color: var(--rose-ink);
+  }
+
+  .express-pill.ask {
+    background: var(--sleep-bg);
+    border-color: var(--border-strong);
+    color: var(--sleep);
+  }
+
+  /* Bottom-Anchored Sub-Tabs (Natural Thumb Zone!) */
+  .bottom-sub-tabs {
+    padding: 7px 14px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sub-tabs {
+    display: flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 14px;
+    gap: 3px;
+  }
+
+  .sub-tab {
+    flex: 1;
+    min-height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 650;
+    padding: 6px 5px;
+    border-radius: 11px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .sub-tab.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Tier B: Navigation + Dominant-Thumb Primary "+" Orb */
+  .dock-bar {
+    padding: 7px 12px 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dock-bar.left-hand {
+    flex-direction: row-reverse;
+  }
+
+  .nav-group {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .nav-item {
+    min-height: 48px;
+    border: none;
+    background: transparent;
+    color: var(--ink-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 4px 2px;
+    border-radius: 14px;
+    position: relative;
+    transition: color 0.16s, background 0.16s;
+  }
+
+  .nav-item.active {
+    color: var(--rose);
+    background: var(--rose-soft);
+  }
+
+  .nav-badge {
+    position: absolute;
+    top: 3px;
+    right: calc(50% - 18px);
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--peach-btn);
+    color: var(--btn-ink);
+    font-size: 9.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  .thumb-orb {
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+    border: none;
+    background: var(--rose-btn);
+    color: var(--btn-ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-orb);
+    transition: transform 0.12s ease, opacity 0.15s;
+  }
+
+  .thumb-orb:active { transform: scale(0.93); }
+
+  /* =====================================================================
+     CIRCADIAN DAY ARC & TIME-OF-DAY HERO CARDS
+     ===================================================================== */
+  .rhythm-card {
+    background: linear-gradient(148deg, var(--surface) 0%, var(--horizon-tint) 100%);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 14px 16px 13px;
+    margin-bottom: 11px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .rhythm-card.night {
+    background: linear-gradient(148deg, var(--surface) 0%, #2C1D19 100%);
+    border-color: var(--border-strong);
+  }
+
+  .rhythm-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .rhythm-greeting {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.18;
+    margin: 2px 0 3px;
+  }
+
+  .rhythm-sub {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.38;
+  }
+
+  .arc-wrap {
+    margin: 8px -2px 2px;
+  }
+
+  /* Pertinent Priority Card (Appointment / Tummy Watch / Bedtime / Night Safety) */
+  .priority-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 14px 15px;
+    margin-bottom: 11px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .priority-card.appt {
+    background: linear-gradient(145deg, var(--surface) 0%, var(--peach-soft) 100%);
+    border-color: rgba(164, 87, 51, 0.34);
+  }
+
+  .priority-card.sleep-focus {
+    background: linear-gradient(145deg, var(--surface) 0%, var(--sleep-bg) 100%);
+    border-color: rgba(109, 78, 103, 0.34);
+  }
+
+  .priority-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 5px 0 3px;
+    line-height: 1.28;
+  }
+
+  .priority-meta {
+    font-size: 12px;
+    color: var(--ink-2);
+    line-height: 1.42;
+  }
+
+  /* 3 AM Oversized Low-Glare Thumb Pad */
+  .night-pad-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .night-pad-btn {
+    min-height: 76px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 12px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.1s, border-color 0.15s;
+  }
+
+  .night-pad-btn:active { transform: scale(0.97); }
+  .night-pad-btn.featured {
+    background: var(--rose-soft);
+    border-color: var(--rose);
+  }
+
+  .night-pad-title { font-size: 14.5px; font-weight: 700; }
+  .night-pad-sub { font-size: 11.5px; color: var(--ink-2); }
+
+  /* Checklist Row (Morning Vit D / Bedtime Routine / Bright Futures Milestones) */
+  .check-pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 9px;
+  }
+
+  .routine-chip {
+    min-height: 38px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .routine-chip.done {
+    background: var(--safe-bg);
+    border-color: var(--safe);
+    color: var(--safe);
+  }
+
+  /* =====================================================================
+     COMMON CARDS, TYPOGRAPHY, BADGES & BUTTONS
+     ===================================================================== */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 15px;
+    margin-bottom: 11px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-soft {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 11px 13px;
+    margin-bottom: 11px;
+  }
+
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .row-start { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .stack-4 { display: flex; flex-direction: column; gap: 4px; }
+  .stack-8 { display: flex; flex-direction: column; gap: 8px; }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 13px 2px 7px;
+  }
+
+  .section-head h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+
+  .text-link {
+    border: none;
+    background: none;
+    color: var(--rose);
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 4px 0;
+    font-family: inherit;
+  }
+
+  .btn-primary {
+    min-height: 42px;
+    border: none;
+    background: var(--rose-btn);
+    color: var(--btn-ink);
+    border-radius: 14px;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+
+  .btn-peach {
+    min-height: 42px;
+    border: none;
+    background: var(--peach-btn);
+    color: var(--btn-ink);
+    border-radius: 14px;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-ghost {
+    min-height: 40px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 7px 13px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .btn-sm {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    border-radius: 999px;
+  }
+
+  .btn-primary:active, .btn-peach:active, .btn-ghost:active { transform: scale(0.97); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .badge-safe { background: var(--safe-bg); color: var(--safe); }
+  .badge-watch { background: var(--watch-bg); color: var(--watch); }
+  .badge-avoid { background: var(--avoid-bg); color: var(--avoid); }
+  .badge-sleep { background: var(--sleep-bg); color: var(--sleep); }
+  .badge-rose { background: var(--rose-soft); color: var(--rose-ink); }
+  .badge-peach { background: var(--peach-soft); color: var(--peach-ink); }
+  .badge-neutral { background: var(--surface-2); color: var(--ink-2); }
+
+  /* On-Duty Strip */
+  .duty-strip {
+    background: linear-gradient(135deg, var(--rose-soft) 0%, var(--peach-soft) 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 11px;
+  }
+
+  .duty-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 0 4px var(--rose-glow);
+    flex-shrink: 0;
+  }
+
+  .duty-title { font-size: 12.5px; font-weight: 700; color: var(--rose-ink); }
+  .duty-sub { font-size: 11px; color: var(--ink-2); }
+
+  /* Glance Grid */
+  .glance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-bottom: 11px;
+  }
+
+  .glance-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 11px 13px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .glance-label { font-size: 11px; color: var(--ink-3); font-weight: 650; }
+  .glance-val { font-size: 15.5px; font-weight: 700; margin-top: 2px; letter-spacing: -0.01em; }
+  .glance-sub { font-size: 11px; color: var(--ink-2); margin-top: 2px; }
+
+  /* Timeline */
+  .timeline-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .timeline-item:last-child { border-bottom: none; padding-bottom: 2px; }
+  .tl-time { width: 50px; flex-shrink: 0; font-size: 11px; font-weight: 700; color: var(--ink-3); padding-top: 2px; }
+  .tl-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .tl-body { flex: 1; min-width: 0; }
+  .tl-title { font-size: 13px; font-weight: 650; color: var(--ink); line-height: 1.32; }
+  .tl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px; }
+  .tl-note { margin-top: 6px; font-size: 11.5px; color: var(--ink-2); background: var(--surface-2); border-radius: 10px; padding: 7px 10px; line-height: 1.4; }
+  .who-chip { font-size: 10.5px; font-weight: 600; color: var(--ink-3); display: inline-flex; align-items: center; gap: 4px; }
+  .who-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--surface-3); color: var(--ink); font-size: 9px; font-weight: 700; display: inline-grid; place-items: center; }
+
+  /* Appointments Cards */
+  .appt-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .appt-card.today-soon {
+    border: 1.5px solid var(--peach);
+    background: linear-gradient(145deg, var(--surface) 0%, var(--peach-soft) 100%);
+  }
+
+  .appt-date-box {
+    width: 48px;
+    min-height: 50px;
+    border-radius: 13px;
+    background: var(--rose-soft);
+    color: var(--rose-ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+
+  .appt-month { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+  .appt-day { font-family: var(--font-serif); font-size: 19px; font-weight: 700; line-height: 1.05; }
+
+  /* Brands, Foods, Groceries, Care Circle */
+  .brand-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand-card.retired { background: var(--avoid-bg); border-color: var(--avoid-border); }
+
+  .brand-thumb {
+    width: 44px;
+    height: 52px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+  }
+
+  .brand-cat { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
+  .brand-name { font-size: 14px; font-weight: 700; margin: 1px 0 3px; }
+  .brand-detail { font-size: 12px; color: var(--ink-2); line-height: 1.4; }
+
+  .search-input {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 10px 13px;
+    font-family: inherit;
+    font-size: 13px;
+    margin-bottom: 9px;
+    outline: none;
+  }
+
+  .search-input:focus { border-color: var(--rose); }
+
+  .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 9px; scrollbar-width: none; }
+  .filter-row::-webkit-scrollbar { display: none; }
+
+  .filter-chip {
+    min-height: 36px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    font-weight: 650;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .filter-chip.active { background: var(--rose-btn); border-color: var(--rose-btn); color: var(--btn-ink); }
+
+  .food-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .grocery-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .grocery-row:last-child { border-bottom: none; }
+
+  .check-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    border: 2px solid var(--border-strong);
+    background: transparent;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: var(--btn-ink);
+  }
+
+  .check-circle.checked { background: var(--rose-btn); border-color: var(--rose-btn); }
+
+  .member-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .avatar-lg {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .switch {
+    width: 44px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--surface-3);
+    position: relative;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s;
+    padding: 0;
+  }
+
+  .switch.on { background: var(--rose-btn); }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--btn-ink);
+    box-shadow: 0 1px 3px rgba(59, 40, 35, 0.25);
+    transition: transform 0.18s;
+  }
+
+  .switch.on::after { transform: translateX(18px); }
+
+  .perm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .perm-row:last-child { border-bottom: none; }
+
+  /* Sanctuary Flip Card & Breathing */
+  .blessing-strip {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--peach-soft) 55%, var(--rose-soft) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 13px 15px;
+    cursor: pointer;
+    margin-top: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .blessing-quote {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    line-height: 1.46;
+    color: var(--ink);
+    margin: 5px 0;
+  }
+
+  .flip-scene { perspective: 900px; height: 192px; margin-bottom: 11px; cursor: pointer; }
+  .flip-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+  .flip-card.flipped { transform: rotateY(180deg); }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid var(--border);
+  }
+  .flip-front { background: var(--sanctuary-grad); color: #FAF2EB; border-color: transparent; box-shadow: var(--shadow-md); }
+  .flip-back { background: var(--surface); color: var(--ink); transform: rotateY(180deg); }
+
+  .breath-wrap { display: flex; flex-direction: column; align-items: center; padding: 14px 10px 8px; gap: 10px; }
+  .breath-ring {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--breath-grad);
+    display: grid;
+    place-items: center;
+    color: #FFFBF7;
+    font-weight: 700;
+    font-size: 12.5px;
+    transition: transform 4s ease-in-out;
+    box-shadow: 0 0 0 12px var(--rose-soft), 0 0 28px var(--rose-glow);
+  }
+  .breath-ring.expand { transform: scale(1.18); }
+
+  /* =====================================================================
+     ONE-HANDED BOTTOM SHEETS (ANCHORED IN LOWER THUMB ZONE)
+     ===================================================================== */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(24, 15, 13, 0.56);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    animation: fadeIn 0.16s ease-out;
+  }
+
+  .sheet-panel {
+    background: var(--bg);
+    color: var(--ink);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    max-height: 82%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -10px 32px rgba(24, 15, 13, 0.28);
+    animation: slideUp 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  .sheet-handle { width: 42px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 10px auto 4px; flex-shrink: 0; }
+  .sheet-head { padding: 6px 18px 10px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+  .sheet-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+
+  .sheet-body {
+    padding: 12px 18px 14px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+
+  .sheet-body::-webkit-scrollbar { display: none; }
+
+  .sheet-footer {
+    padding: 10px 18px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--dock-bg);
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .field-label { font-size: 11.5px; font-weight: 700; color: var(--ink-2); margin: 10px 0 6px; display: block; }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .choice-chip {
+    min-height: 42px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 13px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 650;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .choice-chip.selected { background: var(--rose-btn); border-color: var(--rose-btn); color: var(--btn-ink); }
+  .choice-chip.warn-selected { background: var(--avoid-btn); border-color: var(--avoid-btn); color: var(--btn-ink); }
+
+  /* Thumb Stepper (One-Handed Amount / Duration Control) */
+  .thumb-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 16px;
+    padding: 5px;
+  }
+
+  .step-btn {
+    width: 48px;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .step-val { font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
+
+  /* Toast with Thumb-Reachable Undo */
+  .toast {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 130px;
+    background: #3B2823;
+    color: #FAF3EC;
+    border-radius: 16px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    z-index: 60;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    animation: slideUp 0.18s ease-out;
+  }
+
+  .theme-dark .toast { background: #F0DFD3; color: #1D1412; }
+
+  .toast-undo {
+    border: none;
+    background: rgba(255, 255, 255, 0.18);
+    color: inherit;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .theme-dark .toast-undo { background: rgba(29, 20, 18, 0.14); }
+
+  /* =====================================================================
+     ERGONOMIC THUMB-ZONE OVERLAY (STEVEN HOOBER RESEARCH VISUALIZER)
+     ===================================================================== */
+  .thumb-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+  }
+
+  /* Simple Handoff Mode (Zero-Install Web Link) */
+  .simple-banner {
+    background: var(--rose-btn);
+    color: var(--btn-ink);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 650;
+    flex-shrink: 0;
+  }
+
+  .simple-big-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 10px 0 4px;
+  }
+
+  .simple-log-btn {
+    min-height: 76px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Ask Aliyah Bubbles */
+  .chat-msg { padding: 10px 13px; border-radius: 16px; font-size: 13px; line-height: 1.45; margin-bottom: 9px; max-width: 92%; }
+  .chat-ai { background: var(--surface); border: 1px solid var(--border); border-bottom-left-radius: 5px; }
+  .chat-user { background: var(--rose-btn); color: var(--btn-ink); margin-left: auto; border-bottom-right-radius: 5px; }
+
+  /* 6-Screen Storyboard */
+  .storyboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; justify-items: center; }
+  .story-card { display: flex; flex-direction: column; align-items: center; gap: 10px; cursor: pointer; }
+  .story-caption { text-align: center; }
+  .story-caption strong { display: block; font-size: 14px; margin-bottom: 2px; }
+  .story-caption span { font-size: 12px; opacity: 0.72; }
+  .mini-frame-wrap { width: 292px; height: 626px; position: relative; transition: transform 0.18s ease; }
+  .story-card:hover .mini-frame-wrap { transform: translateY(-4px); }
+  .mini-scale { transform: scale(0.71); transform-origin: top left; pointer-events: none; }
+
+  .hidden { display: none !important; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+
+  @media (max-width: 980px) { .side-guide { display: none; } }
+  @media (max-width: 440px) {
+    .stage { padding: 0; }
+    .phone-bezel { width: 100%; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .phone-screen { width: 100%; height: calc(100vh - 58px); min-height: 700px; border-radius: 0; }
+    .dynamic-island, .studio-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="studio-bar">
+  <div class="studio-brand">
+    <div class="studio-logo" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a7 7 0 0 0 0 14 7 7 0 0 0 6.5-4.4A5.5 5.5 0 0 1 12 3z"/>
+        <path d="M16 4c1.8.8 3.2 2.2 4 4"/>
+      </svg>
+    </div>
+    <div>
+      <div class="studio-title">Aliyah · One-Handed Circadian Pass</div>
+      <div class="studio-sub">Team Morales · Maya (9m) · Time-of-Day Adaptive + Appointments · 390×844</div>
+    </div>
+  </div>
+
+  <div class="studio-controls">
+    <div class="seg-group" role="group" aria-label="View layout">
+      <button class="seg-btn active" id="btnViewInteractive" onclick="setViewMode('interactive')">Interactive</button>
+      <button class="seg-btn" id="btnViewStoryboard" onclick="setViewMode('storyboard')">6 Screens</button>
+    </div>
+
+    <div class="seg-group" role="group" aria-label="Time of day simulation">
+      <button class="seg-btn active" id="btnTimeMorning" onclick="setDayPart('morning')">7:30 AM</button>
+      <button class="seg-btn" id="btnTimeMidday" onclick="setDayPart('midday')">1:20 PM</button>
+      <button class="seg-btn" id="btnTimeEvening" onclick="setDayPart('evening')">6:50 PM</button>
+      <button class="seg-btn" id="btnTimeNight" onclick="setDayPart('night')">2:45 AM</button>
+    </div>
+
+    <div class="seg-group" role="group" aria-label="One-handed thumb side">
+      <button class="seg-btn active" id="btnHandRight" onclick="setHandedness('right')">Right Thumb</button>
+      <button class="seg-btn" id="btnHandLeft" onclick="setHandedness('left')">Left Thumb</button>
+    </div>
+
+    <button class="seg-toggle" id="btnThumbGuide" onclick="toggleThumbOverlay()">Thumb Arc Guide</button>
+
+    <div class="seg-group" role="group" aria-label="Measurement units">
+      <button class="seg-btn active" id="btnUnitUS" onclick="setUnits('us')">oz / lb</button>
+      <button class="seg-btn" id="btnUnitMetric" onclick="setUnits('metric')">mL / kg</button>
+    </div>
+
+    <div class="seg-group" role="group" aria-label="Caregiver view">
+      <button class="seg-btn active" id="btnRoleParent" onclick="setSimpleMode(false)">Parent</button>
+      <button class="seg-btn" id="btnRoleSimple" onclick="setSimpleMode(true)">Web Link</button>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+  <section id="interactiveStage" class="interactive-layout">
+    <div class="phone-bezel">
+      <div id="phoneScreen" class="phone-screen"></div>
+    </div>
+
+    <aside class="side-guide">
+      <h2>One-Handed &amp; Living with the Day</h2>
+      <p>Built for a parent holding a 19 lb baby in one arm. Read the calm horizon up top; act effortlessly inside the green thumb arc at the bottom—as pertinent data shifts from 7:30 AM checkup prep to 2:45 AM salt-lamp feeds.</p>
+
+      <div class="guide-label">Walk Through a Full 24-Hour Day</div>
+      <button class="tour-btn" onclick="tourDayPart('morning')">
+        <strong>1. Morning · 7:30 AM (Checkup Prep)</strong>
+        <span>Overnight summary, Vit D 1-tap check, 10:30 AM Dr. Patel countdown</span>
+      </button>
+      <button class="tour-btn" onclick="tourDayPart('midday')">
+        <strong>2. Midday · 1:20 PM (Nap &amp; Tummy Watch)</strong>
+        <span>Live 24h Circadian Arc, Nap 2 countdown &amp; Grandma Rosa handoff prep</span>
+      </button>
+      <button class="tour-btn" onclick="tourDayPart('evening')">
+        <strong>3. Evening · 6:50 PM (Bedtime Routine)</strong>
+        <span>One-tap wind-down checklist, day totals &amp; tonight's On-Duty handoff</span>
+      </button>
+      <button class="tour-btn" onclick="tourDayPart('night')">
+        <strong>4. 3 AM Night · 2:45 AM (Salt-Lamp Mode)</strong>
+        <span>Zero blue light, oversized thumb pads &amp; "Save 3 AM Q for Dr. Patel"</span>
+      </button>
+
+      <div class="guide-label">Market-Ready Highlights</div>
+      <button class="tour-btn" onclick="openVisitPrep('a1')">
+        <strong>5. Pediatric Appointment &amp; Visit Prep</strong>
+        <span>Bright Futures 9m checklist, saved parent Qs, vaccine care &amp; 14-day PDF</span>
+      </button>
+      <button class="tour-btn" onclick="toggleThumbOverlay(true)">
+        <strong>6. Verify One-Handed Thumb Arcs</strong>
+        <span>Overlay Steven Hoober's green reach zone &amp; flip Right ↔ Left thumb</span>
+      </button>
+      <button class="tour-btn" onclick="openQuickAdd('visit')">
+        <strong>7. Add New Appointment or Log</strong>
+        <span>Bottom-anchored thumb drawer with 1-tap presets &amp; Undo toast</span>
+      </button>
+    </aside>
+  </section>
+
+  <section id="storyboardStage" class="hidden">
+    <div class="storyboard-grid" id="storyboardGrid"></div>
+  </section>
+</main>
+
+<script>
+/* =========================================================================
+   ALIYAH CREATIVE PASS STATE — TEAM MORALES · MAYA (9 MONTHS)
+   ========================================================================= */
+const DAY_PARTS = {
+  morning: {
+    key: 'morning',
+    label: 'Morning',
+    clock: '7:30',
+    ampm: '7:30 AM',
+    dark: false,
+    cls: 'day-morning',
+    greeting: 'Good morning, Elena',
+    arcPct: 0.14, // position along 6:45 AM -> 7:30 PM arc
+    phaseLabel: 'Wake Window 1 · 45m awake'
+  },
+  midday: {
+    key: 'midday',
+    label: 'Midday',
+    clock: '1:20',
+    ampm: '1:20 PM',
+    dark: false,
+    cls: 'day-midday',
+    greeting: 'Afternoon Rhythm',
+    arcPct: 0.56,
+    phaseLabel: 'Wake Window 2 · 2h 05m awake'
+  },
+  evening: {
+    key: 'evening',
+    label: 'Evening',
+    clock: '6:50',
+    ampm: '6:50 PM',
+    dark: false,
+    cls: 'day-evening',
+    greeting: 'Bedtime Wind-Down',
+    arcPct: 0.91,
+    phaseLabel: 'Target Bedtime · 7:15 PM'
+  },
+  night: {
+    key: 'night',
+    label: '3 AM Night',
+    clock: '2:45',
+    ampm: '2:45 AM',
+    dark: true,
+    cls: 'theme-dark',
+    greeting: 'Salt-Lamp Night Mode',
+    arcPct: 0.04,
+    phaseLabel: 'Overnight stretch · 3h 25m since feed'
+  }
+};
+
+const state = {
+  viewMode: 'interactive',
+  dayPart: 'morning', // 'morning' | 'midday' | 'evening' | 'night'
+  manualDark: false,
+  handedness: 'right', // 'right' | 'left'
+  showThumbOverlay: false,
+  units: 'us', // 'us' | 'metric'
+  simpleMode: false,
+  tab: 'now', // 'now' | 'visits' | 'playbook' | 'team'
+  subTab: {
+    visits: 'upcoming', // 'upcoming' | 'patterns' | 'growth'
+    playbook: 'brands', // 'brands' | 'foods' | 'works' | 'sleep'
+    team: 'circle'      // 'circle' | 'groceries' | 'handoff' | 'calm'
+  },
+  foodFilter: 'all',
+  foodSearch: '',
+  onDutyId: 'elena',
+  showBlessings: true,
+  wakeTimeMin: 405, // 6:45 AM
+  vitDGiven: false,
+  bedtimeSteps: {
+    bath: true,
+    bottle: false,
+    noise: false,
+    sack: false
+  },
+  napTimer: { running: false, elapsedSec: 0, intervalId: null },
+  affirmationIdx: 0,
+  affirmationFlipped: false,
+  breathing: { active: false, phase: 'Tap to begin', expanded: false, timerId: null },
+  modal: null,
+  toast: null,
+  toastUndo: null,
+  toastTimer: null,
+  quickAddTab: 'milk',
+  quickDraft: {
+    milkMethod: 'Bottle',
+    milkOz: 5,
+    milkBrand: 'Bobbie Organic Gentle',
+    solidFood: 'Pear & Oat Bowl',
+    solidReaction: 'Happy',
+    diaperType: 'Both',
+    stool: 'Normal',
+    giTags: [],
+    sleepMin: 60,
+    sleepQuality: 'Good',
+    medName: 'Mylicon Gas Drops (0.3 mL)',
+    note: '',
+    // New Appointment Draft
+    apptKind: 'Pediatrician',
+    apptTitle: 'Weight & Feeding Follow-up',
+    apptWhen: 'In 2 weeks · 10:00 AM',
+    apptLead: '1 day + 2 hrs before',
+    apptWho: 'Elena & David',
+    apptQuestion: ''
+  },
+  appointments: [
+    {
+      id: 'a1',
+      month: 'DEC',
+      day: '04',
+      whenLabel: 'Today · 10:30 AM',
+      countdown: 'In 3 hrs',
+      isToday: true,
+      kind: 'Well-Child Checkup',
+      title: '9-Month Checkup · Dr. Priya Patel',
+      location: 'Oakridge Pediatrics · Suite 210',
+      attendees: 'Elena & David',
+      reminders: { dayBefore: true, twoHours: true, thirtyMin: true },
+      vaccines: 'Seasonal Flu (2nd dose) · Hemoglobin & Lead screen',
+      postCareNote: 'Weight-based Tylenol dose approved: 3.75 mL (18.8 lb) every 4–6h if fever >100.4°F.',
+      questions: [
+        { id: 'q1', text: 'Safe to retry Wheat at 10 months after Nov gas episodes?', done: false, added: 'Elena · Dec 2' },
+        { id: 'q2', text: "Mild chin redness from cow's milk yogurt — dairy allergy or contact?", done: false, added: 'David · Nov 19' },
+        { id: 'q3', text: 'Best timing for first thinned peanut butter trial at home?', done: false, added: 'Elena · Dec 3' }
+      ],
+      milestones: [
+        { id: 'm1', label: 'Sits unsupported without propping', done: true },
+        { id: 'm2', label: 'Waves bye-bye & looks when name called', done: true },
+        { id: 'm3', label: 'Uses thumb + finger (pincer) for puffs', done: true },
+        { id: 'm4', label: 'Babbles "mama / dada" syllables', done: true },
+        { id: 'm5', label: 'Pulls to stand holding furniture', done: false }
+      ]
+    },
+    {
+      id: 'a2',
+      month: 'DEC',
+      day: '10',
+      whenLabel: 'Thu Dec 10 · 2:00 PM',
+      countdown: 'In 6 days',
+      isToday: false,
+      kind: 'Dental Visit',
+      title: 'First Pediatric Dental Check · Dr. Maya Lin',
+      location: 'Little Sprouts Dental',
+      attendees: 'Elena',
+      reminders: { dayBefore: true, twoHours: true, thirtyMin: false },
+      vaccines: 'First-tooth enamel look + brushing routine',
+      postCareNote: 'Bottom left central incisor erupted Nov 12 — bring silicone finger brush.',
+      questions: [
+        { id: 'q4', text: 'Rice-grain smear of fluoride paste or training paste at 9m?', done: false, added: 'Elena · Nov 28' }
+      ],
+      milestones: []
+    },
+    {
+      id: 'a3',
+      month: 'DEC',
+      day: '12',
+      whenLabel: 'Sat Dec 12 · 9:30 AM',
+      countdown: 'In 8 days',
+      isToday: false,
+      kind: 'Allergy Trial',
+      title: 'Peanut Butter Trial (At Home)',
+      location: 'Home · Breakfast highchair',
+      attendees: 'Elena & David',
+      reminders: { dayBefore: true, twoHours: false, thirtyMin: true },
+      vaccines: '1 tsp thinned smooth PB in warm Happy Baby Oat',
+      postCareNote: 'Observe skin & tummy for 2 hrs after; log directly into Food Ledger.',
+      questions: [],
+      milestones: []
+    },
+    {
+      id: 'a4',
+      month: 'DEC',
+      day: '18',
+      whenLabel: 'Fri Dec 18 · 6:00 PM',
+      countdown: 'In 14 days',
+      isToday: false,
+      kind: 'Care Handoff',
+      title: 'Sitter Shift · Hannah Brooks (Date Night)',
+      location: 'Auto-sends Zero-Install Web Link at 5:30 PM',
+      attendees: 'Hannah (Expires 11:00 PM)',
+      reminders: { dayBefore: true, twoHours: true, thirtyMin: false },
+      vaccines: 'Handoff card: Avoid Wheat/Yogurt · Bobbie Gentle only',
+      postCareNote: 'Link automatically revokes at 11:00 PM.',
+      questions: [],
+      milestones: []
+    }
+  ],
+  logs: [
+    {
+      id: 'l1', time: '6:55 AM', type: 'milk',
+      title: 'Bottle · 5 oz (Bobbie Organic Gentle)',
+      oz: 5, brand: 'Bobbie Organic Gentle', who: 'Elena', whoInit: 'E',
+      tags: ['Finished eagerly'],
+      note: 'Warmed ~30 sec; happy & alert right after waking at 6:45 AM.'
+    },
+    {
+      id: 'l2', time: '6:48 AM', type: 'diaper',
+      title: 'Diaper · Wet (Overnight)',
+      who: 'Elena', whoInit: 'E',
+      tags: ['Pampers Pure Sz 3', 'No leaks'],
+      note: ''
+    },
+    {
+      id: 'l3', time: '2:45 AM', type: 'milk',
+      title: 'Night Bottle · 4.5 oz (Bobbie Organic Gentle)',
+      oz: 4.5, brand: 'Bobbie Organic Gentle', who: 'David', whoInit: 'D',
+      tags: ['3 AM Salt-Lamp', 'Back to sleep 6m'],
+      note: 'Burped gently upright; went right back down.'
+    },
+    {
+      id: 'l4', time: 'Yest · 12:10 PM', type: 'solids',
+      title: 'Lunch · Sweet Potato + 2 tbsp Avocado',
+      who: 'Elena', whoInit: 'E',
+      tags: ['Happy', 'Mild gas'],
+      note: 'Tolerated avocado well at 2 tbsp (Watch list).'
+    },
+    {
+      id: 'l5', time: 'Yest · 11:30 AM', type: 'diaper',
+      title: 'Diaper · Wet & Dirty (Normal)',
+      who: 'Elena', whoInit: 'E',
+      tags: ['Pampers Pure Sz 3', 'Normal stool'],
+      note: ''
+    }
+  ],
+  brands: {
+    active: [
+      {
+        id: 'b1', category: 'Formula', name: 'Bobbie Organic Gentle',
+        size: '400g can · Stage 1', color: 'var(--rose-soft)', accent: 'var(--rose-ink)',
+        detail: 'Zero gas or constipation since switching Oct 14. Mix 1 scoop per 2 oz warm water.',
+        low: false
+      },
+      {
+        id: 'b2', category: 'Baby Cereal', name: 'Happy Baby Organic Oat',
+        size: '7 oz canister · Single grain', color: 'var(--watch-bg)', accent: 'var(--watch)',
+        detail: 'Mix 3 tbsp with warm formula + pinch of cinnamon. Easy on tummy.',
+        low: false
+      },
+      {
+        id: 'b3', category: 'Diapers', name: 'Pampers Pure Protection',
+        size: 'Size 3 (16–28 lb)', color: 'var(--sleep-bg)', accent: 'var(--sleep)',
+        detail: 'No overnight leaks. Fasten tabs slightly snug for side sleeping.',
+        low: true
+      },
+      {
+        id: 'b4', category: 'Wipes & Cream', name: 'WaterWipes + Triple Paste',
+        size: 'Unscented · 60 ct pack', color: 'var(--peach-soft)', accent: 'var(--peach-ink)',
+        detail: 'Warm wipe in hand 5 sec first — Maya dislikes cold wipes.',
+        low: false
+      }
+    ],
+    retired: [
+      {
+        id: 'r1', category: 'Formula · DO NOT BUY', name: 'Similac 360 Total Care',
+        date: 'Retired Oct 14',
+        detail: 'Caused severe evening gas, arching back, and hard stools for 4 days.'
+      },
+      {
+        id: 'r2', category: 'Cereal · DO NOT BUY', name: 'Gerber Single-Grain Rice',
+        date: 'Retired Nov 2',
+        detail: 'Led to constipation within 48 hours. Use Happy Baby Oat instead.'
+      },
+      {
+        id: 'r3', category: 'Diapers · DO NOT BUY', name: 'Huggies Little Snugglers Sz 3',
+        date: 'Retired Nov 15',
+        detail: 'Leaked twice overnight along left leg cuff.'
+      }
+    ]
+  },
+  foods: [
+    { id: 'f1', name: 'Wheat / Whole Wheat Toast', status: 'avoid', date: 'Nov 18', tries: 2, note: 'Gassy + fussy 3 hrs after both tries. Asking Dr. Patel today about retrying at 10m.' },
+    { id: 'f2', name: "Cow's Milk Yogurt", status: 'avoid', date: 'Nov 9', tries: 2, note: 'Mild redness around chin + loose stool. On today’s 9m checkup agenda.' },
+    { id: 'f3', name: 'Avocado', status: 'watch', date: 'Yesterday', tries: 3, note: 'Mild gas when given >3 tbsp. Tolerated well at 2 tbsp.' },
+    { id: 'f4', name: 'Strawberries', status: 'watch', date: 'Dec 1', tries: 1, note: 'Slight temporary cheek flush (likely acid contact); monitor next try.' },
+    { id: 'f5', name: 'Oatmeal (Happy Baby)', status: 'safe', date: 'Dec 3', tries: 15, note: 'Staple breakfast. Warm with pear puree or cinnamon.' },
+    { id: 'f6', name: 'Sweet Potato', status: 'safe', date: 'Yesterday', tries: 12, note: 'Favorite veggie. Roasted soft spears or mashed.' },
+    { id: 'f7', name: 'Pear Puree', status: 'safe', date: 'Dec 2', tries: 9, note: 'Great whenever stools trend slightly firm.' },
+    { id: 'f8', name: 'Egg Yolk (hard-boiled)', status: 'safe', date: 'Nov 29', tries: 4, note: 'Zero reaction; mashed with formula.' },
+    { id: 'f9', name: 'Peanut Butter (thinned)', status: 'untried', date: 'Scheduled Dec 12', tries: 0, note: 'Scheduled in Visits for Saturday 9:30 AM when both parents are home.' }
+  ],
+  groceries: [
+    { id: 'g1', name: 'Pampers Pure Protection · Size 3', source: 'Active Brands', assignee: 'David', done: false, note: 'Only ~10 diapers left in nursery caddy' },
+    { id: 'g2', name: 'Bobbie Organic Gentle Formula (2 cans)', source: 'Active Brands', assignee: 'David', done: false, note: 'DO NOT substitute Similac 360' },
+    { id: 'g3', name: 'Organic Bartlett Pears (4 ripe)', source: 'Food Ledger · Safe', assignee: 'Grandma Rosa', done: false, note: 'Soft enough to mash for Thursday' },
+    { id: 'g4', name: 'WaterWipes (3-pack)', source: 'Running Low', assignee: 'Unassigned', done: true, note: 'Picked up at Target' }
+  ],
+  members: [
+    {
+      id: 'elena', name: 'Elena Morales', role: 'Mom · Co-Parent Admin', init: 'EM',
+      color: 'var(--rose-soft)', ink: 'var(--rose-ink)', status: 'On duty this morning · 9m Checkup at 10:30 AM',
+      expires: null,
+      perms: { todayLog: true, playbook: true, foodLedger: true, groceries: true, emergency: true, growth: true, privateNotes: true, blessings: true, simpleView: false }
+    },
+    {
+      id: 'david', name: 'David Morales', role: 'Dad · Co-Parent Admin', init: 'DM',
+      color: 'var(--sleep-bg)', ink: 'var(--sleep)', status: 'Joining 10:30 AM checkup · Evening shift tonight',
+      expires: null,
+      perms: { todayLog: true, playbook: true, foodLedger: true, groceries: true, emergency: true, growth: true, privateNotes: true, blessings: true, simpleView: false }
+    },
+    {
+      id: 'rosa', name: 'Rosa Morales', role: 'Grandma · Family', init: 'RM',
+      color: 'var(--peach-soft)', ink: 'var(--peach-ink)', status: 'Arriving today at 3:30 PM',
+      expires: null,
+      perms: { todayLog: true, playbook: true, foodLedger: true, groceries: true, emergency: true, growth: true, privateNotes: false, blessings: true, simpleView: true }
+    },
+    {
+      id: 'hannah', name: 'Hannah Brooks', role: 'Sitter · Expiring Pass', init: 'HB',
+      color: 'var(--watch-bg)', ink: 'var(--watch)', status: 'Scheduled Fri Dec 18, 6:00 – 11:00 PM',
+      expires: 'Auto-expires Fri 11:00 PM',
+      perms: { todayLog: true, playbook: true, foodLedger: true, groceries: false, emergency: true, growth: false, privateNotes: false, blessings: false, simpleView: true }
+    }
+  ],
+  milestones: [
+    { title: 'Waved bye-bye to Grandma', meta: 'Social · Dec 2', desc: 'Right as Rosa walked out the front door—David caught it on video.' },
+    { title: 'First tooth (bottom left)', meta: 'Physical · Nov 12', desc: 'Two fussy evenings, chilled silicone teether helped most.' },
+    { title: 'Sat up unsupported for 2 min', meta: 'Physical · Oct 18', desc: 'Reached for her wooden ring stacker without tipping!' }
+  ],
+  affirmations: [
+    {
+      front: 'Maya, you are deeply loved, safe, and wonderfully made.',
+      verse: 'Psalm 139:14',
+      text: '“I praise you because I am fearfully and wonderfully made.”',
+      parent: 'Parent note: You do not need a perfect day to be a steady, loving parent.'
+    },
+    {
+      front: 'Tonight is held in peace. Rest deeply, little one.',
+      verse: 'Psalm 4:8',
+      text: '“In peace I will lie down and sleep, for you alone, Lord, make me dwell in safety.”',
+      parent: 'Parent note: Breathe out the clock. Tomorrow starts fresh.'
+    },
+    {
+      front: 'Every small kindness you give today is building her whole world.',
+      verse: 'Psalm 127:3',
+      text: '“Children are a heritage from the Lord, offspring a reward from him.”',
+      parent: 'Parent note: Grace meets you right where you are—even at 2:45 AM.'
+    }
+  ],
+  askMessages: [
+    {
+      role: 'ai',
+      text: 'Hi Elena. Maya’s 9-Month Checkup is at 10:30 AM with 3 questions ready. Ask anything from her Playbook—or tell me what to log or remind.'
+    }
+  ]
+};
+
+const PERM_LABELS = [
+  { key: 'todayLog', title: "Now Timeline & Live Timers", sub: 'View timeline & log feeds, naps, diapers' },
+  { key: 'playbook', title: 'Playbook (Brands & What Works)', sub: 'Active vs. retired brands & soothing notes' },
+  { key: 'foodLedger', title: 'Food & Reaction Ledger', sub: 'Safe, Watch, Avoid & Untried list' },
+  { key: 'groceries', title: 'Grocery & Supply List', sub: 'View, check off & claim items to pick up' },
+  { key: 'emergency', title: 'Emergency & Meds Safety Card', sub: 'Pediatrician, weight dosing, last med time' },
+  { key: 'growth', title: 'Visits, Growth & Milestones', sub: 'Checkup prep, weight charts & keepsakes' },
+  { key: 'privateNotes', title: 'Private Parent Reflections', sub: 'Co-parent journal entries & stress notes' },
+  { key: 'blessings', title: 'Quiet Sanctuary & Blessings', sub: 'Optional encouragement cards & breathing' },
+  { key: 'simpleView', title: 'Simple Caregiver Web Mode', sub: 'Large-type Handoff layout for zero-install link' }
+];
+
+/* =========================================================================
+   HELPERS & FORMATTERS
+   ========================================================================= */
+function isDarkActive(dpKey) {
+  const dp = DAY_PARTS[dpKey || state.dayPart];
+  return dp.dark || state.manualDark;
+}
+
+function fmtVol(oz) {
+  if (state.units === 'metric') return `${Math.round(oz * 29.57)} mL`;
+  return `${Number.isInteger(oz) ? oz : oz.toFixed(1)} oz`;
+}
+
+function fmtWeight(lb) {
+  if (state.units === 'metric') return `${(lb * 0.4536).toFixed(1)} kg`;
+  const whole = Math.floor(lb);
+  const remOz = Math.round((lb - whole) * 16);
+  return `${whole} lb ${remOz} oz`;
+}
+
+function fmtHeight(inches) {
+  if (state.units === 'metric') return `${(inches * 2.54).toFixed(1)} cm`;
+  return `${inches.toFixed(1)} in`;
+}
+
+function fmtClock(totalMin) {
+  const m = ((totalMin % 1440) + 1440) % 1440;
+  let h = Math.floor(m / 60);
+  const min = String(m % 60).padStart(2, '0');
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12 || 12;
+  return `${h}:${min} ${ampm}`;
+}
+
+function fmtElapsed(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+/* =========================================================================
+   INLINE SVG ICONS (ZERO EXTERNAL REQUESTS)
+   ========================================================================= */
+const ICONS = {
+  spark: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0 0 14 7 7 0 0 0 6.5-4.4A5.5 5.5 0 0 1 12 3z"/><path d="M16 4c1.8.8 3.2 2.2 4 4"/></svg>`,
+  plus: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+  now: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  visits: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 14v4M10 16h4"/></svg>`,
+  playbook: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h6M9 11h6"/></svg>`,
+  team: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  milk: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3z"/><path d="M7 13h10"/></svg>`,
+  solids: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M12 19v2M8 21h8"/><path d="M14 5l4-2"/></svg>`,
+  diaper: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v4a8 8 0 0 1-16 0V7z"/><path d="M4 10h4M16 10h4"/></svg>`,
+  sleep: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`,
+  med: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`,
+  bell: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+  check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+  close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+  chevron: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+  shield: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  share: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`,
+  hand: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>`
+};
+
+/* =========================================================================
+   STATUS BAR, CALM HORIZON HEADER & CIRCADIAN DAY ARC SVG
+   ========================================================================= */
+function buildStatusBar(dpKey) {
+  const dp = DAY_PARTS[dpKey || state.dayPart];
+  return `
+    <div class="status-bar">
+      <span>${dp.clock}</span>
+      <div class="dynamic-island"></div>
+      <div class="status-icons" aria-hidden="true">
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="6" width="2.5" height="5" rx="0.8"/><rect x="4" y="4" width="2.5" height="7" rx="0.8"/><rect x="8" y="2" width="2.5" height="9" rx="0.8"/><rect x="12" y="0" width="2.5" height="11" rx="0.8"/></svg>
+        <svg width="21" height="11" viewBox="0 0 21 11" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.8" y="1" width="17" height="9" rx="2.2"/><rect x="2.6" y="2.8" width="12" height="5.4" rx="1" fill="currentColor" stroke="none"/><path d="M19.5 3.8v3.4" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  `;
+}
+
+function buildHorizonHeader(dpKey) {
+  const dp = DAY_PARTS[dpKey || state.dayPart];
+  return `
+    <div class="horizon-header">
+      <div class="horizon-family" onclick="openModal('child')" style="cursor:pointer;">
+        <div class="child-badge">M</div>
+        <div>
+          <div class="horizon-kicker">Team Morales</div>
+          <div class="horizon-title">Maya · 9m</div>
+        </div>
+      </div>
+      <button class="daypart-pill" onclick="cycleDayPart()" title="Cycle time of day">
+        <span class="daypart-dot"></span>
+        <span>${dp.label} · ${dp.ampm}</span>
+      </button>
+    </div>
+  `;
+}
+
+function buildCircadianArcSvg(dpKey) {
+  const dp = DAY_PARTS[dpKey || state.dayPart];
+  const t = dp.arcPct;
+  // Quadratic Bezier P0(24,58) P1(160,4) P2(296,58)
+  const bx = (1 - t) * (1 - t) * 24 + 2 * (1 - t) * t * 160 + t * t * 296;
+  const by = (1 - t) * (1 - t) * 58 + 2 * (1 - t) * t * 4 + t * t * 58;
+
+  // Milestone markers along curve: Nap1(0.24), Checkup(0.34), Nap2(0.64), Bed(0.96)
+  const pt = (u) => [
+    (1 - u) * (1 - u) * 24 + 2 * (1 - u) * u * 160 + u * u * 296,
+    (1 - u) * (1 - u) * 58 + 2 * (1 - u) * u * 4 + u * u * 58
+  ];
+  const [n1x, n1y] = pt(0.24);
+  const [apx, apy] = pt(0.37);
+  const [n2x, n2y] = pt(0.65);
+
+  return `
+    <div class="arc-wrap">
+      <svg viewBox="0 0 320 76" width="100%" height="74" role="img" aria-label="Maya's 24-hour circadian care arc">
+        <defs>
+          <linearGradient id="arcTrackGrad_${dp.key}" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--peach)" stop-opacity="0.45"/>
+            <stop offset="50%" stop-color="var(--rose)" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="var(--sleep)" stop-opacity="0.75"/>
+          </linearGradient>
+        </defs>
+        <path d="M 24 58 Q 160 4 296 58" fill="none" stroke="var(--border-strong)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 24 58 Q 160 4 296 58" fill="none" stroke="url(#arcTrackGrad_${dp.key})" stroke-width="4" stroke-linecap="round" stroke-dasharray="300" stroke-dashoffset="${Math.round(300 * (1 - t))}"/>
+
+        <!-- Scheduled rhythm beads -->
+        <circle cx="${n1x.toFixed(1)}" cy="${n1y.toFixed(1)}" r="4.5" fill="var(--sleep)" stroke="var(--surface)" stroke-width="1.5"/>
+        <circle cx="${apx.toFixed(1)}" cy="${apy.toFixed(1)}" r="5" fill="var(--peach)" stroke="var(--surface)" stroke-width="1.5"/>
+        <circle cx="${n2x.toFixed(1)}" cy="${n2y.toFixed(1)}" r="4.5" fill="var(--sleep)" stroke="var(--surface)" stroke-width="1.5"/>
+
+        <!-- Live Current-Time Beacon -->
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="10" fill="var(--rose)" opacity="0.22"/>
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="6" fill="var(--rose)" stroke="var(--surface)" stroke-width="2.2"/>
+
+        <!-- Labels -->
+        <text x="24" y="72" font-size="9.5" fill="var(--ink-3)" font-weight="600" text-anchor="middle">6:45a</text>
+        <text x="${n1x.toFixed(1)}" y="54" font-size="9" fill="var(--sleep)" font-weight="700" text-anchor="middle">Nap 1</text>
+        <text x="${apx.toFixed(1)}" y="19" font-size="9" fill="var(--peach)" font-weight="700" text-anchor="middle">Dr 10:30</text>
+        <text x="${n2x.toFixed(1)}" y="54" font-size="9" fill="var(--sleep)" font-weight="700" text-anchor="middle">Nap 2</text>
+        <text x="296" y="72" font-size="9.5" fill="var(--ink-3)" font-weight="600" text-anchor="middle">7:15p</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   TAB 1: NOW — TIME-OF-DAY ADAPTIVE COMMAND CENTER
+   ========================================================================= */
+function renderNowScreen(forcedDayPart) {
+  const dpKey = forcedDayPart || state.dayPart;
+  const dp = DAY_PARTS[dpKey];
+  const onDuty = state.members.find(m => m.id === state.onDutyId) || state.members[0];
+  const nextAppt = state.appointments[0];
+  const openQs = nextAppt ? nextAppt.questions.filter(q => !q.done).length : 0;
+  const napRunning = state.napTimer.running;
+
+  // 3 AM SALT-LAMP SANCTUARY MODE (Radically simplified for zero cognitive load)
+  if (dpKey === 'night') {
+    return `
+      <div class="rhythm-card night">
+        <div class="rhythm-top">
+          <div>
+            <span class="badge badge-sleep">${ICONS.sleep} Salt-Lamp Sanctuary</span>
+            <div class="rhythm-greeting" style="margin-top:6px;">${napRunning ? `Sleep ${fmtElapsed(state.napTimer.elapsedSec)}` : '3h 25m since last feed'}</div>
+            <div class="rhythm-sub">Last bottle: ${fmtVol(4.5)} Bobbie at 11:20 PM · Left breast was prior</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="priority-card" style="background:var(--surface-2); border-color:var(--border-strong);">
+        <div class="row">
+          <span class="badge badge-safe">${ICONS.shield} Night Meds Clear</span>
+          <span style="font-size:11px; color:var(--ink-3);">Weight: ${fmtWeight(18.8)}</span>
+        </div>
+        <div style="font-size:12.5px; color:var(--ink-2); margin-top:6px; line-height:1.45;">
+          <strong>Gas Drops:</strong> Safe now · <strong>Infant Tylenol:</strong> 3.75 mL safe if fever &gt;100.4°F (0 given in 48h).
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:8px;">
+        <h3>One-Thumb Night Actions</h3>
+        <span style="font-size:11px; color:var(--ink-3);">Zero glare · 1 tap</span>
+      </div>
+
+      <div class="night-pad-grid">
+        <button class="night-pad-btn featured" onclick="expressLog('nightBottle')">
+          <span class="badge badge-rose">${ICONS.milk} Ready</span>
+          <div>
+            <div class="night-pad-title">Log ${fmtVol(5)} Bottle</div>
+            <div class="night-pad-sub">Bobbie Gentle · Just now</div>
+          </div>
+        </button>
+        <button class="night-pad-btn" onclick="expressLog('nurseRight')">
+          <span class="badge badge-peach">Start Right</span>
+          <div>
+            <div class="night-pad-title">Nurse · Right</div>
+            <div class="night-pad-sub">Last side was Left</div>
+          </div>
+        </button>
+        <button class="night-pad-btn" onclick="expressLog('wetDiaper')">
+          <span class="badge badge-neutral">${ICONS.diaper} Quick</span>
+          <div>
+            <div class="night-pad-title">Quiet Diaper</div>
+            <div class="night-pad-sub">Wet · Pampers Sz 3</div>
+          </div>
+        </button>
+        <button class="night-pad-btn" onclick="toggleNapTimer()">
+          <span class="badge badge-sleep">${ICONS.sleep} ${napRunning ? 'Running' : 'Timer'}</span>
+          <div>
+            <div class="night-pad-title">${napRunning ? 'End Sleep' : 'Back to Sleep'}</div>
+            <div class="night-pad-sub">${napRunning ? fmtElapsed(state.napTimer.elapsedSec) : 'Starts synced timer'}</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="card" style="padding:12px 14px;">
+        <div class="row">
+          <div>
+            <div style="font-size:13px; font-weight:700;">Had a 3 AM question for Dr. Patel?</div>
+            <div style="font-size:11.5px; color:var(--ink-2);">Jot it now so you don't forget at 10:30 AM</div>
+          </div>
+          <button class="btn-primary btn-sm" onclick="openModal('addQuestion','a1')">+ Save Q</button>
+        </div>
+      </div>
+
+      <div class="card-soft" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+        <div>
+          <div style="font-size:12.5px; font-weight:700;">4-4-4 Calm Breathing</div>
+          <div style="font-size:11px; color:var(--ink-2);">Quiet your heart while rocking Maya</div>
+        </div>
+        <button class="btn-ghost btn-sm" onclick="jumpTo('team','calm')">Breathe</button>
+      </div>
+    `;
+  }
+
+  // MORNING / MIDDAY / EVENING PERTINENT PRIORITY CARD
+  let priorityHtml = '';
+  if (dpKey === 'morning') {
+    priorityHtml = `
+      <div class="priority-card appt">
+        <div class="row">
+          <span class="badge badge-peach">${ICONS.bell} Today · 10:30 AM (${nextAppt.countdown})</span>
+          <span class="badge badge-rose">${openQs} Qs saved</span>
+        </div>
+        <div class="priority-title">${nextAppt.title}</div>
+        <div class="priority-meta">${nextAppt.location} · 14-day summary &amp; Bright Futures 9m checklist ready.</div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <button class="btn-primary btn-sm" style="flex:1;" onclick="openVisitPrep('a1')">Open Visit Prep</button>
+          <button class="btn-ghost btn-sm" onclick="openModal('addQuestion','a1')">+ Add Q</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px 14px;">
+        <div class="row">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--ink-2);">Morning Pertinent Checklist</div>
+            <div style="font-size:11.5px; color:var(--ink-3);">Safe breakfast idea: Warm Happy Baby Oat + Pear</div>
+          </div>
+        </div>
+        <div class="check-pill-row">
+          <button class="routine-chip ${state.vitDGiven ? 'done' : ''}" onclick="toggleVitD()">
+            ${state.vitDGiven ? ICONS.check : '+'} Vitamin D3 (400 IU)
+          </button>
+          <button class="routine-chip" onclick="expressLog('breakfast')">+ Log Oat Breakfast</button>
+        </div>
+      </div>
+    `;
+  } else if (dpKey === 'midday') {
+    priorityHtml = `
+      <div class="priority-card sleep-focus">
+        <div class="row-start">
+          <div>
+            <span class="badge badge-sleep">${ICONS.sleep} ${napRunning ? 'Nap Timer Live' : 'Nap 2 Window Opening'}</span>
+            <div class="priority-title">${napRunning ? `Sleeping · ${fmtElapsed(state.napTimer.elapsedSec)}` : `Target Nap 2 at ${fmtClock(state.wakeTimeMin + 450)}`}</div>
+            <div class="priority-meta">Awake 2h 05m · Rain noise 50% + Kyte 1.0 TOG sack. Avocado (2 tbsp) logged at lunch—check tummy at 3:00 PM.</div>
+          </div>
+          <button class="${napRunning ? 'btn-peach' : 'btn-primary'} btn-sm" onclick="toggleNapTimer()">
+            ${napRunning ? 'End Nap' : 'Start Nap'}
+          </button>
+        </div>
+      </div>
+
+      <div class="duty-strip">
+        <div class="row" style="gap:9px; min-width:0;">
+          <span class="duty-dot"></span>
+          <div style="min-width:0;">
+            <div class="duty-title">Grandma Rosa arrives at 3:30 PM</div>
+            <div class="duty-sub">On Duty: ${onDuty.name.split(' ')[0]} · Send zero-install brief in 1 tap</div>
+          </div>
+        </div>
+        <button class="btn-primary btn-sm" onclick="openModal('handoff')">Hand Off</button>
+      </div>
+    `;
+  } else if (dpKey === 'evening') {
+    const b = state.bedtimeSteps;
+    priorityHtml = `
+      <div class="priority-card sleep-focus">
+        <div class="row">
+          <span class="badge badge-sleep">${ICONS.sleep} Bedtime Routine · 7:15 PM</span>
+          <span class="badge badge-safe">2h 20m day naps</span>
+        </div>
+        <div class="priority-title">Wind-Down Checklist</div>
+        <div class="priority-meta">Tap with one thumb as you finish each step:</div>
+        <div class="check-pill-row">
+          <button class="routine-chip ${b.bath ? 'done' : ''}" onclick="toggleBedStep('bath')">${b.bath ? ICONS.check : '○'} Warm Bath</button>
+          <button class="routine-chip ${b.bottle ? 'done' : ''}" onclick="toggleBedStep('bottle')">${b.bottle ? ICONS.check : '○'} ${fmtVol(6)} Bobbie</button>
+          <button class="routine-chip ${b.noise ? 'done' : ''}" onclick="toggleBedStep('noise')">${b.noise ? ICONS.check : '○'} Rain 50%</button>
+          <button class="routine-chip ${b.sack ? 'done' : ''}" onclick="toggleBedStep('sack')">${b.sack ? ICONS.check : '○'} 1.0 TOG Sack</button>
+        </div>
+      </div>
+
+      <div class="duty-strip">
+        <div class="row" style="gap:9px; min-width:0;">
+          <span class="duty-dot"></span>
+          <div style="min-width:0;">
+            <div class="duty-title">Tonight: David On Duty · Elena off till 9:30</div>
+            <div class="duty-sub">Next appointment: Pediatric Dentist (Thu Dec 10)</div>
+          </div>
+        </div>
+        <button class="btn-primary btn-sm" onclick="openModal('handoff')">Switch</button>
+      </div>
+    `;
+  }
+
+  const milkLogs = state.logs.filter(l => l.type === 'milk');
+  const totalOz = dpKey === 'morning'
+    ? milkLogs.slice(0, 2).reduce((a, l) => a + (l.oz || 5), 0)
+    : dpKey === 'midday' ? 19.5 : 28.5;
+
+  const aff = state.affirmations[state.affirmationIdx];
+
+  return `
+    <div class="rhythm-card">
+      <div class="rhythm-top">
+        <div>
+          <span class="badge badge-rose">${dp.phaseLabel}</span>
+          <div class="rhythm-greeting">${dp.greeting}</div>
+          <div class="rhythm-sub">
+            ${dpKey === 'morning'
+              ? `Overnight: 10h 45m (1 wake) · Nap 1 at ${fmtClock(state.wakeTimeMin + 165)}`
+              : dpKey === 'midday'
+              ? `Nap 1 done (1h 15m) · Next bottle around 2:00 PM`
+              : `Day balance: ${fmtVol(totalOz)} milk · 6 wet, 1 normal dirty · Tummy calm`}
+          </div>
+        </div>
+      </div>
+      ${buildCircadianArcSvg(dpKey)}
+    </div>
+
+    ${priorityHtml}
+
+    <div class="glance-grid">
+      <div class="glance-tile">
+        <div class="glance-label">${dpKey === 'morning' ? 'Milk So Far' : 'Milk Today'}</div>
+        <div class="glance-val">${fmtVol(totalOz)}</div>
+        <div class="glance-sub">Active: Bobbie Gentle</div>
+      </div>
+      <div class="glance-tile">
+        <div class="glance-label">Next Reminder</div>
+        <div class="glance-val" style="font-size:13.5px; color:var(--peach);">${dpKey === 'morning' ? '10:30 AM Dr.' : dpKey === 'midday' ? '3:30 PM Rosa' : 'Dec 10 Dentist'}</div>
+        <div class="glance-sub">${dpKey === 'morning' ? '2h alert armed' : dpKey === 'midday' ? 'Handoff brief ready' : '1-day alert armed'}</div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h3>Today's Timeline</h3>
+      <button class="text-link" onclick="jumpTo('playbook','brands')">Bobbie Gentle ▸</button>
+    </div>
+
+    <div class="card" style="padding:4px 14px 10px;">
+      ${state.logs.slice(0, 4).map(l => renderTimelineItem(l)).join('')}
+    </div>
+
+    ${state.showBlessings && (dpKey === 'morning' || dpKey === 'evening') ? `
+      <div class="blessing-strip" onclick="jumpTo('team','calm')">
+        <div class="row">
+          <span class="badge badge-peach">Daily Encouragement · Optional</span>
+          <span style="font-size:11px; color:var(--ink-3);">Sanctuary ▸</span>
+        </div>
+        <div class="blessing-quote">“${aff.front}”</div>
+        <div style="font-size:11px; color:var(--ink-2);">${aff.verse}</div>
+      </div>
+    ` : ''}
+  `;
+}
+
+function renderTimelineItem(l) {
+  const dotColors = {
+    milk: 'var(--rose)', solids: 'var(--watch)', diaper: 'var(--peach)',
+    sleep: 'var(--sleep)', med: 'var(--avoid)'
+  };
+  const displayTitle = l.type === 'milk' && l.oz
+    ? `${/Night/.test(l.title) ? 'Night Bottle' : 'Bottle'} · ${fmtVol(l.oz)} (${l.brand || 'Bobbie Organic Gentle'})`
+    : l.title;
+
+  return `
+    <div class="timeline-item">
+      <div class="tl-time">${l.time}</div>
+      <span class="tl-dot" style="background:${dotColors[l.type] || 'var(--rose)'};"></span>
+      <div class="tl-body">
+        <div class="tl-title">${displayTitle}</div>
+        <div class="tl-meta">
+          <span class="who-chip"><span class="who-dot">${l.whoInit}</span>${l.who}</span>
+          ${(l.tags || []).map(t => {
+            const cls = /gas|constip|hard|avoid|strain/i.test(t) ? 'badge-avoid'
+              : /safe|good|happy|normal|no leaks/i.test(t) ? 'badge-safe'
+              : 'badge-neutral';
+            return `<span class="badge ${cls}">${t}</span>`;
+          }).join('')}
+        </div>
+        ${l.note ? `<div class="tl-note">${l.note}</div>` : ''}
+        <button class="text-link" style="font-size:11px; color:var(--ink-3); margin-top:2px;" onclick="openModal('note','${l.id}')">+ Caregiver note</button>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   TAB 2: VISITS — APPOINTMENTS, REMINDERS, PATTERNS & GROWTH
+   ========================================================================= */
+function renderVisitsScreen(forcedSub) {
+  const sub = forcedSub || state.subTab.visits;
+  if (sub === 'patterns') return renderVisitsPatterns();
+  if (sub === 'growth') return renderVisitsGrowth();
+
+  return `
+    <div class="card-soft" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div>
+        <div style="font-size:12.5px; font-weight:700;">Appointments &amp; Smart Reminders</div>
+        <div style="font-size:11.5px; color:var(--ink-2);">Auto-surfaces on Now before visits with prep &amp; questions.</div>
+      </div>
+      <button class="btn-primary btn-sm" onclick="openQuickAdd('visit')">+ Add</button>
+    </div>
+
+    ${state.appointments.map(a => {
+      const remCount = Object.values(a.reminders).filter(Boolean).length;
+      const openQ = a.questions.filter(q => !q.done).length;
+      return `
+        <div class="appt-card ${a.isToday ? 'today-soon' : ''}">
+          <div class="row-start">
+            <div class="appt-date-box">
+              <span class="appt-month">${a.month}</span>
+              <span class="appt-day">${a.day}</span>
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div class="row">
+                <span class="badge ${a.isToday ? 'badge-peach' : 'badge-rose'}">${a.kind}</span>
+                <span style="font-size:11px; font-weight:700; color:var(--ink-3);">${a.countdown}</span>
+              </div>
+              <div style="font-size:14px; font-weight:700; margin:4px 0 2px;">${a.title}</div>
+              <div style="font-size:12px; color:var(--ink-2);">${a.whenLabel} · ${a.location}</div>
+              <div class="tl-meta" style="margin-top:7px;">
+                <span class="badge badge-neutral">${ICONS.bell} ${remCount} reminders on</span>
+                <span class="badge badge-neutral">${a.attendees}</span>
+                ${openQ > 0 ? `<span class="badge badge-watch">${openQ} Qs for Dr.</span>` : ''}
+              </div>
+              <div style="display:flex; gap:7px; margin-top:10px;">
+                <button class="${a.isToday ? 'btn-primary' : 'btn-ghost'} btn-sm" style="flex:1;" onclick="openVisitPrep('${a.id}')">
+                  ${a.isToday ? 'Open Visit Prep & Agenda' : 'Prep & Reminders'}
+                </button>
+                <button class="btn-ghost btn-sm" onclick="openModal('addQuestion','${a.id}')">+ Q</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('')}
+  `;
+}
+
+function renderVisitsPatterns() {
+  return `
+    <div class="card">
+      <div class="row">
+        <div>
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--ink-3);">7-Day Clinical Digest</div>
+          <div style="font-size:15px; font-weight:700; margin-top:2px;">Nov 28 – Dec 4</div>
+        </div>
+        <button class="btn-primary btn-sm" onclick="openModal('doctor')">14-Day PDF</button>
+      </div>
+      <div class="glance-grid" style="margin:10px 0 0;">
+        <div class="card-soft" style="margin:0;">
+          <div class="glance-label">Avg Daily Milk</div>
+          <div class="glance-val">${fmtVol(28.5)}</div>
+          <div class="glance-sub">41 feeds this week</div>
+        </div>
+        <div class="card-soft" style="margin:0;">
+          <div class="glance-label">Avg Total Sleep</div>
+          <div class="glance-val">13h 24m</div>
+          <div class="glance-sub">10h 55m night · 2h 29m day</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h3>Traceable Evidence Cards</h3>
+      <span style="font-size:11px; color:var(--ink-3);">Attached to 9m Checkup</span>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="badge badge-avoid">GI Trigger Pattern</span>
+        <span style="font-size:11px; color:var(--ink-3);">4 of 4 entries</span>
+      </div>
+      <div style="font-size:13.5px; font-weight:700; margin:7px 0 4px;">
+        Evening gas followed Wheat or Dairy within 3.5 hrs (4/4 tries in Nov)
+      </div>
+      <div style="font-size:12px; color:var(--ink-2); line-height:1.42;">
+        Since retiring Similac 360 and marking Wheat/Yogurt Avoid, evening gas dropped from 5 nights/wk to 1 mild episode.
+      </div>
+      <div style="margin-top:9px;">
+        <button class="btn-ghost btn-sm" onclick="jumpTo('playbook','foods')">Open Food Ledger</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="badge badge-sleep">Sleep Window Evidence</span>
+        <span style="font-size:11px; color:var(--ink-3);">6 of 7 days</span>
+      </div>
+      <div style="font-size:13.5px; font-weight:700; margin:7px 0 4px;">
+        Morning nap lasted +34 min longer when started before 2h 50m awake
+      </div>
+      <div style="font-size:12px; color:var(--ink-2); line-height:1.42;">
+        Days put down after 3h 05m averaged 38 min; days within 2h 45m averaged 72 min.
+      </div>
+      <div style="margin-top:9px;">
+        <button class="btn-ghost btn-sm" onclick="jumpTo('playbook','sleep')">Adjust Sleep Plan</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderVisitsGrowth() {
+  return `
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <div>
+          <div style="font-size:14.5px; font-weight:700;">Growth Trajectory · 9 Months</div>
+          <div style="font-size:12px; color:var(--ink-2);">Weight: ${fmtWeight(18.8)} · Length: ${fmtHeight(28.1)}</div>
+        </div>
+        <span class="badge badge-safe">Steady 63rd %ile</span>
+      </div>
+      <svg viewBox="0 0 320 120" width="100%" height="120" role="img" aria-label="Weight growth curve from 2 to 9 months">
+        <defs>
+          <linearGradient id="growthWarmFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--rose)" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="var(--rose)" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        <line x1="28" y1="20" x2="305" y2="20" stroke="var(--border)" stroke-dasharray="3 3"/>
+        <line x1="28" y1="55" x2="305" y2="55" stroke="var(--border)" stroke-dasharray="3 3"/>
+        <line x1="28" y1="90" x2="305" y2="90" stroke="var(--border)"/>
+        <path d="M36 86 C 95 72, 165 56, 230 39 C 260 32, 285 25, 298 21 L 298 90 L 36 90 Z" fill="url(#growthWarmFill)"/>
+        <path d="M36 86 C 95 72, 165 56, 230 39 C 260 32, 285 25, 298 21" fill="none" stroke="var(--rose)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="36" cy="86" r="4" fill="var(--rose)"/>
+        <circle cx="123" cy="67" r="4" fill="var(--rose)"/>
+        <circle cx="210" cy="44" r="4" fill="var(--rose)"/>
+        <circle cx="298" cy="21" r="5" fill="var(--peach)" stroke="var(--surface)" stroke-width="2"/>
+        <text x="36" y="108" font-size="10" fill="var(--ink-3)" text-anchor="middle">2m</text>
+        <text x="123" y="108" font-size="10" fill="var(--ink-3)" text-anchor="middle">4m</text>
+        <text x="210" y="108" font-size="10" fill="var(--ink-3)" text-anchor="middle">6m</text>
+        <text x="298" y="108" font-size="10" fill="var(--ink)" font-weight="700" text-anchor="middle">9m</text>
+      </svg>
+    </div>
+
+    <div class="section-head">
+      <h3>Keepsake Milestones</h3>
+      <button class="text-link" onclick="openModal('milestone')">+ Add Keepsake</button>
+    </div>
+
+    ${state.milestones.map(ms => `
+      <div class="card">
+        <div class="row">
+          <strong style="font-size:13.5px;">${ms.title}</strong>
+          <span class="badge badge-rose">${ms.meta}</span>
+        </div>
+        <div style="font-size:12px; color:var(--ink-2); margin-top:5px; line-height:1.4;">${ms.desc}</div>
+      </div>
+    `).join('')}
+  `;
+}
+
+/* =========================================================================
+   TAB 3: PLAYBOOK (BRANDS, FOODS, WHAT WORKS & MEDS, SLEEP PLAN)
+   ========================================================================= */
+function renderPlaybookScreen(forcedSub) {
+  const sub = forcedSub || state.subTab.playbook;
+  if (sub === 'foods') return renderPlaybookFoods();
+  if (sub === 'works') return renderPlaybookWorks();
+  if (sub === 'sleep') return renderPlaybookSleep();
+
+  return `
+    <div class="card-soft">
+      <div style="font-size:12.5px; font-weight:700;">Living Household Rules</div>
+      <div style="font-size:12px; color:var(--ink-2); margin-top:2px;">
+        Exact active brands for bottles &amp; groceries—plus why retired ones were stopped.
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:4px;">
+      <h3>Active Brands (Use These)</h3>
+      <span class="badge badge-safe">${state.brands.active.length} active</span>
+    </div>
+
+    ${state.brands.active.map(b => `
+      <div class="brand-card">
+        <div class="brand-thumb" style="background:${b.color}; color:${b.accent};">
+          <svg width="22" height="26" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="4" width="16" height="20" rx="3"/><line x1="4" y1="10" x2="20" y2="10"/><circle cx="12" cy="17" r="3"/>
+          </svg>
+        </div>
+        <div style="flex:1; min-width:0;">
+          <div class="row">
+            <span class="brand-cat">${b.category}</span>
+            <span class="badge badge-neutral">${b.size}</span>
+          </div>
+          <div class="brand-name">${b.name}</div>
+          <div class="brand-detail">${b.detail}</div>
+          <div style="margin-top:8px;">
+            <button class="${b.low ? 'btn-ghost' : 'btn-primary'} btn-sm" onclick="markRunningLow('${b.id}')">
+              ${b.low ? '✓ On Grocery List' : 'Running Low → Groceries'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `).join('')}
+
+    <div class="section-head">
+      <h3>Retired · Do Not Buy</h3>
+      <span class="badge badge-avoid">${state.brands.retired.length} swapped</span>
+    </div>
+
+    ${state.brands.retired.map(r => `
+      <div class="brand-card retired">
+        <div style="flex:1;">
+          <div class="row">
+            <span class="badge badge-avoid">${r.category}</span>
+            <span style="font-size:11px; color:var(--ink-3); font-weight:600;">${r.date}</span>
+          </div>
+          <div class="brand-name" style="margin-top:5px;">${r.name}</div>
+          <div class="brand-detail">${r.detail}</div>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function renderPlaybookFoods() {
+  const q = state.foodSearch.trim().toLowerCase();
+  const filtered = state.foods.filter(f => {
+    const matchStatus = state.foodFilter === 'all' || f.status === state.foodFilter;
+    const matchQ = !q || f.name.toLowerCase().includes(q) || f.note.toLowerCase().includes(q);
+    return matchStatus && matchQ;
+  });
+
+  const badgeMap = {
+    avoid: ['badge-avoid', 'Avoid'],
+    watch: ['badge-watch', 'Watch'],
+    safe: ['badge-safe', 'Safe'],
+    untried: ['badge-neutral', 'Untried']
+  };
+
+  return `
+    <input id="foodSearchInput" class="search-input" type="text" placeholder="Search foods (e.g. wheat, yogurt, pear)..." value="${state.foodSearch.replace(/"/g, '&quot;')}" oninput="onFoodSearch(this)">
+    <div class="filter-row">
+      ${['all','avoid','watch','safe','untried'].map(k => `
+        <button class="filter-chip ${state.foodFilter === k ? 'active' : ''}" onclick="state.foodFilter='${k}'; renderPhone();">
+          ${k === 'all' ? `All (${state.foods.length})` : k.charAt(0).toUpperCase() + k.slice(1)}
+        </button>
+      `).join('')}
+    </div>
+
+    ${filtered.map(f => {
+      const [cls, label] = badgeMap[f.status];
+      return `
+        <div class="food-row">
+          <div class="row">
+            <strong style="font-size:14px;">${f.name}</strong>
+            <span class="badge ${cls}">${label}</span>
+          </div>
+          <div style="font-size:12px; color:var(--ink-2); margin-top:4px; line-height:1.4;">${f.note}</div>
+          <div class="row" style="margin-top:6px; font-size:11px; color:var(--ink-3);">
+            <span>Last: ${f.date}</span>
+            <span>${f.tries > 0 ? `Tried ${f.tries}×` : 'Planned in Visits'}</span>
+          </div>
+        </div>
+      `;
+    }).join('')}
+
+    <button class="btn-primary" style="width:100%; margin-top:4px;" onclick="openQuickAdd('solids')">+ Log Solid Food Trial</button>
+  `;
+}
+
+function renderPlaybookWorks() {
+  return `
+    <div class="card">
+      <div class="row">
+        <span class="badge badge-safe">What Works</span>
+        <span style="font-size:11px; color:var(--ink-3);">Pinned by Elena &amp; David</span>
+      </div>
+      <div class="stack-8" style="margin-top:10px; font-size:12.5px; line-height:1.45;">
+        <div><strong>Nap setup:</strong> Hatch rain noise at 50%, Kyte 1.0 TOG arms-out sack, blackout curtains. Rub softly between eyebrows for 60 sec.</div>
+        <div><strong>Bottles:</strong> Warm Bobbie Gentle ~30 sec. Burp halfway at ${fmtVol(2.5)}.</div>
+        <div><strong>Diapers:</strong> Warm WaterWipes in hand 5 sec first—cold wipes trigger tears.</div>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:var(--avoid-border);">
+      <span class="badge badge-avoid">What Doesn't Work</span>
+      <div class="stack-8" style="margin-top:10px; font-size:12.5px; line-height:1.45;">
+        <div><strong>No bouncing right after a bottle:</strong> Hold upright over shoulder 10 min instead.</div>
+        <div><strong>Don't push past 3h 15m awake:</strong> Overtired cues hit fast (ear pulling + glassy eyes).</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <span class="badge badge-peach">${ICONS.shield} Meds &amp; Double-Dose Lock</span>
+        <span style="font-size:11px; font-weight:700; color:var(--ink-2);">${fmtWeight(18.8)}</span>
+      </div>
+      <div class="stack-8" style="margin-top:10px; font-size:12px; line-height:1.45;">
+        <div class="card-soft" style="margin:0;">
+          <div class="row"><strong>Mylicon Gas Drops (0.3 mL)</strong><span class="badge badge-safe">Safe now</span></div>
+          <div style="color:var(--ink-2); margin-top:3px;">Last given yesterday 2:10 PM · Max 12 doses / 24h</div>
+        </div>
+        <div class="card-soft" style="margin:0;">
+          <div class="row"><strong>Infant Tylenol (160mg / 5mL)</strong><span class="badge badge-neutral">None in 48h</span></div>
+          <div style="color:var(--ink-2); margin-top:3px;">Dr. Patel approved: <strong>3.75 mL</strong> every 4–6h for fever &gt;100.4°F.</div>
+        </div>
+        <div class="card-soft" style="margin:0;">
+          <div class="row"><strong>Vitamin D3 Drops (400 IU)</strong><span class="badge ${state.vitDGiven ? 'badge-rose' : 'badge-watch'}">${state.vitDGiven ? 'Given today' : 'Due this morning'}</span></div>
+          <div style="color:var(--ink-2); margin-top:3px;">${state.vitDGiven ? 'Locked until tomorrow morning.' : 'Tap on Now screen or + Log once given.'}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPlaybookSleep() {
+  const w = state.wakeTimeMin;
+  const n1s = w + 165, n1e = n1s + 75, n2s = n1e + 180, n2e = n2s + 75, bed = n2e + 225;
+  return `
+    <div class="card">
+      <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--sleep); letter-spacing:0.06em;">Age-Adjusted Sleep Coach</div>
+      <div style="font-size:15.5px; font-weight:700; margin-top:2px;">Maya · 9 Months (2-Nap Rhythm)</div>
+      <div class="card-soft" style="margin:12px 0 0; display:flex; align-items:center; justify-content:space-between;">
+        <div>
+          <div style="font-size:10.5px; color:var(--ink-3); font-weight:700;">MORNING WAKE ANCHOR</div>
+          <div style="font-family:var(--font-serif); font-size:20px; font-weight:700;">${fmtClock(w)}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-ghost btn-sm" onclick="adjustWake(-15)">−15m</button>
+          <button class="btn-ghost btn-sm" onclick="adjustWake(15)">+15m</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:6px 15px;">
+      ${[
+        ['Wake Window 1 (2h 45m)', `${fmtClock(w)} – ${fmtClock(n1s)}`, 'Morning bottle + Breakfast'],
+        ['Nap 1 Target', `${fmtClock(n1s)} – ${fmtClock(n1e)}`, '1h 15m · Crib'],
+        ['Wake Window 2 (3h 00m)', `${fmtClock(n1e)} – ${fmtClock(n2s)}`, 'Lunch + Play'],
+        ['Nap 2 Target', `${fmtClock(n2s)} – ${fmtClock(n2e)}`, '1h 15m · Crib'],
+        ['Bedtime Window (3h 45m)', `${fmtClock(bed)}`, 'Bath, Bobbie bottle, book']
+      ].map(([title, time, sub]) => `
+        <div class="perm-row">
+          <div>
+            <div style="font-size:13px; font-weight:700;">${title}</div>
+            <div style="font-size:11.5px; color:var(--ink-2);">${sub}</div>
+          </div>
+          <span class="badge badge-sleep">${time}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* =========================================================================
+   TAB 4: TEAM (CIRCLE, GROCERIES, HANDOFF, CALM & ONE-HAND SETTINGS)
+   ========================================================================= */
+function renderTeamScreen(forcedSub) {
+  const sub = forcedSub || state.subTab.team;
+  if (sub === 'groceries') return renderTeamGroceries();
+  if (sub === 'handoff') return renderTeamHandoff();
+  if (sub === 'calm') return renderTeamCalm();
+
+  return `
+    <div class="card-soft">
+      <div style="font-size:12.5px; font-weight:700;">Care Circle &amp; Granular Sharing Switches</div>
+      <div style="font-size:12px; color:var(--ink-2); margin-top:2px;">Tap any member to choose exactly what they can see or log.</div>
+    </div>
+
+    ${state.members.map(m => {
+      const enabledCount = Object.entries(m.perms).filter(([k,v]) => k !== 'simpleView' && v).length;
+      const isDuty = state.onDutyId === m.id;
+      return `
+        <div class="member-card" onclick="openMemberSheet('${m.id}')">
+          <div class="row">
+            <div class="row" style="gap:11px; min-width:0;">
+              <div class="avatar-lg" style="background:${m.color}; color:${m.ink};">${m.init}</div>
+              <div style="min-width:0;">
+                <div class="row" style="justify-content:flex-start; gap:6px;">
+                  <strong style="font-size:14px;">${m.name}</strong>
+                  ${isDuty ? `<span class="badge badge-safe">On Duty</span>` : ''}
+                </div>
+                <div style="font-size:12px; color:var(--ink-2);">${m.role}</div>
+                <div style="font-size:11px; color:var(--ink-3); margin-top:2px;">${m.status}</div>
+              </div>
+            </div>
+            <span style="color:var(--ink-3);">${ICONS.chevron}</span>
+          </div>
+          <div class="tl-meta" style="margin-top:8px;">
+            <span class="badge badge-neutral">${enabledCount}/8 switches ON</span>
+            ${m.perms.privateNotes ? '' : `<span class="badge badge-watch">Private Notes Hidden</span>`}
+            ${m.perms.simpleView ? `<span class="badge badge-rose">Simple View</span>` : ''}
+            ${m.expires ? `<span class="badge badge-peach">${m.expires}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('')}
+
+    <button class="btn-ghost" style="width:100%;" onclick="showToast('Invite link copied · Choose switches on accept')">+ Invite Grandparent, Partner or Sitter</button>
+  `;
+}
+
+function renderTeamGroceries() {
+  const remaining = state.groceries.filter(g => !g.done).length;
+  return `
+    <div class="card">
+      <div class="row" style="margin-bottom:10px;">
+        <div>
+          <div style="font-size:15px; font-weight:700;">Shared Grocery &amp; Supply List</div>
+          <div style="font-size:12px; color:var(--ink-2);">${remaining} needed · Linked to Active Brands</div>
+        </div>
+        <button class="btn-primary btn-sm" onclick="openModal('sms')">${ICONS.share} Text</button>
+      </div>
+
+      <div style="display:flex; gap:7px; margin-bottom:6px;">
+        <input id="newGroceryInput" class="search-input" style="margin:0;" placeholder="Add item (e.g. Organic bananas)..." onkeydown="if(event.key==='Enter')addGroceryItem()">
+        <button class="btn-ghost" onclick="addGroceryItem()">Add</button>
+      </div>
+
+      ${state.groceries.map(g => `
+        <div class="grocery-row">
+          <button class="check-circle ${g.done ? 'checked' : ''}" onclick="toggleGrocery('${g.id}')" aria-label="Toggle item">
+            ${g.done ? ICONS.check : ''}
+          </button>
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:13.5px; font-weight:650; ${g.done ? 'text-decoration:line-through; color:var(--ink-3);' : ''}">${g.name}</div>
+            ${g.note ? `<div style="font-size:11.5px; color:var(--ink-2); margin-top:2px;">${g.note}</div>` : ''}
+            <div class="tl-meta">
+              <span class="badge badge-rose">${g.source}</span>
+              <button class="badge badge-neutral" style="border:none; cursor:pointer;" onclick="cycleAssignee('${g.id}')">Assigned: ${g.assignee} ↻</button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderTeamHandoff() {
+  return `
+    <div class="card">
+      <div style="font-size:15px; font-weight:700;">One-Tap Shift Handoff</div>
+      <div style="font-size:12px; color:var(--ink-2); margin-top:2px;">Zero-install web briefing for Grandma Rosa or Sitter Hannah.</div>
+      <div class="card-soft" style="margin:11px 0;">
+        <div style="font-size:11px; font-weight:700; color:var(--rose); text-transform:uppercase;">Live Handoff Summary</div>
+        <div class="stack-4" style="margin-top:6px; font-size:12.5px;">
+          <div><strong>Active formula:</strong> Bobbie Organic Gentle (white can)</div>
+          <div><strong>Avoid foods:</strong> <span style="color:var(--avoid); font-weight:700;">Wheat, Cow's Milk Yogurt</span></div>
+          <div><strong>Next appointment:</strong> Today 10:30 AM · Dr. Patel</div>
+          <div><strong>Meds safety:</strong> Gas drops clear · Tylenol 3.75 mL if fever</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-primary" style="flex:1;" onclick="setSimpleMode(true)">Open Grandma Web Link</button>
+        <button class="btn-ghost" onclick="openModal('handoff')">On-Duty</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:13px; font-weight:700; margin-bottom:7px;">Emergency &amp; Clinic Card</div>
+      <div class="stack-4" style="font-size:12.5px; color:var(--ink-2);">
+        <div><strong style="color:var(--ink);">Parents:</strong> Elena (555-0142) · David (555-0198)</div>
+        <div><strong style="color:var(--ink);">Pediatrician:</strong> Dr. Priya Patel · Oakridge Peds (555-0166)</div>
+        <div><strong style="color:var(--ink);">Home:</strong> 418 Maple Terrace, Apt 2B (Gate #4410)</div>
+        <div><strong style="color:var(--ink);">Weight:</strong> ${fmtWeight(18.8)} (9m)</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderTeamCalm() {
+  const aff = state.affirmations[state.affirmationIdx];
+  return `
+    <div class="card">
+      <div class="row" style="margin-bottom:8px;">
+        <div>
+          <div style="font-size:13.5px; font-weight:700;">One-Handed Ergonomics</div>
+          <div style="font-size:11.5px; color:var(--ink-2);">Flip the primary + Orb to whichever hand is free</div>
+        </div>
+        <span class="badge badge-rose">${ICONS.hand} ${state.handedness === 'right' ? 'Right' : 'Left'}</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="${state.handedness === 'right' ? 'btn-primary' : 'btn-ghost'} btn-sm" style="flex:1;" onclick="setHandedness('right')">Right Thumb</button>
+        <button class="${state.handedness === 'left' ? 'btn-primary' : 'btn-ghost'} btn-sm" style="flex:1;" onclick="setHandedness('left')">Left Thumb</button>
+      </div>
+      <div class="perm-row" style="margin-top:6px; padding-bottom:2px;">
+        <div>
+          <div style="font-size:12.5px; font-weight:650;">Show Thumb-Zone Reach Arcs</div>
+          <div style="font-size:11px; color:var(--ink-3);">Visualize Steven Hoober's ergonomic reach zones</div>
+        </div>
+        <button class="switch ${state.showThumbOverlay ? 'on' : ''}" onclick="toggleThumbOverlay()" aria-label="Toggle thumb reach arcs"></button>
+      </div>
+    </div>
+
+    <div class="card-soft" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div>
+        <div style="font-size:12.5px; font-weight:700;">Quiet Sanctuary &amp; Blessings</div>
+        <div style="font-size:11.5px; color:var(--ink-2);">Optional per member (hidden for Sitter Hannah)</div>
+      </div>
+      <button class="switch ${state.showBlessings ? 'on' : ''}" onclick="state.showBlessings=!state.showBlessings; renderPhone();" aria-label="Toggle blessings"></button>
+    </div>
+
+    <div class="flip-scene" onclick="state.affirmationFlipped=!state.affirmationFlipped; renderPhone();">
+      <div class="flip-card ${state.affirmationFlipped ? 'flipped' : ''}">
+        <div class="flip-face flip-front">
+          <div class="row">
+            <span style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; opacity:0.82;">Affirmation ${state.affirmationIdx + 1}/${state.affirmations.length}</span>
+            <span style="font-size:11px; opacity:0.82;">Tap to flip ↻</span>
+          </div>
+          <div style="font-family:var(--font-serif); font-size:18.5px; line-height:1.38;">“${aff.front}”</div>
+          <div style="font-size:11.5px; opacity:0.82;">Tap for scripture &amp; parent note</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="row">
+            <span class="badge badge-rose">${aff.verse}</span>
+            <span style="font-size:11px; color:var(--ink-3);">Flip back ↻</span>
+          </div>
+          <div style="font-family:var(--font-serif); font-size:14.5px; line-height:1.45;">${aff.text}</div>
+          <div style="font-size:11.5px; color:var(--ink-2); background:var(--surface-2); padding:8px 10px; border-radius:10px;">${aff.parent}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <div style="font-size:13.5px; font-weight:700;">3 AM Calm Breathing</div>
+          <div style="font-size:11.5px; color:var(--ink-2);">4s inhale · 4s hold · 4s exhale</div>
+        </div>
+        <button class="${state.breathing.active ? 'btn-peach' : 'btn-primary'} btn-sm" onclick="toggleBreathing()">
+          ${state.breathing.active ? 'Stop' : 'Begin'}
+        </button>
+      </div>
+      <div class="breath-wrap">
+        <div class="breath-ring ${state.breathing.expanded ? 'expand' : ''}">${state.breathing.phase}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   BOTTOM THUMB COCKPIT (TIER A: EXPRESS RAIL OR SUB-TABS + TIER B: NAV & + ORB)
+   ========================================================================= */
+function buildThumbCockpit(activeTab, forcedDayPart, forcedSub) {
+  const dpKey = forcedDayPart || state.dayPart;
+  const openGroceries = state.groceries.filter(g => !g.done).length;
+  const todayAppts = state.appointments.filter(a => a.isToday).length;
+
+  let tierAHtml = '';
+  if (activeTab === 'now') {
+    const expressMap = {
+      morning: [
+        { cls: 'primary', label: `${fmtVol(5)} Bobbie`, icon: ICONS.milk, act: `expressLog('bottle5')` },
+        { cls: '', label: state.vitDGiven ? 'Vit D ✓' : 'Vit D3', icon: ICONS.med, act: `toggleVitD()` },
+        { cls: '', label: 'Breakfast', icon: ICONS.solids, act: `expressLog('breakfast')` },
+        { cls: '', label: 'Wet Diaper', icon: ICONS.diaper, act: `expressLog('wetDiaper')` },
+        { cls: 'ask', label: 'Ask Aliyah', icon: ICONS.spark, act: `openModal('ask')` }
+      ],
+      midday: [
+        { cls: 'primary', label: state.napTimer.running ? 'End Nap' : 'Start Nap', icon: ICONS.sleep, act: `toggleNapTimer()` },
+        { cls: '', label: 'Diaper + GI', icon: ICONS.diaper, act: `openQuickAdd('diaper')` },
+        { cls: '', label: `${fmtVol(5)} Bobbie`, icon: ICONS.milk, act: `expressLog('bottle5')` },
+        { cls: '', label: 'Solids', icon: ICONS.solids, act: `openQuickAdd('solids')` },
+        { cls: 'ask', label: 'Ask Aliyah', icon: ICONS.spark, act: `openModal('ask')` }
+      ],
+      evening: [
+        { cls: 'primary', label: `${fmtVol(6)} Bed Bottle`, icon: ICONS.milk, act: `expressLog('bedBottle')` },
+        { cls: '', label: 'Start Bedtime', icon: ICONS.sleep, act: `toggleNapTimer()` },
+        { cls: '', label: 'Diaper', icon: ICONS.diaper, act: `expressLog('wetDiaper')` },
+        { cls: '', label: '+ Q for Dr.', icon: ICONS.bell, act: `openModal('addQuestion','a1')` },
+        { cls: 'ask', label: 'Ask Aliyah', icon: ICONS.spark, act: `openModal('ask')` }
+      ],
+      night: [
+        { cls: 'primary', label: `${fmtVol(5)} Bottle`, icon: ICONS.milk, act: `expressLog('nightBottle')` },
+        { cls: '', label: 'Quiet Diaper', icon: ICONS.diaper, act: `expressLog('wetDiaper')` },
+        { cls: '', label: '+ 3 AM Q', icon: ICONS.bell, act: `openModal('addQuestion','a1')` },
+        { cls: 'ask', label: 'Ask Aliyah', icon: ICONS.spark, act: `openModal('ask')` }
+      ]
+    };
+
+    tierAHtml = `
+      <div class="cockpit-rail" aria-label="One-tap express actions">
+        ${expressMap[dpKey].map(p => `
+          <button class="express-pill ${p.cls}" onclick="${p.act}">${p.icon}<span>${p.label}</span></button>
+        `).join('')}
+      </div>
+    `;
+  } else if (activeTab === 'visits') {
+    const sub = forcedSub || state.subTab.visits;
+    tierAHtml = `
+      <div class="bottom-sub-tabs">
+        <div class="sub-tabs">
+          <button class="sub-tab ${sub === 'upcoming' ? 'active' : ''}" onclick="setSubTab('visits','upcoming')">Upcoming</button>
+          <button class="sub-tab ${sub === 'patterns' ? 'active' : ''}" onclick="setSubTab('visits','patterns')">Patterns</button>
+          <button class="sub-tab ${sub === 'growth' ? 'active' : ''}" onclick="setSubTab('visits','growth')">Growth</button>
+        </div>
+      </div>
+    `;
+  } else if (activeTab === 'playbook') {
+    const sub = forcedSub || state.subTab.playbook;
+    tierAHtml = `
+      <div class="bottom-sub-tabs">
+        <div class="sub-tabs">
+          <button class="sub-tab ${sub === 'brands' ? 'active' : ''}" onclick="setSubTab('playbook','brands')">Brands</button>
+          <button class="sub-tab ${sub === 'foods' ? 'active' : ''}" onclick="setSubTab('playbook','foods')">Foods</button>
+          <button class="sub-tab ${sub === 'works' ? 'active' : ''}" onclick="setSubTab('playbook','works')">Rules</button>
+          <button class="sub-tab ${sub === 'sleep' ? 'active' : ''}" onclick="setSubTab('playbook','sleep')">Sleep</button>
+        </div>
+      </div>
+    `;
+  } else if (activeTab === 'team') {
+    const sub = forcedSub || state.subTab.team;
+    tierAHtml = `
+      <div class="bottom-sub-tabs">
+        <div class="sub-tabs">
+          <button class="sub-tab ${sub === 'circle' ? 'active' : ''}" onclick="setSubTab('team','circle')">Circle</button>
+          <button class="sub-tab ${sub === 'groceries' ? 'active' : ''}" onclick="setSubTab('team','groceries')">Groceries</button>
+          <button class="sub-tab ${sub === 'handoff' ? 'active' : ''}" onclick="setSubTab('team','handoff')">Handoff</button>
+          <button class="sub-tab ${sub === 'calm' ? 'active' : ''}" onclick="setSubTab('team','calm')">Calm</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="thumb-cockpit">
+      ${tierAHtml}
+      <div class="dock-bar ${state.handedness === 'left' ? 'left-hand' : ''}">
+        <nav class="nav-group" aria-label="Main navigation">
+          <button class="nav-item ${activeTab === 'now' ? 'active' : ''}" onclick="setTab('now')">
+            ${ICONS.now}<span>Now</span>
+          </button>
+          <button class="nav-item ${activeTab === 'visits' ? 'active' : ''}" onclick="setTab('visits')">
+            ${ICONS.visits}<span>Visits</span>
+            ${todayAppts > 0 ? `<span class="nav-badge">${todayAppts}</span>` : ''}
+          </button>
+          <button class="nav-item ${activeTab === 'playbook' ? 'active' : ''}" onclick="setTab('playbook')">
+            ${ICONS.playbook}<span>Playbook</span>
+          </button>
+          <button class="nav-item ${activeTab === 'team' ? 'active' : ''}" onclick="setTab('team')">
+            ${ICONS.team}<span>Team</span>
+            ${openGroceries > 0 ? `<span class="nav-badge">${openGroceries}</span>` : ''}
+          </button>
+        </nav>
+        <button class="thumb-orb" onclick="openQuickAdd()" aria-label="Quick add log or appointment">
+          ${ICONS.plus}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   ZERO-INSTALL SIMPLE HANDOFF VIEW (GRANDMA / SITTER)
+   ========================================================================= */
+function renderSimpleHandoffScreen() {
+  return `
+    ${buildStatusBar()}
+    <div class="simple-banner">
+      <span>Zero-Install Web Handoff · Live Sync</span>
+      <button style="border:1px solid rgba(255,251,247,0.45); background:transparent; color:var(--btn-ink); border-radius:999px; padding:4px 11px; font-size:11px; font-weight:700; cursor:pointer;" onclick="setSimpleMode(false)">Exit</button>
+    </div>
+    <div class="screen-body" style="padding-top:12px;">
+      <div style="margin-bottom:10px;">
+        <div class="horizon-kicker">Team Morales · Caregiver Brief</div>
+        <h1 style="margin:3px 0 2px; font-family:var(--font-serif); font-size:23px;">Caring for Maya (9m)</h1>
+        <div style="font-size:12.5px; color:var(--ink-2);">Signed in as <strong>Grandma Rosa</strong> · Thumb-sized buttons below</div>
+      </div>
+
+      <div class="card" style="border:1.5px solid var(--avoid); background:var(--avoid-bg);">
+        <div style="font-size:11.5px; font-weight:800; color:var(--avoid); text-transform:uppercase; letter-spacing:0.06em;">Do Not Give</div>
+        <div style="font-size:15px; font-weight:700; margin-top:4px;">No Wheat · No Cow's Milk Yogurt</div>
+        <div style="font-size:12.5px; color:var(--ink-2); margin-top:3px;">Use <strong>Bobbie Organic Gentle</strong> only (white can on counter).</div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:11.5px; font-weight:800; color:var(--rose); text-transform:uppercase; letter-spacing:0.06em;">Right Now &amp; Schedule</div>
+        <div class="stack-8" style="margin-top:8px; font-size:13.5px;">
+          <div><strong>Next Nap:</strong> Target 2:15 PM (rain noise 50% + arms-out sack)</div>
+          <div><strong>Today's Checkup:</strong> 10:30 AM with Dr. Patel (Elena &amp; David)</div>
+          <div><strong>Emergency:</strong> Elena 555-0142 · David 555-0198 · Dr. Patel 555-0166</div>
+        </div>
+      </div>
+    </div>
+    <div class="thumb-cockpit" style="padding:10px 14px 16px;">
+      <div style="font-size:11px; font-weight:800; color:var(--ink-3); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;">One-Tap Log (Auto-stamped “Rosa”)</div>
+      <div class="simple-big-grid" style="margin:0;">
+        <button class="simple-log-btn" onclick="quickSimpleLog('milk')">
+          <span style="color:var(--rose);">${ICONS.milk}</span><span>Log Bottle</span>
+        </button>
+        <button class="simple-log-btn" onclick="quickSimpleLog('diaper')">
+          <span style="color:var(--peach);">${ICONS.diaper}</span><span>Log Diaper</span>
+        </button>
+        <button class="simple-log-btn" onclick="quickSimpleLog('sleep')">
+          <span style="color:var(--sleep);">${ICONS.sleep}</span><span>Started Nap</span>
+        </button>
+        <button class="simple-log-btn" onclick="quickSimpleLog('solids')">
+          <span style="color:var(--watch);">${ICONS.solids}</span><span>Log Meal</span>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   ONE-HANDED BOTTOM SHEETS (ALL PRIMARY ACTIONS IN LOWER THUMB ZONE)
+   ========================================================================= */
+function renderModal() {
+  if (!state.modal) return '';
+  const { type, payload } = state.modal;
+  if (type === 'quickadd') return renderQuickAddSheet();
+  if (type === 'visitprep') return renderVisitPrepSheet(payload);
+  if (type === 'addQuestion') return renderAddQuestionSheet(payload);
+  if (type === 'member') return renderMemberSheet(payload);
+  if (type === 'handoff') return renderHandoffSheet();
+  if (type === 'ask') return renderAskSheet();
+  if (type === 'doctor') return renderDoctorSheet();
+  if (type === 'sms') return renderSmsSheet();
+  if (type === 'note') return renderNoteSheet(payload);
+  if (type === 'child') return renderChildSheet();
+  if (type === 'milestone') return renderMilestoneSheet();
+  return '';
+}
+
+function renderQuickAddSheet() {
+  const t = state.quickAddTab;
+  const d = state.quickDraft;
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div>
+            <h3>One-Thumb Add · Maya</h3>
+            <div style="font-size:11.5px; color:var(--ink-3);">All controls anchored in natural thumb reach</div>
+          </div>
+          <button class="icon-btn" onclick="closeModal()" aria-label="Close">${ICONS.close}</button>
+        </div>
+
+        <div class="sheet-body">
+          ${t === 'milk' ? `
+            <span class="field-label" style="margin-top:2px;">Method</span>
+            <div class="chip-group">
+              ${['Bottle','Breast (Left)','Breast (Right)'].map(m => `
+                <button class="choice-chip ${d.milkMethod===m?'selected':''}" onclick="state.quickDraft.milkMethod='${m}'; renderPhone();">${m}</button>
+              `).join('')}
+            </div>
+            <span class="field-label">Amount (${state.units === 'metric' ? 'mL' : 'oz'}) · Thumb Stepper</span>
+            <div class="thumb-stepper">
+              <button class="step-btn" onclick="stepMilk(-0.5)">−</button>
+              <span class="step-val">${fmtVol(d.milkOz)}</span>
+              <button class="step-btn" onclick="stepMilk(0.5)">+</button>
+            </div>
+            <span class="field-label">Pre-filled Brand from Playbook</span>
+            <div class="card-soft" style="margin:0; font-size:12.5px;"><strong>Bobbie Organic Gentle</strong> · Active Formula</div>
+          ` : ''}
+
+          ${t === 'solids' ? `
+            <span class="field-label" style="margin-top:2px;">Food (Auto-syncs to Food Ledger)</span>
+            <input class="search-input" style="margin:0;" value="${d.solidFood}" oninput="state.quickDraft.solidFood=this.value">
+            <span class="field-label">Tummy &amp; Reaction Check</span>
+            <div class="chip-group">
+              ${['Happy','Content','Fussy','Mild gas','Rash / Avoid'].map(r => `
+                <button class="choice-chip ${d.solidReaction===r?(/gas|Rash|Fussy/.test(r)?'warn-selected':'selected'):''}" onclick="state.quickDraft.solidReaction='${r}'; renderPhone();">${r}</button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${t === 'diaper' ? `
+            <span class="field-label" style="margin-top:2px;">Type</span>
+            <div class="chip-group">
+              ${['Wet','Dirty','Both'].map(tp => `
+                <button class="choice-chip ${d.diaperType===tp?'selected':''}" onclick="state.quickDraft.diaperType='${tp}'; renderPhone();">${tp}</button>
+              `).join('')}
+            </div>
+            ${d.diaperType !== 'Wet' ? `
+              <span class="field-label">Stool Consistency</span>
+              <div class="chip-group">
+                ${['Normal','Hard / Straining','Loose'].map(s => `
+                  <button class="choice-chip ${d.stool===s?(/Hard|Loose/.test(s)?'warn-selected':'selected'):''}" onclick="state.quickDraft.stool='${s}'; renderPhone();">${s}</button>
+                `).join('')}
+              </div>
+            ` : ''}
+            <span class="field-label">GI Tags (Optional)</span>
+            <div class="chip-group">
+              ${['Gassy','Straining','Spit-up','Rash'].map(tag => {
+                const active = d.giTags.includes(tag);
+                return `<button class="choice-chip ${active?'warn-selected':''}" onclick="toggleGiTag('${tag}')">${tag}</button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+
+          ${t === 'sleep' ? `
+            <span class="field-label" style="margin-top:2px;">Duration · Thumb Stepper</span>
+            <div class="thumb-stepper">
+              <button class="step-btn" onclick="stepSleep(-15)">−</button>
+              <span class="step-val">${d.sleepMin} min</span>
+              <button class="step-btn" onclick="stepSleep(15)">+</button>
+            </div>
+            <span class="field-label">Quality</span>
+            <div class="chip-group">
+              ${['Poor','Fair','Good','Excellent'].map(q => `
+                <button class="choice-chip ${d.sleepQuality===q?'selected':''}" onclick="state.quickDraft.sleepQuality='${q}'; renderPhone();">${q}</button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${t === 'med' ? `
+            <div class="card-soft" style="border-color:var(--safe); background:var(--safe-bg); margin-bottom:8px;">
+              <div style="font-size:12px; font-weight:700; color:var(--safe);">Double-Dose Protection Active</div>
+              <div style="font-size:11.5px; color:var(--ink); margin-top:2px;">
+                Mylicon &amp; Tylenol (3.75 mL) are clear. ${state.vitDGiven ? 'Vitamin D3 already logged today (locked).' : 'Vitamin D3 due this morning.'}
+              </div>
+            </div>
+            <span class="field-label">Medication / Drops</span>
+            <div class="chip-group">
+              ${['Mylicon Gas Drops (0.3 mL)','Vitamin D3 (400 IU)','Infant Tylenol (3.75 mL)'].map(m => `
+                <button class="choice-chip ${d.medName===m?'selected':''}" onclick="state.quickDraft.medName='${m}'; renderPhone();">${m}</button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${t === 'visit' ? `
+            <span class="field-label" style="margin-top:2px;">Appointment / Reminder Type</span>
+            <div class="chip-group">
+              ${['Pediatrician','Vaccine','Dental','Allergy Trial','Sitter'].map(k => `
+                <button class="choice-chip ${d.apptKind===k?'selected':''}" onclick="state.quickDraft.apptKind='${k}'; renderPhone();">${k}</button>
+              `).join('')}
+            </div>
+            <span class="field-label">Title</span>
+            <input class="search-input" style="margin:0;" value="${d.apptTitle}" oninput="state.quickDraft.apptTitle=this.value">
+            <span class="field-label">When</span>
+            <div class="chip-group">
+              ${['Tomorrow · 9:30 AM','Next Thu · 2:00 PM','In 2 weeks · 10:00 AM'].map(w => `
+                <button class="choice-chip ${d.apptWhen===w?'selected':''}" onclick="state.quickDraft.apptWhen='${w}'; renderPhone();">${w}</button>
+              `).join('')}
+            </div>
+            <span class="field-label">Reminder Lead Time</span>
+            <div class="chip-group">
+              ${['1 day + 2 hrs before','2 hrs + 30m before','Morning of (8 AM)'].map(r => `
+                <button class="choice-chip ${d.apptLead===r?'selected':''}" onclick="state.quickDraft.apptLead='${r}'; renderPhone();">${r}</button>
+              `).join('')}
+            </div>
+          ` : `
+            <span class="field-label">Quick Note (Optional)</span>
+            <input class="search-input" style="margin:0;" placeholder="Add caregiver context..." value="${d.note}" oninput="state.quickDraft.note=this.value">
+          `}
+        </div>
+
+        <!-- Bottom-Anchored Category Switcher inside Sheet (Zero Top Stretching) -->
+        <div class="bottom-sub-tabs" style="border-top:1px solid var(--border); border-bottom:none;">
+          <div class="sub-tabs">
+            ${[['milk','Milk'],['solids','Solids'],['diaper','Diaper'],['sleep','Sleep'],['med','Meds'],['visit','Visit']].map(([k,lbl]) => `
+              <button class="sub-tab ${t === k ? 'active' : ''}" onclick="state.quickAddTab='${k}'; renderPhone();">${lbl}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn-primary" style="flex:1; min-height:48px; font-size:14px;" onclick="submitQuickAdd()">
+            ${t === 'visit' ? 'Save Appointment & Arm Alerts' : 'Save to Timeline'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderVisitPrepSheet(apptId) {
+  const a = state.appointments.find(x => x.id === apptId) || state.appointments[0];
+  const readyCount = a.milestones.filter(m => m.done).length;
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div>
+            <h3>Visit Prep · ${a.kind}</h3>
+            <div style="font-size:11.5px; color:var(--ink-2);">${a.whenLabel} · ${a.location}</div>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+
+        <div class="sheet-body">
+          <div class="card-soft" style="margin-bottom:10px;">
+            <div style="font-size:11px; font-weight:700; color:var(--peach); text-transform:uppercase;">Reminder Alerts</div>
+            <div class="check-pill-row" style="margin-top:6px;">
+              <button class="routine-chip ${a.reminders.dayBefore ? 'done' : ''}" onclick="toggleApptRem('${a.id}','dayBefore')">${a.reminders.dayBefore ? ICONS.check : '○'} 1 Day Before</button>
+              <button class="routine-chip ${a.reminders.twoHours ? 'done' : ''}" onclick="toggleApptRem('${a.id}','twoHours')">${a.reminders.twoHours ? ICONS.check : '○'} 2 Hrs Before</button>
+              <button class="routine-chip ${a.reminders.thirtyMin ? 'done' : ''}" onclick="toggleApptRem('${a.id}','thirtyMin')">${a.reminders.thirtyMin ? ICONS.check : '○'} 30m Before</button>
+            </div>
+          </div>
+
+          <div class="row" style="margin:8px 0 6px;">
+            <strong style="font-size:13px;">Parent Questions Agenda</strong>
+            <button class="text-link" onclick="openModal('addQuestion','${a.id}')">+ Add Question</button>
+          </div>
+          <div class="card" style="padding:4px 13px;">
+            ${a.questions.length === 0 ? `<div style="padding:10px 0; font-size:12px; color:var(--ink-3);">No questions saved yet. Tap "+ Add Question" anytime—even at 3 AM.</div>` : a.questions.map(q => `
+              <div class="grocery-row">
+                <button class="check-circle ${q.done ? 'checked' : ''}" onclick="toggleQuestion('${a.id}','${q.id}')">${q.done ? ICONS.check : ''}</button>
+                <div style="flex:1;">
+                  <div style="font-size:13px; font-weight:600; ${q.done ? 'text-decoration:line-through; color:var(--ink-3);' : ''}">${q.text}</div>
+                  <div style="font-size:11px; color:var(--ink-3); margin-top:2px;">Added by ${q.added}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${a.milestones.length > 0 ? `
+            <div class="row" style="margin:10px 0 6px;">
+              <strong style="font-size:13px;">AAP Bright Futures 9m Check-In</strong>
+              <span class="badge badge-safe">${readyCount}/${a.milestones.length} observed</span>
+            </div>
+            <div class="card" style="padding:4px 13px;">
+              ${a.milestones.map(ms => `
+                <div class="grocery-row" style="padding:8px 0;">
+                  <button class="check-circle ${ms.done ? 'checked' : ''}" onclick="toggleMilestoneCheck('${a.id}','${ms.id}')">${ms.done ? ICONS.check : ''}</button>
+                  <div style="font-size:12.5px; font-weight:600; padding-top:2px;">${ms.label}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <div class="card-soft" style="margin:8px 0 0;">
+            <div style="font-size:11.5px; font-weight:700; color:var(--rose);">Expected Vaccines &amp; Post-Visit Care</div>
+            <div style="font-size:12px; color:var(--ink); margin-top:3px;"><strong>${a.vaccines}</strong></div>
+            <div style="font-size:11.5px; color:var(--ink-2); margin-top:3px;">${a.postCareNote}</div>
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <button class="btn-ghost" onclick="closeModal()">Done</button>
+          <button class="btn-primary" style="flex:1;" onclick="openModal('doctor')">Open 14-Day Doctor Summary</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderAddQuestionSheet(apptId) {
+  const a = state.appointments.find(x => x.id === apptId) || state.appointments[0];
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div>
+            <h3>Add Question for Visit</h3>
+            <div style="font-size:11.5px; color:var(--ink-2);">${a.title}</div>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+        <div class="sheet-body">
+          <span class="field-label" style="margin-top:2px;">Tap a quick 9-month topic or type your own</span>
+          <div class="chip-group" style="margin-bottom:10px;">
+            ${['Night waking at 9m','Starting straw cup','Finger food gagging vs choking','Teething fever threshold'].map(q => `
+              <button class="choice-chip" onclick="saveVisitQuestion('${a.id}','${q.replace(/'/g, "\\'")}')">${q}</button>
+            `).join('')}
+          </div>
+          <input id="customQInput" class="search-input" style="margin:0;" placeholder="Or type your own question..." onkeydown="if(event.key==='Enter')saveCustomQuestion('${a.id}')">
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn-primary" style="flex:1;" onclick="saveCustomQuestion('${a.id}')">Save to Visit Agenda</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderMemberSheet(memberId) {
+  const m = state.members.find(x => x.id === memberId);
+  if (!m) return '';
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div>
+            <h3>${m.name}</h3>
+            <div style="font-size:12px; color:var(--ink-2);">${m.role}</div>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+        <div class="sheet-body">
+          ${m.expires ? `
+            <div class="card-soft" style="background:var(--peach-soft); display:flex; align-items:center; justify-content:space-between;">
+              <div>
+                <div style="font-size:12px; font-weight:700; color:var(--peach-ink);">Expiring Sitter Pass</div>
+                <div style="font-size:11.5px; color:var(--ink-2);">${m.expires}</div>
+              </div>
+              <button class="btn-peach btn-sm" onclick="revokeSitter('${m.id}')">Revoke Now</button>
+            </div>
+          ` : ''}
+          ${PERM_LABELS.map(p => `
+            <div class="perm-row">
+              <div style="min-width:0;">
+                <div style="font-size:13px; font-weight:650;">${p.title}</div>
+                <div style="font-size:11px; color:var(--ink-3);">${p.sub}</div>
+              </div>
+              <button class="switch ${m.perms[p.key] ? 'on' : ''}" onclick="togglePerm('${m.id}','${p.key}')" aria-label="${p.title}"></button>
+            </div>
+          `).join('')}
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-ghost" onclick="closeModal()">Done</button>
+          <button class="btn-primary" style="flex:1;" onclick="setOnDuty('${m.id}')">Set ${m.name.split(' ')[0]} On Duty</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderHandoffSheet() {
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3>Hand Off Care</h3>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+        <div class="sheet-body">
+          <div style="font-size:12.5px; color:var(--ink-2); margin-bottom:8px;">Route alerts &amp; reminders to the caregiver on duty—or share the zero-install web link.</div>
+          ${state.members.map(m => `
+            <div class="perm-row">
+              <div>
+                <div style="font-size:13.5px; font-weight:700;">${m.name}</div>
+                <div style="font-size:11.5px; color:var(--ink-3);">${m.role}</div>
+              </div>
+              <button class="${state.onDutyId === m.id ? 'btn-primary' : 'btn-ghost'} btn-sm" onclick="setOnDuty('${m.id}')">
+                ${state.onDutyId === m.id ? 'On Duty ✓' : 'Hand Off'}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn-primary" style="flex:1;" onclick="closeModal(); setSimpleMode(true);">Preview Grandma Web Link</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderAskSheet() {
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <div class="row" style="gap:8px;">
+            <span style="width:28px; height:28px; border-radius:10px; background:var(--rose-btn); color:var(--btn-ink); display:grid; place-items:center;">${ICONS.spark}</span>
+            <div>
+              <h3>Ask Aliyah</h3>
+              <div style="font-size:11px; color:var(--ink-3);">Grounded strictly in Maya’s Playbook &amp; Visits</div>
+            </div>
+          </div>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+        <div class="sheet-body">
+          ${state.askMessages.map(m => `<div class="chat-msg ${m.role === 'user' ? 'chat-user' : 'chat-ai'}">${m.text}</div>`).join('')}
+          <span class="field-label">One-Thumb Ask or Voice Shortcut</span>
+          <div class="chip-group">
+            <button class="choice-chip" onclick="runAskPrompt('checkup')">What's on today's checkup?</button>
+            <button class="choice-chip" onclick="runAskPrompt('wheat')">Can Maya have wheat?</button>
+            <button class="choice-chip" onclick="runAskPrompt('formula')">Which formula do we buy?</button>
+            <button class="choice-chip" onclick="runAskPrompt('log')">Log ${fmtVol(5)} Bobbie bottle</button>
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-ghost" style="flex:1;" onclick="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderDoctorSheet() {
+  const a = state.appointments[0];
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3>14-Day Pediatrician Summary</h3>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+        <div class="sheet-body">
+          <div class="card" style="font-size:12.5px; line-height:1.5;">
+            <div style="font-weight:800; font-size:14px; margin-bottom:4px;">Maya Morales · 9m · ${fmtWeight(18.8)} · ${fmtHeight(28.1)}</div>
+            <div style="color:var(--ink-3); margin-bottom:9px;">Nov 21 – Dec 4 · Prepared for Dr. Priya Patel</div>
+            <div><strong>Feeding Avg:</strong> ${fmtVol(28.5)}/day (Bobbie Organic Gentle) + 2 solid meals/day</div>
+            <div><strong>Diapers Avg:</strong> 6.2 wet / 1.4 dirty per day (normal since rice cereal retired)</div>
+            <div><strong>Sleep Avg:</strong> 13h 24m/day (2 naps + 1 night feed)</div>
+            <div><strong>Parent Questions (${a.questions.length}):</strong>
+              <ul style="margin:4px 0 6px 18px; padding:0;">
+                ${a.questions.map(q => `<li>${q.text}</li>`).join('')}
+              </ul>
+            </div>
+            <div><strong>Meds (14d):</strong> Daily Vitamin D3; Mylicon gas drops 3×; 0 fever reducers.</div>
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-ghost" onclick="closeModal()">Back</button>
+          <button class="btn-primary" style="flex:1;" onclick="closeModal(); showToast('14-Day Visit PDF ready to share or print')">Share / Print Visit PDF</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSmsSheet() {
+  const openItems = state.groceries.filter(g => !g.done);
+  const smsText = `Team Morales · Maya's List:\n` + openItems.map(i => `• ${i.name}${i.note ? ` (${i.note})` : ''}`).join('\n');
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3>Text Grocery List</h3>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+        <div class="sheet-body">
+          <pre style="white-space:pre-wrap; font-family:var(--font-sans); font-size:12.5px; background:var(--surface); border:1px solid var(--border); padding:12px; border-radius:14px; line-height:1.5; margin:0;">${smsText}</pre>
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-ghost" onclick="closeModal()">Close</button>
+          <button class="btn-primary" style="flex:1;" onclick="closeModal(); showToast('Copied for SMS / WhatsApp')">Copy &amp; Open Messages</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderNoteSheet(logId) {
+  const entry = state.logs.find(l => l.id === logId);
+  if (!entry) return '';
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3>Note on ${entry.time} Entry</h3>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+        <div class="sheet-body">
+          <div style="font-size:13px; font-weight:650; margin-bottom:8px;">${entry.title}</div>
+          <input id="entryNoteInput" class="search-input" style="margin:0;" value="${entry.note || ''}" placeholder="Add context for the next caregiver...">
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn-primary" style="flex:1;" onclick="saveEntryNote('${logId}')">Save Note</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderMilestoneSheet() {
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3>Add Keepsake Milestone</h3>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+        <div class="sheet-body">
+          <span class="field-label" style="margin-top:2px;">Milestone</span>
+          <input id="msTitleInput" class="search-input" placeholder="e.g. Pulled to stand at the sofa!">
+          <span class="field-label">Memory Note</span>
+          <input id="msDescInput" class="search-input" style="margin:0;" placeholder="Who was there? What happened?">
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn-primary" style="flex:1;" onclick="saveMilestone()">Save to Baby Book</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderChildSheet() {
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div class="sheet-head">
+          <h3>Team Morales &amp; Time Preview</h3>
+          <button class="icon-btn" onclick="closeModal()">${ICONS.close}</button>
+        </div>
+        <div class="sheet-body">
+          <div class="card-soft" style="display:flex; align-items:center; justify-content:space-between; border-color:var(--rose);">
+            <div class="row" style="gap:10px;">
+              <div class="child-badge">M</div>
+              <div>
+                <div style="font-weight:700; font-size:14px;">Maya Morales</div>
+                <div style="font-size:12px; color:var(--ink-2);">9 months · ${fmtWeight(18.8)}</div>
+              </div>
+            </div>
+            <span class="badge badge-safe">Active</span>
+          </div>
+          <span class="field-label">Preview Time-of-Day Adaptation</span>
+          <div class="chip-group">
+            ${[['morning','7:30 AM'],['midday','1:20 PM'],['evening','6:50 PM'],['night','2:45 AM']].map(([k,lbl]) => `
+              <button class="choice-chip ${state.dayPart===k?'selected':''}" onclick="setDayPart('${k}'); closeModal();">${lbl}</button>
+            `).join('')}
+          </div>
+          <span class="field-label">One-Handed Thumb Side</span>
+          <div class="chip-group">
+            <button class="choice-chip ${state.handedness==='right'?'selected':''}" onclick="setHandedness('right')">Right Thumb</button>
+            <button class="choice-chip ${state.handedness==='left'?'selected':''}" onclick="setHandedness('left')">Left Thumb</button>
+          </div>
+        </div>
+        <div class="sheet-footer">
+          <button class="btn-primary" style="flex:1;" onclick="closeModal()">Done</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   ERGONOMIC THUMB-ZONE OVERLAY SVG (STEVEN HOOBER RESEARCH)
+   ========================================================================= */
+function renderThumbOverlaySvg() {
+  if (!state.showThumbOverlay) return '';
+  const isLeft = state.handedness === 'left';
+  const cx = isLeft ? 0 : 390;
+  const cy = 844;
+  return `
+    <div class="thumb-overlay" aria-hidden="true">
+      <svg viewBox="0 0 390 844" width="390" height="844">
+        <!-- Red Hard-to-Reach Horizon -->
+        <rect x="0" y="0" width="390" height="844" fill="rgba(165, 61, 57, 0.11)"/>
+        <!-- Yellow Stretch Zone -->
+        <circle cx="${cx}" cy="${cy}" r="535" fill="rgba(220, 152, 54, 0.16)" stroke="rgba(180, 115, 25, 0.55)" stroke-width="1.5" stroke-dasharray="6 5"/>
+        <!-- Green Natural Thumb Comfort Arc -->
+        <circle cx="${cx}" cy="${cy}" r="355" fill="rgba(73, 128, 70, 0.22)" stroke="rgba(62, 118, 59, 0.78)" stroke-width="2" stroke-dasharray="6 4"/>
+        <!-- Labels -->
+        <rect x="${isLeft ? 18 : 206}" y="58" width="166" height="24" rx="12" fill="rgba(59,40,35,0.82)"/>
+        <text x="${isLeft ? 101 : 289}" y="74" font-size="10.5" font-weight="700" fill="#FFFBF7" text-anchor="middle">Horizon · Read-Only Zone</text>
+
+        <rect x="${isLeft ? 18 : 194}" y="534" width="178" height="24" rx="12" fill="rgba(53,99,50,0.9)"/>
+        <text x="${isLeft ? 107 : 283}" y="550" font-size="10.5" font-weight="700" fill="#FFFBF7" text-anchor="middle">Natural ${isLeft ? 'Left' : 'Right'} Thumb Arc</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   ACTIONS & INTERACTIVITY
+   ========================================================================= */
+function setViewMode(mode) {
+  state.viewMode = mode;
+  document.getElementById('btnViewInteractive').classList.toggle('active', mode === 'interactive');
+  document.getElementById('btnViewStoryboard').classList.toggle('active', mode === 'storyboard');
+  document.getElementById('interactiveStage').classList.toggle('hidden', mode !== 'interactive');
+  document.getElementById('storyboardStage').classList.toggle('hidden', mode !== 'storyboard');
+  if (mode === 'storyboard') renderStoryboard();
+}
+
+function setDayPart(dpKey) {
+  state.dayPart = dpKey;
+  state.manualDark = false;
+  ['morning','midday','evening','night'].forEach(k => {
+    const id = 'btnTime' + k.charAt(0).toUpperCase() + k.slice(1);
+    document.getElementById(id).classList.toggle('active', k === dpKey);
+  });
+  document.body.classList.toggle('page-dark', isDarkActive(dpKey));
+  if (dpKey === 'evening') state.onDutyId = 'david';
+  if (dpKey === 'morning') state.onDutyId = 'elena';
+  renderPhone();
+  if (state.viewMode === 'storyboard') renderStoryboard();
+}
+
+function cycleDayPart() {
+  const order = ['morning', 'midday', 'evening', 'night'];
+  const next = order[(order.indexOf(state.dayPart) + 1) % order.length];
+  setDayPart(next);
+  showToast(`Switched to ${DAY_PARTS[next].label} (${DAY_PARTS[next].ampm})`);
+}
+
+function tourDayPart(dpKey) {
+  state.simpleMode = false;
+  state.modal = null;
+  state.tab = 'now';
+  setViewMode('interactive');
+  setDayPart(dpKey);
+}
+
+function setHandedness(side) {
+  state.handedness = side;
+  document.getElementById('btnHandRight').classList.toggle('active', side === 'right');
+  document.getElementById('btnHandLeft').classList.toggle('active', side === 'left');
+  renderPhone();
+  if (state.viewMode === 'storyboard') renderStoryboard();
+}
+
+function toggleThumbOverlay(forceOn) {
+  state.showThumbOverlay = typeof forceOn === 'boolean' ? forceOn : !state.showThumbOverlay;
+  document.getElementById('btnThumbGuide').classList.toggle('active', state.showThumbOverlay);
+  if (state.showThumbOverlay) setViewMode('interactive');
+  renderPhone();
+}
+
+function setUnits(u) {
+  state.units = u;
+  document.getElementById('btnUnitUS').classList.toggle('active', u === 'us');
+  document.getElementById('btnUnitMetric').classList.toggle('active', u === 'metric');
+  renderPhone();
+  if (state.viewMode === 'storyboard') renderStoryboard();
+}
+
+function setSimpleMode(flag) {
+  state.simpleMode = flag;
+  document.getElementById('btnRoleParent').classList.toggle('active', !flag);
+  document.getElementById('btnRoleSimple').classList.toggle('active', flag);
+  if (state.viewMode !== 'interactive') setViewMode('interactive');
+  renderPhone();
+}
+
+function setTab(tab) {
+  state.tab = tab;
+  state.simpleMode = false;
+  document.getElementById('btnRoleParent').classList.add('active');
+  document.getElementById('btnRoleSimple').classList.remove('active');
+  renderPhone();
+}
+
+function setSubTab(tab, sub) {
+  state.subTab[tab] = sub;
+  renderPhone();
+}
+
+function jumpTo(tab, sub) {
+  state.simpleMode = false;
+  state.modal = null;
+  state.tab = tab;
+  if (sub) state.subTab[tab] = sub;
+  setViewMode('interactive');
+  renderPhone();
+}
+
+function openModal(type, payload) {
+  state.modal = { type, payload };
+  renderPhone();
+}
+
+function closeModal() {
+  state.modal = null;
+  renderPhone();
+}
+
+function openQuickAdd(tab) {
+  state.simpleMode = false;
+  if (tab) state.quickAddTab = tab;
+  else {
+    // Smart default by time of day!
+    state.quickAddTab = state.dayPart === 'midday' ? 'diaper' : state.dayPart === 'evening' ? 'sleep' : 'milk';
+  }
+  state.modal = { type: 'quickadd' };
+  setViewMode('interactive');
+  renderPhone();
+}
+
+function openVisitPrep(id) {
+  state.simpleMode = false;
+  state.tab = 'visits';
+  state.subTab.visits = 'upcoming';
+  state.modal = { type: 'visitprep', payload: id };
+  setViewMode('interactive');
+  renderPhone();
+}
+
+function openMemberSheet(id) {
+  state.modal = { type: 'member', payload: id };
+  renderPhone();
+}
+
+function stepMilk(delta) {
+  state.quickDraft.milkOz = Math.max(1, Math.min(10, +(state.quickDraft.milkOz + delta).toFixed(1)));
+  renderPhone();
+}
+
+function stepSleep(delta) {
+  state.quickDraft.sleepMin = Math.max(15, Math.min(180, state.quickDraft.sleepMin + delta));
+  renderPhone();
+}
+
+function toggleGiTag(tag) {
+  const arr = state.quickDraft.giTags;
+  const idx = arr.indexOf(tag);
+  if (idx >= 0) arr.splice(idx, 1);
+  else arr.push(tag);
+  renderPhone();
+}
+
+function expressLog(kind) {
+  const duty = state.members.find(m => m.id === state.onDutyId) || state.members[0];
+  const who = duty.name.split(' ')[0];
+  const whoInit = who[0];
+  const id = 'l' + Date.now();
+  const templates = {
+    bottle5: { type: 'milk', oz: 5, brand: 'Bobbie Organic Gentle', title: `Bottle · ${fmtVol(5)} (Bobbie Organic Gentle)`, tags: ['1-Tap Express'] },
+    bedBottle: { type: 'milk', oz: 6, brand: 'Bobbie Organic Gentle', title: `Bottle · ${fmtVol(6)} (Bobbie Organic Gentle)`, tags: ['Bedtime feed'] },
+    nightBottle: { type: 'milk', oz: 5, brand: 'Bobbie Organic Gentle', title: `Night Bottle · ${fmtVol(5)} (Bobbie Organic Gentle)`, tags: ['3 AM Salt-Lamp'] },
+    nurseRight: { type: 'milk', oz: 4, brand: 'Breast (Right)', title: 'Nursing · Right Side (12m)', tags: ['3 AM Salt-Lamp'] },
+    breakfast: { type: 'solids', title: 'Breakfast · Happy Baby Oat + Pear', tags: ['Happy', 'Safe list'] },
+    wetDiaper: { type: 'diaper', title: 'Diaper · Wet', tags: ['Pampers Pure Sz 3'] }
+  };
+  const entry = { id, time: 'Just now', who, whoInit, note: '', ...templates[kind] };
+  state.logs.unshift(entry);
+  if (kind === 'bedBottle') state.bedtimeSteps.bottle = true;
+  showToast(`Logged: ${entry.title}`, () => {
+    state.logs = state.logs.filter(l => l.id !== id);
+    renderPhone();
+  });
+}
+
+function toggleVitD() {
+  state.vitDGiven = !state.vitDGiven;
+  if (state.vitDGiven) {
+    const id = 'l' + Date.now();
+    state.logs.unshift({
+      id, time: 'Just now', type: 'med',
+      title: 'Vitamin D3 Drops · 400 IU', who: 'Elena', whoInit: 'E',
+      tags: ['Locked till tomorrow'], note: 'Given with morning breakfast.'
+    });
+    showToast('Vitamin D3 logged & double-dose locked', () => {
+      state.vitDGiven = false;
+      state.logs = state.logs.filter(l => l.id !== id);
+      renderPhone();
+    });
+  } else {
+    renderPhone();
+  }
+}
+
+function toggleBedStep(key) {
+  state.bedtimeSteps[key] = !state.bedtimeSteps[key];
+  renderPhone();
+}
+
+function submitQuickAdd() {
+  const t = state.quickAddTab;
+  const d = state.quickDraft;
+
+  if (t === 'visit') {
+    const newAppt = {
+      id: 'a' + Date.now(),
+      month: 'DEC',
+      day: d.apptWhen.includes('Tomorrow') ? '05' : d.apptWhen.includes('Thu') ? '10' : '18',
+      whenLabel: d.apptWhen,
+      countdown: d.apptWhen.includes('Tomorrow') ? 'Tomorrow' : 'Upcoming',
+      isToday: false,
+      kind: d.apptKind,
+      title: d.apptTitle.trim() || `${d.apptKind} Visit`,
+      location: 'Oakridge Care / Family Calendar',
+      attendees: d.apptWho,
+      reminders: { dayBefore: true, twoHours: true, thirtyMin: d.apptLead.includes('30m') },
+      vaccines: 'Reminders armed · Auto-surfaces on Now',
+      postCareNote: `Alert cadence: ${d.apptLead}`,
+      questions: [],
+      milestones: []
+    };
+    state.appointments.splice(1, 0, newAppt);
+    state.tab = 'visits';
+    state.subTab.visits = 'upcoming';
+    closeModal();
+    showToast(`Scheduled: ${newAppt.title}`);
+    return;
+  }
+
+  const duty = state.members.find(m => m.id === state.onDutyId) || state.members[0];
+  const who = duty.name.split(' ')[0];
+  const id = 'l' + Date.now();
+  let newLog = { id, time: 'Just now', type: t, who, whoInit: who[0], note: d.note.trim(), tags: [] };
+
+  if (t === 'milk') {
+    newLog.oz = d.milkOz;
+    newLog.brand = d.milkBrand;
+    newLog.title = `${d.milkMethod} · ${fmtVol(d.milkOz)} (${d.milkBrand})`;
+    newLog.tags = [d.milkMethod];
+  } else if (t === 'solids') {
+    newLog.title = `Solids · ${d.solidFood || 'Pear & Oat Bowl'}`;
+    newLog.tags = [d.solidReaction];
+    const exists = state.foods.find(f => f.name.toLowerCase() === (d.solidFood || '').toLowerCase());
+    if (!exists && d.solidFood.trim()) {
+      state.foods.unshift({
+        id: 'f' + Date.now(), name: d.solidFood.trim(),
+        status: /Avoid|Rash/.test(d.solidReaction) ? 'avoid' : /gas|Fussy/.test(d.solidReaction) ? 'watch' : 'safe',
+        date: 'Today', tries: 1, note: d.note.trim() || `Logged via Now (${d.solidReaction}).`
+      });
+    }
+  } else if (t === 'diaper') {
+    newLog.title = `Diaper · ${d.diaperType}${d.diaperType !== 'Wet' ? ` (${d.stool})` : ''}`;
+    newLog.tags = ['Pampers Pure Sz 3', ...d.giTags];
+  } else if (t === 'sleep') {
+    newLog.title = `Nap · ${d.sleepMin}m`;
+    newLog.tags = [d.sleepQuality];
+  } else if (t === 'med') {
+    newLog.title = d.medName;
+    newLog.tags = ['Verified safe window'];
+    if (/Vitamin D3/.test(d.medName)) state.vitDGiven = true;
+  }
+
+  state.logs.unshift(newLog);
+  state.quickDraft.note = '';
+  state.tab = 'now';
+  closeModal();
+  showToast('Saved & synced to Team Morales', () => {
+    state.logs = state.logs.filter(l => l.id !== id);
+    renderPhone();
+  });
+}
+
+function toggleApptRem(apptId, key) {
+  const a = state.appointments.find(x => x.id === apptId);
+  if (a) a.reminders[key] = !a.reminders[key];
+  renderPhone();
+}
+
+function toggleQuestion(apptId, qId) {
+  const a = state.appointments.find(x => x.id === apptId);
+  if (!a) return;
+  const q = a.questions.find(x => x.id === qId);
+  if (q) q.done = !q.done;
+  renderPhone();
+}
+
+function toggleMilestoneCheck(apptId, mId) {
+  const a = state.appointments.find(x => x.id === apptId);
+  if (!a) return;
+  const m = a.milestones.find(x => x.id === mId);
+  if (m) m.done = !m.done;
+  renderPhone();
+}
+
+function saveVisitQuestion(apptId, text) {
+  const a = state.appointments.find(x => x.id === apptId) || state.appointments[0];
+  const dp = DAY_PARTS[state.dayPart];
+  a.questions.unshift({ id: 'q' + Date.now(), text, done: false, added: `${state.onDutyId === 'david' ? 'David' : 'Elena'} · ${dp.ampm}` });
+  closeModal();
+  showToast('Saved to Dr. Patel Visit Agenda');
+}
+
+function saveCustomQuestion(apptId) {
+  const el = document.getElementById('customQInput');
+  if (!el || !el.value.trim()) return;
+  saveVisitQuestion(apptId, el.value.trim());
+}
+
+function saveMilestone() {
+  const tEl = document.getElementById('msTitleInput');
+  const dEl = document.getElementById('msDescInput');
+  if (!tEl || !tEl.value.trim()) return;
+  state.milestones.unshift({
+    title: tEl.value.trim(),
+    meta: 'Today · 9m',
+    desc: (dEl && dEl.value.trim()) || 'Saved to Maya’s keepsake timeline.'
+  });
+  closeModal();
+  showToast('Keepsake saved to Baby Book');
+}
+
+function toggleNapTimer() {
+  if (!state.napTimer.running) {
+    state.napTimer.running = true;
+    state.napTimer.elapsedSec = 1;
+    state.napTimer.intervalId = setInterval(() => {
+      state.napTimer.elapsedSec += 1;
+      renderPhone();
+    }, 1000);
+    showToast('Live sleep timer started · Synced');
+  } else {
+    clearInterval(state.napTimer.intervalId);
+    const mins = Math.max(1, Math.round(state.napTimer.elapsedSec / 60));
+    state.napTimer.running = false;
+    state.napTimer.elapsedSec = 0;
+    state.logs.unshift({ id: 'l' + Date.now(), time: 'Just now', type: 'sleep', title: `Sleep · ${mins}m`, who: 'Elena', whoInit: 'E', tags: ['Live timer'], note: '' });
+    showToast(`Saved ${mins}m sleep to Timeline`);
+  }
+  renderPhone();
+}
+
+function onFoodSearch(el) {
+  const pos = el.selectionStart;
+  state.foodSearch = el.value;
+  renderPhone();
+  const next = document.getElementById('foodSearchInput');
+  if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+}
+
+function markRunningLow(brandId) {
+  const b = state.brands.active.find(x => x.id === brandId);
+  if (!b) return;
+  if (b.low) { jumpTo('team', 'groceries'); return; }
+  b.low = true;
+  state.groceries.unshift({ id: 'g' + Date.now(), name: `${b.name} (${b.size})`, source: 'Active Brands', assignee: 'Unassigned', done: false, note: 'Marked Running Low' });
+  renderPhone();
+  showToast(`Added ${b.name} to Grocery List`);
+}
+
+function toggleGrocery(id) {
+  const g = state.groceries.find(x => x.id === id);
+  if (g) g.done = !g.done;
+  renderPhone();
+}
+
+function cycleAssignee(id) {
+  const order = ['Unassigned', 'David', 'Elena', 'Grandma Rosa'];
+  const g = state.groceries.find(x => x.id === id);
+  if (!g) return;
+  g.assignee = order[(order.indexOf(g.assignee) + 1) % order.length];
+  renderPhone();
+}
+
+function addGroceryItem() {
+  const el = document.getElementById('newGroceryInput');
+  if (!el || !el.value.trim()) return;
+  state.groceries.unshift({ id: 'g' + Date.now(), name: el.value.trim(), source: 'Quick Add', assignee: 'Unassigned', done: false, note: '' });
+  renderPhone();
+  showToast('Added to shared Grocery List');
+}
+
+function togglePerm(memberId, key) {
+  const m = state.members.find(x => x.id === memberId);
+  if (m) m.perms[key] = !m.perms[key];
+  renderPhone();
+}
+
+function setOnDuty(memberId) {
+  state.onDutyId = memberId;
+  const m = state.members.find(x => x.id === memberId);
+  closeModal();
+  showToast(`${m.name.split(' ')[0]} is now On Duty`);
+}
+
+function revokeSitter(memberId) {
+  const m = state.members.find(x => x.id === memberId);
+  if (!m) return;
+  m.expires = 'Access Revoked';
+  Object.keys(m.perms).forEach(k => m.perms[k] = false);
+  closeModal();
+  showToast('Sitter pass revoked immediately');
+}
+
+function adjustWake(delta) {
+  state.wakeTimeMin = Math.max(300, Math.min(540, state.wakeTimeMin + delta));
+  renderPhone();
+}
+
+function saveEntryNote(id) {
+  const el = document.getElementById('entryNoteInput');
+  const entry = state.logs.find(l => l.id === id);
+  if (entry && el) entry.note = el.value.trim();
+  closeModal();
+  showToast('Note synced to Team Morales');
+}
+
+function quickSimpleLog(type) {
+  const map = {
+    milk: { title: `Bottle · ${fmtVol(5)} (Bobbie Organic Gentle)`, oz: 5, brand: 'Bobbie Organic Gentle', tags: ['Web Link'] },
+    diaper: { title: 'Diaper · Wet', tags: ['Pampers Pure Sz 3'] },
+    sleep: { title: 'Nap Started (Live)', tags: ['Rain noise 50%'] },
+    solids: { title: 'Meal · Pear & Oat Bowl', tags: ['Happy'] }
+  };
+  state.logs.unshift({ id: 'l' + Date.now(), time: 'Just now', type, who: 'Rosa', whoInit: 'R', note: '', ...map[type] });
+  showToast('Logged by Grandma Rosa · Parents notified');
+}
+
+function toggleBreathing() {
+  if (state.breathing.active) {
+    clearInterval(state.breathing.timerId);
+    state.breathing = { active: false, phase: 'Tap to begin', expanded: false, timerId: null };
+    renderPhone();
+    return;
+  }
+  const steps = [{ phase: 'Inhale · 4s', expanded: true }, { phase: 'Hold · 4s', expanded: true }, { phase: 'Exhale · 4s', expanded: false }];
+  let idx = 0;
+  state.breathing = { active: true, phase: steps[0].phase, expanded: steps[0].expanded, timerId: null };
+  renderPhone();
+  state.breathing.timerId = setInterval(() => {
+    idx = (idx + 1) % steps.length;
+    state.breathing.phase = steps[idx].phase;
+    state.breathing.expanded = steps[idx].expanded;
+    renderPhone();
+  }, 4000);
+}
+
+function runAskPrompt(kind) {
+  if (kind === 'checkup') {
+    state.askMessages.push({ role: 'user', text: "What's on today's checkup?" });
+    state.askMessages.push({ role: 'ai', text: '<strong>Today at 10:30 AM · Dr. Priya Patel (Oakridge Peds).</strong> You have <strong>3 saved questions</strong> (Wheat retry, Yogurt chin redness, Peanut Butter timing), 4/5 Bright Futures 9m milestones checked, and a 14-day summary ready.' });
+  } else if (kind === 'wheat') {
+    state.askMessages.push({ role: 'user', text: 'Can Maya have wheat?' });
+    state.askMessages.push({ role: 'ai', text: '<strong>Avoid for now.</strong> Wheat caused gas + fussiness twice (last Nov 18). Already queued on today’s 9-month checkup questions.' });
+  } else if (kind === 'formula') {
+    state.askMessages.push({ role: 'user', text: 'Which formula do we buy?' });
+    state.askMessages.push({ role: 'ai', text: 'Buy <strong>Bobbie Organic Gentle (400g Stage 1)</strong>. Never buy Similac 360 Total Care (retired Oct 14 for severe gas).' });
+  } else if (kind === 'log') {
+    state.askMessages.push({ role: 'user', text: `Log ${fmtVol(5)} Bobbie bottle` });
+    state.logs.unshift({ id: 'l' + Date.now(), time: 'Just now', type: 'milk', title: `Bottle · ${fmtVol(5)} (Bobbie Organic Gentle)`, oz: 5, brand: 'Bobbie Organic Gentle', who: 'Elena', whoInit: 'E', tags: ['Logged via Aliyah'], note: '' });
+    state.askMessages.push({ role: 'ai', text: `Done — logged a <strong>${fmtVol(5)} Bobbie Gentle</strong> bottle to Today’s Timeline.` });
+  }
+  renderPhone();
+}
+
+function showToast(msg, undoFn) {
+  state.toast = msg;
+  state.toastUndo = undoFn || null;
+  if (state.toastTimer) clearTimeout(state.toastTimer);
+  renderPhone();
+  state.toastTimer = setTimeout(() => {
+    state.toast = null;
+    state.toastUndo = null;
+    renderPhone();
+  }, 3200);
+}
+
+function runToastUndo() {
+  if (state.toastUndo) {
+    const fn = state.toastUndo;
+    state.toast = null;
+    state.toastUndo = null;
+    fn();
+  }
+}
+
+/* =========================================================================
+   RENDER LIVE PHONE & 6-SCREEN STORYBOARD
+   ========================================================================= */
+function renderPhone() {
+  const el = document.getElementById('phoneScreen');
+  const dp = DAY_PARTS[state.dayPart];
+  const themeCls = isDarkActive() ? 'theme-dark' : dp.cls;
+  el.className = `phone-screen ${themeCls}`;
+
+  const toastHtml = state.toast
+    ? `<div class="toast"><span>${state.toast}</span>${state.toastUndo ? `<button class="toast-undo" onclick="runToastUndo()">Undo</button>` : ''}</div>`
+    : '';
+
+  if (state.simpleMode) {
+    el.innerHTML = renderSimpleHandoffScreen() + renderThumbOverlaySvg() + toastHtml;
+    return;
+  }
+
+  let bodyHtml = '';
+  if (state.tab === 'now') bodyHtml = renderNowScreen();
+  else if (state.tab === 'visits') bodyHtml = renderVisitsScreen();
+  else if (state.tab === 'playbook') bodyHtml = renderPlaybookScreen();
+  else if (state.tab === 'team') bodyHtml = renderTeamScreen();
+
+  el.innerHTML = `
+    ${buildStatusBar()}
+    ${buildHorizonHeader()}
+    <div class="screen-body">${bodyHtml}</div>
+    ${buildThumbCockpit(state.tab)}
+    ${renderModal()}
+    ${renderThumbOverlaySvg()}
+    ${toastHtml}
+  `;
+}
+
+function renderStoryboard() {
+  const grid = document.getElementById('storyboardGrid');
+  const buildCard = (dpKey, tab, sub) => {
+    const dp = DAY_PARTS[dpKey];
+    const body = tab === 'now' ? renderNowScreen(dpKey)
+      : tab === 'visits' ? renderVisitsScreen(sub)
+      : tab === 'playbook' ? renderPlaybookScreen(sub)
+      : renderTeamScreen(sub);
+    return {
+      cls: dp.dark ? 'theme-dark' : dp.cls,
+      html: `${buildStatusBar(dpKey)}${buildHorizonHeader(dpKey)}<div class="screen-body">${body}</div>${buildThumbCockpit(tab, dpKey, sub)}`
+    };
+  };
+
+  const screens = [
+    { title: '1. Morning · 7:30 AM', sub: 'Checkup countdown, Vit D 1-tap & sunrise wash', ...buildCard('morning', 'now'), action: () => tourDayPart('morning') },
+    { title: '2. Midday · 1:20 PM', sub: 'Circadian Day Arc, Nap 2 & Grandma handoff', ...buildCard('midday', 'now'), action: () => tourDayPart('midday') },
+    { title: '3. Evening · 6:50 PM', sub: 'One-tap bedtime checklist & evening shift', ...buildCard('evening', 'now'), action: () => tourDayPart('evening') },
+    { title: '4. 3 AM Night · 2:45 AM', sub: 'Zero blue-light salt-lamp & oversized thumb pads', ...buildCard('night', 'now'), action: () => tourDayPart('night') },
+    { title: '5. Visits & Appointment Prep', sub: 'Reminders, Bright Futures 9m & saved doctor Qs', ...buildCard('morning', 'visits', 'upcoming'), action: () => jumpTo('visits', 'upcoming') },
+    { title: '6. Playbook · Bottom Thumb Tabs', sub: 'Active/Retired brands with bottom-anchored sub-tabs', ...buildCard('midday', 'playbook', 'brands'), action: () => jumpTo('playbook', 'brands') }
+  ];
+
+  grid.innerHTML = screens.map((s, i) => `
+    <div class="story-card" onclick="openStoryboardScreen(${i})">
+      <div class="mini-frame-wrap">
+        <div class="mini-scale">
+          <div class="phone-bezel">
+            <div class="phone-screen ${s.cls}">${s.html}</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-caption">
+        <strong>${s.title}</strong>
+        <span>${s.sub} · Click to interact</span>
+      </div>
+    </div>
+  `).join('');
+
+  window._storyboardActions = screens.map(s => s.action);
+}
+
+function openStoryboardScreen(i) {
+  if (window._storyboardActions && window._storyboardActions[i]) {
+    window._storyboardActions[i]();
+  }
+}
+
+// Initial render
+renderPhone();
+</script>
+</body>
+</html>

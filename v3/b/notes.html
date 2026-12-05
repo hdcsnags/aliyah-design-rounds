@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design B creative pass: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; Creative pass</a>
+<h1>Design B, creative pass: the designer's notes</h1>
+<h1>Aliyah — creative pass</h1>
+<p><code>mockup.html</code> is replaced. It is one self-contained file, 51 phone screens at 390×844, and it makes no outside requests.</p>
+<h2>The idea in one sentence</h2>
+<p><strong>Read at the top, press at the bottom, and the page changes with the clock.</strong></p>
+<p>The last version was a good app laid out the usual way: back arrows and edit buttons in the top corners, one home screen that looked the same at 3 am and 3 pm, and appointments as a single line on the Health page. This pass changes those three things and keeps the rest.</p>
+<h2>How to look at it</h2>
+<ul>
+<li><strong>The time strip.</strong> Under the top bar are five times from one Saturday: 2:50 am, 7:10 am, 9:36 am, 12:40 pm, 4:42 pm. Tap one and the Now page becomes that moment. The night one goes dark by itself.</li>
+<li><strong>It opens on your own time of day.</strong> If you open it in the evening you get the 4:42 pm page; late at night, the 2:50 am one. Add <code>?t=0</code> to <code>?t=4</code> to the address to force one.</li>
+<li><strong>The ＋ button.</strong> Tap it for the arc. Or press it, slide your thumb to an entry and let go.</li>
+<li><strong>All screens</strong> lays all 51 out side by side. The five Now pages sit next to each other there, which is the quickest way to see the idea.</li>
+<li><strong>On a real phone</strong> the frame disappears and the app fills the screen. That is the right way to judge the one-hand claim.</li>
+</ul>
+<p>The family is still Team Bennett: Dana, Marcus, Grandma Ruth, Tobi the sitter, Iris (10 months) and Theo (3). The day is Saturday 6 March 2027, and Iris has a doctor's appointment at 10:15.</p>
+<h2>What I did</h2>
+<h3>1. One-hand rule, applied to every screen</h3>
+<ul>
+<li><strong>Nothing to press in the top of the screen.</strong> Titles and status live at the top. Back, close, edit, send and save all moved to one row at the bottom: back on the left, the main action in the middle, one extra on the right.</li>
+<li><strong>Short pages fall to the bottom.</strong> A form with three questions used to sit under the title with empty space below it. Now the empty space is at the top and the questions are under the thumb.</li>
+<li><strong>Every button is at least 44 px tall.</strong> Chips, small buttons, switches and icon buttons were all enlarged.</li>
+<li><strong>No typing for everyday entries.</strong> Amounts are steppers and chips, times are "now / 10 min ago", the appointment time is two big buttons in 15-minute steps.</li>
+<li><strong>Undo instead of "are you sure?".</strong> A one-tap entry shows a bar with Undo and Change for six seconds.</li>
+<li><strong>No left-hand / right-hand setting.</strong> The main controls are centred or full-width, because people swap hands constantly (see research).</li>
+</ul>
+<h3>2. The Now page changes through the day</h3>
+<p>Same page, five moments. The top third only shows things to read: how long she has been awake or asleep, one sentence, and a ribbon of her 24 hours (sleep, feeds, the appointment, and what usually comes next as dashed outlines).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What the page leads with</th>
+<th>The three buttons under the thumb</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2:50 am</td>
+<td>Dark. Last bottle, last medicine, what settles her at night (from the care sheet). One reminder is held until morning.</td>
+<td>Bottle 120 ml · Wet diaper · Back asleep</td>
+</tr>
+<tr>
+<td>7:10 am</td>
+<td>How the night went. Today's appointment with a leave-by time. A warning that her usual nap lands when they need to leave.</td>
+<td>Bottle 180 ml · Wet diaper · Breakfast</td>
+</tr>
+<tr>
+<td>9:36 am</td>
+<td>"Leave in 4 min." What goes in the bag, directions, the clinic's number.</td>
+<td>We've left · Asleep in car · 10 more min</td>
+</tr>
+<tr>
+<td>12:40 pm</td>
+<td>"What did Dr. Anand say?" Then the afternoon, adjusted for her short car nap.</td>
+<td>Nap started · Wet diaper · Bottle 180 ml</td>
+</tr>
+<tr>
+<td>4:42 pm</td>
+<td>Tonight's hand-over to Ruth, dinner, bedtime, and the pattern the log noticed.</td>
+<td>Wet diaper · Dinner · Hand over</td>
+</tr>
+</tbody>
+</table></div>
+<p>Patterns and suggestions ("broccoli at dinner, gas that night") only show at calm times. They never appear on the night page.</p>
+<h3>3. The thumb arc</h3>
+<p>The ＋ button fans five entries out in an arc above it, along the path a thumb already sweeps. The five change with the time of day, and the likeliest one is straight above the button. One tap logs it with the usual amount. "Everything else" (the full twelve) and "Say it" (voice) sit just above the arc.</p>
+<p>Press, slide, let go does the same thing in one movement.</p>
+<h3>4. Appointments as five reminders, not one alarm</h3>
+<ul>
+<li><strong>Plan</strong> is a new tab: every appointment for both children, who is taking them, and the shopping lists. If nobody is down to take a child, the appointment says so.</li>
+<li><strong>Each appointment has five reminders</strong>, each arriving while something can still be done:
+  1. A week before: anything to ask?
+  2. The night before: what to bring, and how naps fit around it.
+  3. That morning: the plan, at the top of Now.
+  4. Time to leave: the drive plus this family's own getting-out-of-the-door time.
+  5. Afterwards: what did they say?</li>
+<li><strong>At the clinic</strong> is a screen for a parent with a baby on one arm: large questions to tick, four thumb-sized captures (weight, voice note, photo of a leaflet, next visit), and a summary to show the doctor.</li>
+<li><strong>Afterwards</strong> turns the visit into four switches. Keeping "wheat: wait until the 12-month visit" changes the care sheet with a date to look again, so Ruth sees it on tonight's hand-over sheet. This is where appointments connect to the care sheet, which was the centre of the earlier design.</li>
+<li><strong>Adding one</strong> needs no keyboard: photograph the appointment card, or tap through chips.</li>
+<li><strong>Reminder settings</strong>: each of the five is a switch; who gets them; by text for people without the app; quiet hours, which "time to leave" ignores.</li>
+<li><strong>Lock screen</strong>: the reminder has buttons (We've left · 10 more min · Directions), and at night a card logs a bottle, diaper or "back asleep" without unlocking.</li>
+</ul>
+<h3>5. Things a shipped product needs that the mockup lacked</h3>
+<ul>
+<li><strong>A permission screen for reminders</strong>, shown before the phone's own prompt. It names the three things the app will interrupt for and says what it never will.</li>
+<li><strong>A first-day Now page</strong>, with no empty charts.</li>
+<li><strong>A plan and price screen.</strong> Free: one child, two parents, everything they add, the care sheet, appointments and reminders. Family: every child, every helper, guest links, trends, Ask Aliyah. Allergies and the emergency card are never behind payment. <strong>The prices ($49.99 a year, $6.99 a month) are my placeholders, not researched figures.</strong></li>
+<li><strong>Voice entry</strong> for when the other hand is holding a bottle.</li>
+</ul>
+<h3>What I kept</h3>
+<p>The care sheet, hand-over, sharing switches, lists, records, Ask Aliyah and the warm day and night themes are unchanged in content. They got the one-hand layout automatically. The sample day's entries were rewritten so that every screen tells the same Saturday.</p>
+<h3>What I moved</h3>
+<ul>
+<li><strong>Tabs are now Now · Iris · ＋ · Plan · Family.</strong> Lists moved inside Plan. Iris's records are one tap from the Iris tab.</li>
+<li><strong>Settings</strong> is reached from Family. <strong>Ask Aliyah</strong> is a button on the Iris tab and a card on Now.</li>
+</ul>
+<h2>What the research told me</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Where it came from</th>
+<th>What I did with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In an observation of about 1,300 people, 49% held the phone in one hand, and people changed grip often.</td>
+<td>Steven Hoober, "How Do Users Really Hold Mobile Devices?", UXmatters, 2013. I read summaries of it, not the original column.</td>
+<td>Designed for one thumb as the normal case. Centred the main controls instead of adding a left/right setting.</td>
+</tr>
+<tr>
+<td>The bottom and middle of the screen are easy for a thumb; the top corners are a stretch. One-handed use goes up when people are busy or carrying something.</td>
+<td>Smashing Magazine, "The Thumb Zone" (2016) and "How To Design Mobile Apps For One-Hand Usage" (2020).</td>
+<td>Moved every fixed control out of the top of the screen.</td>
+</tr>
+<tr>
+<td>Samsung's One UI splits each screen into a viewing area on top and an interaction area below.</td>
+<td>Samsung developer documentation, "Basic layout".</td>
+<td>The read-at-the-top, press-at-the-bottom split, and the large titles.</td>
+</tr>
+<tr>
+<td>Minimum target sizes: Apple 44 pt, Google 48 dp, WCAG 2.2 requires 24 px and its stricter level asks for 44 px.</td>
+<td>Google Accessibility Help, Smashing Magazine (2024), W3C.</td>
+<td>44 px minimum everywhere; the main buttons are 50 to 66 px.</td>
+</tr>
+<tr>
+<td>The most common complaint in baby-tracker reviews is a screen that is too bright at night. A poorly built dark mode gets complaints too.</td>
+<td>App Store pages and review aggregators (justuseapp.com). A thin sample from one search.</td>
+<td>The night page switches itself, and shows less as well as darker.</td>
+</tr>
+<tr>
+<td>Text reminders improve attendance at children's appointments. Studies did not find that the exact timing mattered much.</td>
+<td>Meta-analysis of SMS reminders (PubMed 22091980); a pediatric clinic trial (PMC5227159).</td>
+<td>Reminders by text for people without the app. I chose the five moments by what a parent can do at each one; <strong>the research does not prove five is the right number.</strong></td>
+</tr>
+<tr>
+<td>Paediatric check-ups follow a schedule by age.</td>
+<td>American Academy of Pediatrics periodicity schedule. I did not get the full table.</td>
+<td>The app suggests a check-up near a birthday and never books or insists. Schedules differ by country.</td>
+</tr>
+</tbody>
+</table></div>
+<p>I did not find research on arc-shaped menus or on time-of-day home screens. Both are my own design choices.</p>
+<h2>What I checked</h2>
+<p>A scripted run in headless Chrome, 37 checks, all pass:</p>
+<ul>
+<li><strong>Structure:</strong> 51 screens, no duplicate ids, all 259 navigation targets resolve, every icon exists, every screen can be reached by tapping.</li>
+<li><strong>No outside requests:</strong> the browser made one request, for the file itself. The only <code>http</code> text in the file is the SVG namespace.</li>
+<li><strong>One-hand rule, measured:</strong> no fixed control sits above the middle of the screen on any of the 51 screens. No tappable target is under 44 px. Nothing spills out of the phone frame, which measures 390×844.</li>
+<li><strong>Behaviour:</strong> the time strip changes the page, the clock and the theme. One-tap entries log, Undo removes them. The arc changes by time of day. Press-slide-release works with a mouse and with emulated touch. The appointment flow runs from Now to "save". The time stepper, reminder switches, lock-screen buttons, tabs and the kept flows (hand-over, feed, lists) all work. No script errors.</li>
+<li><strong>By eye:</strong> 29 of the 51 screens from screenshots: all 18 new ones and 11 of the kept ones, plus two in night and one at phone width.</li>
+<li><strong>Lock-screen text contrast:</strong> sampled from screenshots, 7:1 or better.</li>
+</ul>
+<h2>What I did not check, and where it falls short</h2>
+<ul>
+<li><strong>A real phone in a real hand.</strong> Everything above was measured on a desktop. The press-slide-release gesture passed with emulated touch only.</li>
+<li><strong>Long pages still start near the top.</strong> On 23 scrolling screens the first rows of a list sit in the top third until you scroll. The rule holds for fixed controls, not for list content.</li>
+<li><strong>Only Now, the arc and the lock screens change with the time.</strong> The other screens always show the 4:42 pm state of the day, with the clock in the corner updated.</li>
+<li><strong>Safari and Firefox</strong> were not tried. Chrome only.</li>
+<li><strong>Screen readers and colour-blind viewing</strong> were not tested. Contrast of the new warm colours was not re-measured beyond the lock screen; they reuse the earlier palette, which passed.</li>
+<li><strong>22 kept screens were not looked at by eye</strong> after the layout change; only the script checked them.</li>
+<li><strong>Lock-screen buttons and the always-on night card</strong> depend on what iOS and Android allow. I have not confirmed the exact limits on either.</li>
+<li><strong>Voice and card-photo entry</strong> are drawn as if they work. Their accuracy is unproven.</li>
+<li><strong>Medical details in the sample</strong> (dose, weights, the doctor's advice) are invented family data, not guidance. They need review before any store screenshot.</li>
+<li><strong>Prices</strong> are placeholders.</li>
+</ul>
+<h2>Verdict</h2>
+<p><code>READY_TO_SHOW</code> (Q1, the design).</p></main>
+</body>
+</html>
