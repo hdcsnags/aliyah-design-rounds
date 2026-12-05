@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design D: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; All designs</a>
+<h1>Design D: the designer's notes</h1>
+<h1>Aliyah: design notes</h1>
+<p>Mockup: <code>mockup.html</code>, one self-contained file with no external requests. On a wide screen it shows a phone (390×844) with a screen index on the left, an "All screens" toggle to see every screen side by side, and a dark-mode toggle. On a phone-sized screen it fills the display. The sample family is <strong>Team Marlowe</strong>: Dana and Theo, their daughter <strong>June</strong> (9 months), Theo's parents Ruth and Walt, and a part-time caregiver, Priya. It is Friday, 5:42 PM. Dana and Theo are going out for dinner and Ruth and Walt are taking over for the evening.</p>
+<h2>The idea in one sentence</h2>
+<p>Aliyah is a shared record of a small child's day, plus the few things a person taking over needs: what works, what to avoid, and what happens next. Every kind of information has its own switch for every person.</p>
+<h2>What the app has</h2>
+<p><strong>Today.</strong> The home screen. It shows how long June has been awake, what is predicted next (dinner, bottle, bedtime window), four one-tap log buttons, the day's counts (bottles and ml, meals, nap time, diapers), and a timeline where each entry shows who logged it. A heads-up card pulls from the Playbook ("chilled teether settled her 3 of 4 afternoons"). A banner shows the live handoff.</p>
+<p><strong>Log (the + button).</strong> Bottle or breast, solids, sleep (a timer, with "she went down 10 min ago" for backdating), diaper, mood or note. Medicine, growth, milestone and grocery item go to their own screens. Saving a log really adds to Today and updates the counts.</p>
+<p><strong>Playbook.</strong> The part that answers "does she still have wheat?".
+- <em>Foods:</em> a nine-allergen tracker (introduced, date, reaction) and a list of brands and foods marked <strong>Use / Watch / Avoid</strong>, each with its evidence ("gas on 4 of 5 days; cleared within two days of switching"). Tapping one opens its history.
+- <em>What works / doesn't:</em> soothing and feeding fixes, written in plain words.
+- <em>Routine:</em> a typical day built from the last three weeks of logs.
+- "Tolerated" means "no reaction logged". It is never presented as medical clearance.</p>
+<p><strong>Groceries.</strong> A shared list, grouped by section, with who added each item. It is tied to the Playbook: if Walt adds Everfield formula, the item shows "June had gas on this brand, 4 of 5 days. Swap for Brightbarn Gentle?" and one tap swaps it. The list can be sent to Theo live (ticks sync as he shops) or as a read-only link that holds items only, with no baby data, and expires in 24 hours.</p>
+<p><strong>Handoff.</strong> Dana picks who, when, and what they can see. Ruth and Walt get a brief: Dana's note, last bottle and nap, tonight's plan by the hour, what to avoid (tap through to the evidence), what to do when she cries, and who to call. Access ends by itself at 10:30 PM. The brief is shown from Ruth's side.</p>
+<p><strong>Family and sharing switches.</strong> Each person has a role preset (Co-parent, Grandparent or relative, Caregiver or sitter, Guest). Underneath it are nine switches, each <strong>Off / View / Log</strong>: feeding, sleep, diapers, foods, groceries, health, medicines, milestones, private notes. "Preview what Ruth sees" shows hidden categories as locked, and says she would not know they exist. Time limits attach to a person ("tonight until 10:30", "Tue and Thu 8 to 4"). Invites go through the same roles.</p>
+<p><strong>Insights.</strong> A sleep chart and patterns with the evidence behind them ("short second naps lead to a hard evening, 4 of 5 times"). A button makes a two-week PDF for the pediatrician.</p>
+<p><strong>Health.</strong> Growth with a weight chart, medicine doses with "last given" (it records, and does not recommend amounts), and visits. Parents only by default.</p>
+<p><strong>Milestones.</strong> A simple list with an optional share-the-album switch for grandparents.</p>
+<p><strong>Aliyah, the companion.</strong> A chat that answers from the family's logs ("Did the wheat go okay?", "What can Ruth feed tonight?"). Each answer says what it drew on. It sees only what the person asking can see. It is a record-keeper and not a clinician, and it points to the nurse line when something is serious.</p>
+<p><strong>Settings.</strong> Light, dark and auto themes, quiet moments (below), units, reminders, "let Aliyah read family logs", app lock, export everything, delete the family space.</p>
+<h2>How a person moves through it</h2>
+<p>Five tabs: <strong>Today, Playbook, + (Log), Groceries, Family</strong>. Everything else is one or two taps deep: Insights from Today or Playbook, Health and Milestones from Family or the log sheet, Aliyah from the top-right button on Today, Handoff from the banner on Today or from Family. First run is two screens: welcome, then name the family space and add the first child.</p>
+<h2>What I changed or left out, and why</h2>
+<ul>
+<li><strong>Naming.</strong> Taking the founder's words: the space is "Team <strong><em>", "</em></strong> Family", or just "Family", picked live on the create screen.</li>
+<li><strong>Woofie and Luna are gone.</strong> Aliyah is the companion, with a quiet mark (a figure rising in an arc, since the name means ascent) and a composed voice. No mascot for now, and the design leaves room to add one later.</li>
+<li><strong>Faith content is optional, not core.</strong> The three attempts had Bible verses and blessings built in. For a broad 2027 audience I made them a setting called <strong>Quiet moments</strong> (Off, Gentle thoughts, Faith), off by default, so families who want scripture still have it.</li>
+<li><strong>Left out: "smart predictions" as a headline.</strong> I kept a single plain next-event line on Today and dropped the confidence figures and the daily insight sentence. Insights now show their evidence instead.</li>
+<li><strong>Left out: breathing animation, star rating, in-app feeding alert as a hero feature.</strong> The 3-hour reminder stays as a setting.</li>
+<li><strong>Left out: a sleep coach screen.</strong> The Routine tab and the "bring bedtime forward 20 minutes" suggestion cover the useful part without a separate flow.</li>
+<li><strong>Kept and expanded:</strong> all of feeding, meals, sleep, diapers, mood, growth, milestones. Added medicines, allergens, groceries, handoff, roles, time-limited access.</li>
+<li><strong>No chat between family members.</strong> the founder wrote "community", but I read it as a shared family record. A messaging feature would add moderation and privacy risk for little gain. Notes with "who can see this" cover the need.</li>
+<li><strong>Medical caution.</strong> Medicines are a log, not a dosing guide. Foods say "tolerated" and not "safe". Aliyah is clear that she is not a clinician.</li>
+</ul>
+<h2>Things to settle before a 2027 launch</h2>
+<ul>
+<li>Pricing (free tier vs. a family plan). I did not design a paywall.</li>
+<li>Privacy and legal: children's data and health-adjacent logs mean store privacy labels, a plain privacy policy, and a decision on where data is stored and encrypted. Aliyah's answers use an AI model, so the store's AI disclosure applies.</li>
+<li>Where the grocery link lives (a hosted read-only page) and how long it stays up.</li>
+<li>Real percentile values for the growth chart; the ones in the mockup are sample numbers.</li>
+<li>Multi-child and multi-household support is drawn ("Add a child") but only one child is designed.</li>
+</ul></main>
+</body>
+</html>

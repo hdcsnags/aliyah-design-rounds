@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aliyah — full app mockup</title>
+<style>
+:root{
+  --bg:#F5F2EC;--surface:#FFFFFF;--surface2:#ECE7DE;--ink:#1B2321;--ink2:#55605C;--ink3:#7F8985;--line:#E1DBD0;
+  --brand:#1E4B45;--brand-ink:#FFFFFF;--brand-soft:#DCE8E4;
+  --clay:#A9401F;--clay-soft:#F6E1D8;--amber:#855A06;--amber-soft:#F5E9CB;
+  --ok:#2A6344;--ok-soft:#DDEDE2;--blue:#2B5A85;--blue-soft:#DDE8F2;
+  --serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+body.night{
+  --bg:#0F1413;--surface:#172020;--surface2:#1E2928;--ink:#E8E2D6;--ink2:#A7B0AB;--ink3:#7A8580;--line:#293533;
+  --brand:#7DC0B1;--brand-ink:#0C1514;--brand-soft:#1D3430;
+  --clay:#E78E70;--clay-soft:#3B221A;--amber:#DDB25A;--amber-soft:#382E17;
+  --ok:#85C49B;--ok-soft:#1A3124;--blue:#8CB6DC;--blue-soft:#1A2A39;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);font-size:15px;line-height:1.4;color:#1B2321;background:#D9D4C9;-webkit-font-smoothing:antialiased}
+body.night{background:#070A0A}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+[data-go],[data-back]{cursor:pointer}
+
+/* ---------- presentation chrome ---------- */
+.bar{position:sticky;top:0;z-index:50;height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#1B2321;color:#EDE8DD;font-size:13px}
+.bar b{font-family:var(--serif);font-size:16px;font-weight:600;margin-right:6px}
+.bar .sp{flex:1}
+.bar select,.bar button{height:30px;border-radius:8px;background:#2B3633;color:#EDE8DD;border:1px solid #3B4844;padding:0 10px;font-size:13px}
+.bar select{max-width:170px}
+.bar button.on{background:#EDE8DD;color:#1B2321}
+.wrap{display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:28px 20px 60px}
+.map{width:210px;flex:none;font-size:13px;color:#3A4441;position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto;scrollbar-width:none}
+body.night .map{color:#A7B0AB}
+.map h5{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7F8985;margin:14px 0 4px}
+.map a{display:block;padding:4px 8px;border-radius:6px;cursor:pointer}
+.map a.on{background:#1E4B45;color:#fff}
+.stage{display:flex;flex-wrap:wrap;gap:44px 32px;justify-content:center;min-width:0}
+body.gallery .stage{flex:1}
+.slot{display:none}
+.slot.active{display:flex;gap:28px;align-items:flex-start}
+.slot .cap{display:none;font:600 13px var(--sans);color:#3A4441;margin:0 0 10px 8px}
+body.night .slot .cap{color:#A7B0AB}
+.slot aside{width:250px;padding-top:24px;color:#3A4441;font-size:14px}
+body.night .slot aside{color:#A7B0AB}
+.slot aside h4{font:600 22px/1.15 var(--serif);color:#1B2321;margin-bottom:8px}
+body.night .slot aside h4{color:#E8E2D6}
+.slot aside small{display:block;margin-top:14px;color:#7F8985;font-size:12px}
+body.gallery .slot{display:block}
+body.gallery .slot .cap{display:block}
+body.gallery .slot aside,body.gallery .map{display:none}
+body.gallery .slot.flash .phone{outline:3px solid #C8643C;outline-offset:12px}
+
+/* ---------- phone ---------- */
+.phone{width:390px;height:844px;flex:none;position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:46px;background:var(--bg);color:var(--ink);box-shadow:0 0 0 10px #151A19,0 0 0 11px #3a4240,0 30px 60px -20px rgba(0,0,0,.45);zoom:var(--z,1)}
+body.gallery .phone{zoom:1}
+.sb{height:46px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px;font-weight:600;font-size:15px}
+.sb span:last-child{display:flex;gap:5px;align-items:center}
+.sb em{display:inline-block;width:24px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.9}
+.sb em:after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1px}
+.sb u{display:inline-block;width:16px;height:10px;background:linear-gradient(90deg,currentColor 3px,transparent 3px 4.5px,currentColor 4.5px 7.5px,transparent 7.5px 9px,currentColor 9px 12px,transparent 12px 13.5px,currentColor 13.5px);clip-path:polygon(0 60%,100% 0,100% 100%,0 100%)}
+.body{flex:1;overflow-y:auto;padding:0 20px 28px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.tabs{height:84px;flex:none;display:flex;align-items:flex-start;justify-content:space-around;padding:8px 10px 0;background:var(--surface);border-top:1px solid var(--line)}
+.tabs button{width:66px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--ink3);padding-top:4px}
+.tabs button.on{color:var(--brand);font-weight:700}
+.tabs .add{width:52px;height:52px;border-radius:18px;background:var(--brand);color:var(--brand-ink);justify-content:center;margin-top:-2px;padding:0}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.s{width:16px;height:16px}.ic.l{width:28px;height:28px}
+
+/* ---------- type & pieces ---------- */
+.top{display:flex;align-items:center;gap:6px;min-height:48px;margin:0 -10px}
+.top h3{flex:1;text-align:center;font-size:16px;font-weight:600}
+.ib{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;flex:none}
+.h1{font:600 30px/1.12 var(--serif);letter-spacing:-.01em;margin:6px 0 4px}
+.h2{font:600 21px/1.2 var(--serif)}
+.sub{color:var(--ink2)}
+.sm{font-size:13px}.xs{font-size:12px}
+.mut{color:var(--ink3)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin:24px 0 8px}
+.sec a{letter-spacing:0;text-transform:none;font-size:13px;color:var(--brand);font-weight:600;cursor:pointer}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card.flat{padding:0;overflow:hidden}
+.card.brand{background:var(--brand);color:var(--brand-ink);border-color:transparent}
+.card.warn{background:var(--amber-soft);border-color:transparent}
+.card.never{background:var(--clay-soft);border-color:transparent}
+.card.never b,.card.never .ic{color:var(--clay)}
+.row{display:flex;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);width:100%}
+.row:last-child{border-bottom:0}
+.row .g{flex:1;min-width:0}
+.row b{display:block;font-weight:600}
+.row span.d{display:block;font-size:13px;color:var(--ink2)}
+.row .r{font-size:13px;color:var(--ink3);text-align:right;flex:none}
+.ico{width:38px;height:38px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+.ico.c{background:var(--clay-soft);color:var(--clay)}.ico.a{background:var(--amber-soft);color:var(--amber)}.ico.b{background:var(--blue-soft);color:var(--blue)}.ico.n{background:var(--surface2);color:var(--ink2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;width:100%;border-radius:15px;font-weight:600;font-size:16px;background:var(--brand);color:var(--brand-ink)}
+.btn.o{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.q{background:var(--surface2);color:var(--ink)}
+.btn.t{background:none;color:var(--brand);height:44px}
+.btn.m{height:38px;font-size:14px;border-radius:11px;width:auto;padding:0 14px}
+.btn.w{background:rgba(255,255,255,.16);color:inherit}
+body.night .card.brand{background:var(--brand-soft);color:var(--ink)}
+body.night .btn.w{background:rgba(0,0,0,.16)}
+.bts{display:flex;gap:10px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.chip{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.chip.off{opacity:.5;text-decoration:line-through}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;padding:3px 8px;border-radius:6px;background:var(--surface2);color:var(--ink2);white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.no{background:var(--clay-soft);color:var(--clay)}.tag.try{background:var(--amber-soft);color:var(--amber)}.tag.in{background:var(--blue-soft);color:var(--blue)}.tag.br{background:var(--brand-soft);color:var(--brand)}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);position:relative;flex:none;transition:.15s}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.15s}
+.sw.on{background:var(--brand);border-color:var(--brand)}.sw.on:after{left:22px}
+.sw.lock{opacity:.55;pointer-events:none}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;flex:none;background:#6B7672}
+.av.d{background:#A9502F}.av.m{background:#2F5F8A}.av.r{background:#7A4B74}.av.t{background:#6A7334}.av.i{background:#1E4B45}.av.th{background:#8A6A1F}
+.av.big{width:64px;height:64px;font-size:26px;font-family:var(--serif)}
+.av.sm{width:22px;height:22px;font-size:10px}
+.fld{display:block;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:9px 14px;margin-bottom:10px}
+.fld small{display:block;font-size:12px;color:var(--ink3);font-weight:600}
+.fld div{font-size:16px;min-height:22px}
+.fld.ta div{min-height:66px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:block}
+.tile small{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink3);font-weight:600}
+.tile b{display:block;font-size:17px;margin-top:5px;font-weight:650}
+.tile span{display:block;font-size:12px;color:var(--ink2)}
+.tl{display:flex;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.tl:last-child{border-bottom:0}
+.tl time{width:44px;font-size:13px;color:var(--ink3);padding-top:2px;flex:none;font-variant-numeric:tabular-nums}
+.tl .ic{color:var(--brand);margin-top:1px}
+.tl b{display:block;font-weight:600}
+.tl span{display:block;font-size:13px;color:var(--ink2)}
+.seg{display:flex;background:var(--surface2);border-radius:12px;padding:3px;margin:8px 0 16px}
+.seg button{flex:1;height:38px;border-radius:10px;text-align:center;font-weight:600;font-size:14px;color:var(--ink2)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.panel{display:none}.panel.on{display:block}
+.step{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px 0 18px}
+.step button{width:52px;height:52px;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-size:26px;text-align:center}
+.step b{font:600 54px/1 var(--serif)}.step b i{font:500 18px var(--sans);color:var(--ink2);font-style:normal;margin-left:4px}
+.lbl{font-size:13px;font-weight:600;color:var(--ink2);margin:16px 0 8px}
+.foot{flex:none;padding:10px 20px 30px;background:var(--bg);border-top:1px solid var(--line)}
+.toast{position:absolute;left:20px;right:20px;bottom:100px;z-index:9;background:var(--ink);color:var(--bg);padding:13px 16px;border-radius:14px;font-weight:600;font-size:14px;display:flex;gap:10px;align-items:center;animation:up .25s}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px}
+.grid4 button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;text-align:center;padding:4px 0}
+.grid4 .ico{width:56px;height:56px;border-radius:18px}
+.sheet{margin-top:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:10px 20px 30px}
+.sheet:before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.dim{background:rgba(10,14,13,.55)!important}
+.bub{max-width:86%;padding:11px 14px;border-radius:18px;margin:10px 0;font-size:15px}
+.bub.me{margin-left:auto;background:var(--brand);color:var(--brand-ink);border-bottom-right-radius:6px}
+.bub.al{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.src{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.src span{font-size:12px;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:4px 9px;border-radius:8px;cursor:pointer}
+.gi{display:flex;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.gi:last-child{border-bottom:0}
+.gi .bx{width:24px;height:24px;border-radius:8px;border:1.8px solid var(--ink3);flex:none;display:grid;place-items:center;color:transparent}
+.gi.done .bx{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.gi.done b{text-decoration:line-through;color:var(--ink3);font-weight:500}
+.gi b{font-weight:600;display:block}.gi span{font-size:13px;color:var(--ink2);display:block}
+.gi .g{flex:1}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:pre-wrap;line-height:1.5}
+.url{display:flex;align-items:center;gap:8px;background:var(--surface2);border-radius:11px;padding:8px 12px;font-size:13px;color:var(--ink2);margin:6px 0 10px}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--brand);width:20px;border-radius:9px}
+.paper{background:#fff;color:#1B2321;border-radius:6px;padding:20px 18px;font-size:12px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.paper h6{font:600 17px var(--serif);margin-bottom:2px}
+.paper h5{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#7F8985;margin:12px 0 3px;border-bottom:1px solid #E1DBD0;padding-bottom:2px}
+ul.pl{list-style:none}ul.pl li{padding:3px 0 3px 14px;position:relative}ul.pl li:before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5}
+ol.steps{list-style:none;counter-reset:s}ol.steps li{counter-increment:s;position:relative;padding:5px 0 5px 32px}ol.steps li:before{content:counter(s);position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:12px;display:grid;place-items:center}
+
+@media (max-width:1180px){.map{display:none}}
+@media (max-width:820px){.slot aside{display:none}}
+@media (max-width:520px){
+  .bar b,.bar .hid,#prev,#next{display:none}
+  .bar{padding:0 8px;gap:6px}.bar select{flex:1;max-width:none;min-width:0}
+  .wrap{padding:0}
+  body:not(.gallery) .phone{width:100vw;height:calc(100dvh - 44px);border-radius:0;box-shadow:none;zoom:1}
+  body:not(.gallery) .sb{display:none}
+  body:not(.gallery) .body{padding-top:8px}
+  body.gallery .wrap{padding:24px 0 40px}
+  body.gallery .phone{zoom:.86}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="chev-d" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="sheet" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.2c2.8.3 4.5 2.6 4.5 5.8"/></symbol>
+<symbol id="bottle" viewBox="0 0 24 24"><path d="M10 2h4v3h-4zM9 5h6l1 3v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V8zM8 12h3M8 16h3"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.500z"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></symbol>
+<symbol id="pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+<symbol id="pill" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/></symbol>
+<symbol id="thermo" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></symbol>
+<symbol id="smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.500 14.500c1 1.200 2.200 1.800 3.500 1.800s2.500-.6 3.500-1.800M9 10h.01M15 10h.01"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M7 15l4-4 3 3 5-6"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 17l-5.400 2.800 1.100-6.100L3.200 9.400l6.100-.8z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="cart" viewBox="0 0 24 24"><path d="M3 4h2l2.500 11h10L20 7H6.500"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.500-3 7.600-7 9-4-1.400-7-4.500-7-9V6z"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M5.600 18.400l2.100-2.100M16.300 7.700l2.100-2.100"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h4l1.500 5-2.500 1.500a12 12 0 0 0 5.500 5.500L16 12.500l5 1.500v4a2 2 0 0 1-2 2C10.700 20 4 13.300 4 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></symbol>
+<symbol id="bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0zM8 8c0-1.500 1-1.500 1-3M12 8c0-1.500 1-1.500 1-3M16 8c0-1.500 1-1.500 1-3"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.500-7 10-7 10z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.500-4.500"/></symbol>
+<symbol id="mark" viewBox="0 0 48 48"><path d="M24 6a18 18 0 0 1 15.600 9" /><path d="M42 24a18 18 0 0 1-9 15.600"/><path d="M24 42a18 18 0 0 1-15.600-9"/><path d="M6 24a18 18 0 0 1 9-15.600"/><circle cx="24" cy="24" r="5.500" fill="currentColor" stroke="none"/></symbol>
+</defs>
+</svg>
+
+<div class="bar">
+  <b>Aliyah</b><span class="hid">design mockup</span>
+  <span class="sp"></span>
+  <button id="prev" aria-label="Previous screen">‹</button>
+  <select id="jump" aria-label="Jump to screen"></select>
+  <button id="next" aria-label="Next screen">›</button>
+  <button id="mode">All screens</button>
+  <button id="theme">Night</button>
+</div>
+
+<div class="wrap">
+<nav class="map" id="map"></nav>
+<div class="stage" id="stage">
+
+<!-- ================= ONBOARDING ================= -->
+<section class="phone" id="welcome" data-group="Getting started" data-title="Welcome" data-note="Three ways in: start a team, join one with a code, or open a guest link. A grandparent or sitter never has to set anything up to be useful.">
+  <div class="body" style="display:flex;flex-direction:column">
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start">
+      <svg class="ic" style="width:64px;height:64px;color:var(--brand);stroke-width:3" viewBox="0 0 48 48"><use href="#mark"/></svg>
+      <div style="font:600 46px/1 var(--serif);margin:22px 0 14px;letter-spacing:-.02em">Aliyah</div>
+      <p class="h2" style="font-weight:500;max-width:300px">Everyone who cares for your child, on the same page.</p>
+      <p class="sub" style="margin-top:14px;max-width:310px">What she eats, how she sleeps, what works and what doesn't. Written down once, shared with the people you choose.</p>
+    </div>
+    <button class="btn" data-go="setup-team">Start your family's team</button>
+    <button class="btn o" style="margin-top:10px" data-go="today" data-toast="Joined Team Bennett as Marcus">I have an invite code</button>
+    <button class="btn t" data-go="guest">Open a guest link</button>
+  </div>
+</section>
+
+<section class="phone" id="setup-team" data-group="Getting started" data-title="Name your team" data-note="The family is the unit, not the phone. The team name is “Team” plus the family name, or simply “Family”.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3></h3><span class="ib"></span></div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <div class="h1">What should we call your team?</div>
+    <p class="sub" style="margin-bottom:18px">This is what everyone you invite will see.</p>
+    <div class="fld"><small>Family name</small><div>Bennett</div></div>
+    <div class="chips" data-single style="margin-bottom:22px"><button class="chip on">Team Bennett</button><button class="chip">The Bennetts</button><button class="chip">Family</button></div>
+    <div class="fld"><small>Your name</small><div>Dana</div></div>
+    <div class="lbl">You are</div>
+    <div class="chips" data-single><button class="chip on">Mom</button><button class="chip">Dad</button><button class="chip">Parent</button><button class="chip">Guardian</button><button class="chip">Something else</button></div>
+    <p class="xs mut" style="margin-top:22px;display:flex;gap:8px"><i data-i="lock" class="s"></i><span>Your family's records belong to your family. They are never sold and never used for advertising.</span></p>
+  </div>
+  <div class="foot"><button class="btn" data-go="setup-child">Continue</button></div>
+</section>
+
+<section class="phone" id="setup-child" data-group="Getting started" data-title="Add your child" data-note="Birth date drives everything age-based later: the day plan, feed-gap alerts, and which log types are offered first. Allergies are asked on day one because they are the one thing every carer must see.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3></h3><span class="ib"></span></div>
+    <div class="dots"><i></i><i class="on"></i><i></i></div>
+    <div class="h1">Who are we caring for?</div>
+    <p class="sub" style="margin-bottom:18px">You can add brothers and sisters afterwards.</p>
+    <div class="fld"><small>First name</small><div>Iris</div></div>
+    <div class="fld"><small>Born</small><div>2 May 2026 <span class="mut sm">· 10 months old</span></div></div>
+    <div class="lbl">Any allergies we should put at the top of everything?</div>
+    <div class="chips"><button class="chip on">Egg</button><button class="chip">Milk</button><button class="chip">Peanut</button><button class="chip">Tree nuts</button><button class="chip">Soy</button><button class="chip">Wheat</button><button class="chip">Fish</button><button class="chip">Sesame</button><button class="chip"><i data-i="plus" class="s"></i>Other</button></div>
+    <div class="lbl">How is Iris fed right now?</div>
+    <div class="chips"><button class="chip">Breast</button><button class="chip on">Bottle</button><button class="chip on">Solids</button><button class="chip">Pumped milk</button></div>
+    <div class="lbl">Units</div>
+    <div class="chips" data-single><button class="chip on">ml · kg · °C</button><button class="chip">oz · lb · °F</button></div>
+  </div>
+  <div class="foot"><button class="btn" data-go="setup-invite">Continue</button></div>
+</section>
+
+<section class="phone" id="setup-invite" data-group="Getting started" data-title="Bring in your people" data-note="Each role is a starting set of sharing switches, shown in plain words. Every switch can be changed per person later.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3></h3><button class="btn t m" data-go="today">Skip</button></div>
+    <div class="dots"><i></i><i></i><i class="on"></i></div>
+    <div class="h1">Who else looks after Iris?</div>
+    <p class="sub" style="margin-bottom:16px">Pick a starting point for each person. You decide exactly what each one sees.</p>
+    <div class="card flat">
+      <div class="row"><span class="av m">M</span><div class="g"><b>Marcus</b><span class="d">Dad · invite by text</span></div><span class="tag br">Parent</span></div>
+      <div class="row"><span class="av r">R</span><div class="g"><b>Ruth</b><span class="d">Grandma · invite by text</span></div><span class="tag in">Family</span></div>
+      <button class="row" data-go="invite"><span class="ico n"><i data-i="plus"></i></span><div class="g"><b>Add someone</b></div></button>
+    </div>
+    <div class="sec">What the roles start with</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>Parent</b><span class="d">Sees and changes everything, invites people.</span></div></div>
+      <div class="row"><div class="g"><b>Family</b><span class="d">Sees care, history and lists. Logs entries. Suggests changes to the care sheet.</span></div></div>
+      <div class="row"><div class="g"><b>Sitter</b><span class="d">Sees today and the care sheet during a handover. No app or account needed.</span></div></div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn" data-go="today" data-toast="Team Bennett is ready. Invites sent to Marcus and Ruth.">Send invites and finish</button></div>
+</section>
+
+<!-- ================= TODAY ================= -->
+<section class="phone" id="today" data-tab="today" data-group="Every day" data-title="Today" data-note="The answer to “what's going on with her right now?” in one glance: how long she's been awake, who is on duty, when she last ate, what comes next. Every figure says who logged it.">
+  <div class="body">
+    <div class="top" style="margin:0">
+      <button data-go="child" style="display:flex;align-items:center;gap:10px;flex:1"><span class="av i" style="width:42px;height:42px;font:600 18px var(--serif)">I</span><span><b style="display:flex;align-items:center;gap:4px;font-size:17px">Iris <i data-i="chev-d" class="s"></i></b><span class="sm sub">10 months · Team Bennett</span></span></button>
+      <button class="ib" data-go="ask" aria-label="Ask Aliyah"><i data-i="search"></i></button>
+      <button data-go="settings" aria-label="Settings"><span class="av d">D</span></button>
+    </div>
+    <div class="card brand" style="margin-top:10px;padding:18px">
+      <div class="sm" style="opacity:.8;font-weight:600">Saturday 6 March · awake</div>
+      <div style="font:600 38px/1.1 var(--serif);margin:6px 0 4px">1 h 22 m</div>
+      <div class="sm" style="opacity:.9">Up from her nap at 3:20 pm. Dana is on duty.</div>
+      <div class="bts"><button class="btn m w" style="flex:1" data-go="log-sleep"><i data-i="moon" class="s"></i>Start sleep</button><button class="btn m w" style="flex:1" data-go="handover"><i data-i="swap" class="s"></i>Hand over</button></div>
+    </div>
+    <div class="three" style="margin-top:10px">
+      <button class="tile" data-go="log-feed"><small><i data-i="bottle" class="s"></i>Fed</small><b>3:35 pm</b><span>180 ml · Dana</span></button>
+      <button class="tile" data-go="log-diaper"><small><i data-i="drop" class="s"></i>Diaper</small><b>3:25 pm</b><span>Wet · Dana</span></button>
+      <button class="tile" data-go="log-med"><small><i data-i="pill" class="s"></i>Medicine</small><b>1:30 pm</b><span>Next after 5:30</span></button>
+    </div>
+
+    <div class="sec">Coming up <a data-go="dayplan">Day plan</a></div>
+    <div class="card flat">
+      <div class="tl"><time>5:30</time><i data-i="bowl"></i><div><b>Dinner</b><span>She's eaten between 5:20 and 5:45 all week</span></div></div>
+      <div class="tl"><time>6:45</time><i data-i="bottle"></i><div><b>Bedtime bottle</b><span>Usually 210 ml</span></div></div>
+      <div class="tl"><time>7:00</time><i data-i="moon"></i><div><b>Bedtime window, until 7:30</b><span>About 3½ hours after her second nap</span></div></div>
+    </div>
+
+    <div class="sec">Worth a look</div>
+    <div class="card warn">
+      <b>Broccoli at dinner, gas that night: 3 times out of 3</b>
+      <p class="sm" style="margin-top:4px">On 24 Feb, 28 Feb and 3 Mar. The two times she had it at lunch, nothing was logged afterwards.</p>
+      <div class="bts"><button class="btn m" data-go="fact-edit">Add to care sheet</button><button class="btn m q" data-toast="Hidden. I'll mention it again if it happens a fourth time.">Not now</button></div>
+    </div>
+
+    <button class="card" data-go="ask" style="display:flex;gap:12px;align-items:center;width:100%;margin-top:14px"><span class="ico"><i data-i="chat"></i></span><span class="g" style="flex:1"><b style="display:block">Ask Aliyah</b><span class="sm sub">“Can she have toast?” · “When did she last poop?”</span></span><i data-i="chev-r" class="s"></i></button>
+
+    <div class="sec">Today so far <a data-go="history">Whole day</a></div>
+    <div class="card flat">
+      <div class="tl"><time>3:35</time><i data-i="bottle"></i><div><b>Bottle · 180 ml</b><span>Kendamil Goat · Dana</span></div></div>
+      <div class="tl"><time>3:25</time><i data-i="drop"></i><div><b>Diaper · wet</b><span>Dana</span></div></div>
+      <div class="tl"><time>1:50</time><i data-i="moon"></i><div><b>Nap · 1 h 30 m</b><span>Down drowsy, asleep in 8 min · Dana</span></div></div>
+      <div class="tl"><time>1:30</time><i data-i="pill"></i><div><b>Acetaminophen · 1.7 ml</b><span>Teething, lower gum · Dana</span></div></div>
+      <div class="tl"><time>12:30</time><i data-i="bowl"></i><div><b>Lunch · ate most</b><span>Sweet potato, lentils, yoghurt · Dana</span></div></div>
+    </div>
+    <p class="sm mut" style="text-align:center;margin-top:22px;font-family:var(--serif);font-style:italic">Grace meets you where you are.</p>
+  </div>
+</section>
+
+<section class="phone dim" id="log" data-group="Every day" data-title="Add to the log" data-note="The centre button. One tap repeats the usual entry; twelve kinds of entry sit underneath. Built for one hand at 3 am.">
+  <div style="flex:1" data-back></div>
+  <div class="sheet">
+    <div class="h2" style="margin-bottom:12px">Add for Iris</div>
+    <div class="lbl" style="margin-top:0">Same as last time</div>
+    <div class="chips" style="margin-bottom:18px">
+      <button class="chip" data-go="today" data-toast="Logged: bottle, 180 ml, 4:42 pm"><i data-i="bottle" class="s"></i>Bottle 180 ml</button>
+      <button class="chip" data-go="today" data-toast="Logged: wet diaper, 4:42 pm"><i data-i="drop" class="s"></i>Wet diaper</button>
+      <button class="chip" data-go="today" data-toast="Sleep started 4:42 pm"><i data-i="moon" class="s"></i>Asleep now</button>
+    </div>
+    <div class="grid4">
+      <button data-go="log-feed"><span class="ico"><i data-i="bottle" class="l"></i></span>Feed</button>
+      <button data-go="log-sleep"><span class="ico"><i data-i="moon" class="l"></i></span>Sleep</button>
+      <button data-go="log-diaper"><span class="ico"><i data-i="drop" class="l"></i></span>Diaper</button>
+      <button data-go="log-symptom"><span class="ico c"><i data-i="pulse" class="l"></i></span>Symptom</button>
+      <button data-go="log-med"><span class="ico c"><i data-i="pill" class="l"></i></span>Medicine</button>
+      <button data-go="log-med"><span class="ico c"><i data-i="thermo" class="l"></i></span>Temperature</button>
+      <button data-go="today" data-toast="Mood noted: content"><span class="ico b"><i data-i="smile" class="l"></i></span>Mood</button>
+      <button data-go="today" data-toast="Note saved"><span class="ico b"><i data-i="pencil" class="l"></i></span>Note</button>
+      <button data-go="log-feed"><span class="ico n"><i data-i="heart" class="l"></i></span>Pumping</button>
+      <button data-go="growing"><span class="ico n"><i data-i="chart" class="l"></i></span>Growth</button>
+      <button data-go="growing"><span class="ico n"><i data-i="star" class="l"></i></span>Milestone</button>
+      <button data-go="lists"><span class="ico n"><i data-i="cart" class="l"></i></span>List item</button>
+    </div>
+  </div>
+</section>
+
+<section class="phone" id="log-feed" data-group="Every day" data-title="Log a feed" data-note="Bottle, breast and solids in one place (the old app split feeding and meals). Solids only suggests foods from the care sheet, and leaves out anything on the avoid list.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="x"></i></button><h3>Feed</h3><span class="ib"></span></div>
+    <div class="seg" data-tabs><button class="on" data-panel="p-bottle">Bottle</button><button data-panel="p-breast">Breast</button><button data-panel="p-solid">Solids</button></div>
+    <div class="panel on" id="p-bottle">
+      <div class="step"><button data-step="-10">−</button><b><span id="ml">180</span><i>ml</i></b><button data-step="10">+</button></div>
+      <div class="lbl">What's in it</div>
+      <div class="chips" data-single><button class="chip on">Kendamil Goat 2</button><button class="chip">Pumped milk</button><button class="chip">Water</button></div>
+      <p class="xs mut" style="margin-top:8px">From the care sheet: 1 level scoop per 30 ml, warm, not hot.</p>
+      <div class="lbl">She drank</div>
+      <div class="chips" data-single><button class="chip on">All of it</button><button class="chip">Most</button><button class="chip">About half</button><button class="chip">A little</button></div>
+    </div>
+    <div class="panel" id="p-breast">
+      <div class="two" style="margin-top:6px">
+        <button class="card" style="text-align:center" data-toast="Left side timer started"><div class="sm sub">Left</div><div style="font:600 34px var(--serif)">0:00</div><div class="sm" style="color:var(--brand);font-weight:600">Start</div></button>
+        <button class="card" style="text-align:center" data-toast="Right side timer started"><div class="sm sub">Right</div><div style="font:600 34px var(--serif)">0:00</div><div class="sm" style="color:var(--brand);font-weight:600">Start</div></button>
+      </div>
+      <p class="sm sub" style="margin-top:12px">Last time: right side first, 9 Feb. The timer keeps running if you lock the phone.</p>
+      <div class="lbl">Or enter minutes</div>
+      <div class="two"><div class="fld"><small>Left</small><div>— min</div></div><div class="fld"><small>Right</small><div>— min</div></div></div>
+    </div>
+    <div class="panel" id="p-solid">
+      <div class="chips" data-single><button class="chip">Breakfast</button><button class="chip">Lunch</button><button class="chip on">Dinner</button><button class="chip">Snack</button></div>
+      <div class="lbl">What she had</div>
+      <div class="chips"><button class="chip on">Salmon</button><button class="chip on">Peas</button><button class="chip on">Rice</button><button class="chip">Sweet potato</button><button class="chip">Avocado</button><button class="chip">Yoghurt</button><button class="chip">Banana</button><button class="chip">Lentils <span class="tag try">trying</span></button><button class="chip">Broccoli</button><button class="chip"><i data-i="plus" class="s"></i>New food</button></div>
+      <p class="xs mut" style="margin-top:8px;display:flex;gap:6px"><i data-i="shield" class="s"></i><span>Not offered here: egg (allergy), wheat and honey (avoid for now).</span></p>
+      <div class="lbl">How much</div>
+      <div class="chips" data-single><button class="chip">A taste</button><button class="chip">About half</button><button class="chip on">Most</button><button class="chip">All</button></div>
+      <div class="lbl">At the table</div>
+      <div class="chips" data-single><button class="chip on">Liked it</button><button class="chip">Not fussed</button><button class="chip">Refused</button></div>
+    </div>
+    <div class="lbl">When</div>
+    <div class="chips" data-single><button class="chip on">Now · 4:42 pm</button><button class="chip">10 min ago</button><button class="chip">Pick a time</button></div>
+    <div class="fld ta" style="margin-top:16px"><small>Note (optional)</small><div class="mut"> </div></div>
+  </div>
+  <div class="foot"><button class="btn" data-go="today" data-toast="Feed logged at 4:42 pm. Marcus and Ruth can see it.">Save</button></div>
+</section>
+
+<section class="phone" id="log-sleep" data-group="Every day" data-title="Log sleep" data-note="Start it when she goes down, stop it when she's up. Anyone in the team sees “asleep since…” live, so nobody opens the door to check.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="x"></i></button><h3>Sleep</h3><span class="ib"></span></div>
+    <div class="seg" data-tabs><button class="on">Nap</button><button>Night</button></div>
+    <div style="text-align:center;margin:18px 0 22px">
+      <div class="sm sub">Going down at</div>
+      <div style="font:600 54px/1.1 var(--serif)">4:42 <span style="font-size:22px">pm</span></div>
+      <p class="sm" style="color:var(--amber);margin-top:6px">A nap now would push bedtime past 8. Her last nap ended at 3:20.</p>
+    </div>
+    <div class="lbl">How she went down</div>
+    <div class="chips" data-single><button class="chip on">Laid down drowsy</button><button class="chip">Fed to sleep</button><button class="chip">Rocked</button><button class="chip">Stroller</button><button class="chip">Car seat</button><button class="chip">Carrier</button></div>
+    <div class="lbl">Where</div>
+    <div class="chips" data-single><button class="chip on">Her crib</button><button class="chip">Travel cot</button><button class="chip">Grandma's</button><button class="chip">Out and about</button></div>
+    <div class="sec">Earlier sleep</div>
+    <div class="card flat"><button class="row" data-toast="Enter start and end times"><span class="ico n"><i data-i="clock"></i></span><div class="g"><b>Add a sleep that already happened</b><span class="d">Start time, end time, how it went</span></div></button></div>
+  </div>
+  <div class="foot"><button class="btn" data-go="today" data-toast="Sleep started 4:42 pm. Tap the top card when she wakes.">She's asleep</button></div>
+</section>
+
+<section class="phone" id="log-diaper" data-group="Every day" data-title="Log a diaper" data-note="The earlier builds only knew wet, dry or both, so constipation could not be tracked at all. Stool consistency is what makes “this formula blocks her up” visible.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="x"></i></button><h3>Diaper</h3><span class="ib"></span></div>
+    <div class="lbl" style="margin-top:6px">What was in it</div>
+    <div class="chips" data-single><button class="chip">Wet</button><button class="chip">Dirty</button><button class="chip on">Wet and dirty</button><button class="chip">Dry</button></div>
+    <div class="lbl">Stool</div>
+    <div class="chips" data-single><button class="chip">Hard pellets</button><button class="chip">Firm</button><button class="chip on">Soft</button><button class="chip">Loose</button><button class="chip">Watery</button></div>
+    <div class="lbl">Colour</div>
+    <div class="chips" data-single><button class="chip on">Brown</button><button class="chip">Yellow</button><button class="chip">Green</button><button class="chip">Other, add a note</button></div>
+    <div class="lbl">Skin</div>
+    <div class="chips" data-single><button class="chip on">Clear</button><button class="chip">A little red</button><button class="chip">Sore</button></div>
+    <div class="card flat" style="margin-top:16px"><div class="row"><div class="g"><b>Sudocrem applied</b><span class="d">Care sheet: every change while she's teething</span></div><button class="sw on"></button></div></div>
+    <div class="lbl">When</div>
+    <div class="chips" data-single><button class="chip on">Now · 4:42 pm</button><button class="chip">10 min ago</button><button class="chip">Pick a time</button></div>
+    <p class="xs mut" style="margin-top:16px">Last dirty diaper: 10:40 am today, soft (Marcus).</p>
+  </div>
+  <div class="foot"><button class="btn" data-go="today" data-toast="Diaper logged. 41 left in the box, about 6 days.">Save</button></div>
+</section>
+
+<section class="phone" id="log-symptom" data-group="Every day" data-title="Log a symptom" data-note="Gas, rash and constipation show up hours after the meal. This entry looks back over the last 24 hours of food so patterns can be counted honestly instead of guessed.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="x"></i></button><h3>Symptom</h3><span class="ib"></span></div>
+    <div class="lbl" style="margin-top:6px">What are you seeing?</div>
+    <div class="chips"><button class="chip on">Gas</button><button class="chip">Constipation</button><button class="chip">Loose stools</button><button class="chip">Spit-up</button><button class="chip">Vomiting</button><button class="chip">Rash</button><button class="chip">Hives</button><button class="chip">Teething pain</button><button class="chip">Cough</button><button class="chip">Pulling at ear</button><button class="chip"><i data-i="plus" class="s"></i>Other</button></div>
+    <div class="lbl">How much is it bothering her?</div>
+    <div class="chips" data-single><button class="chip">A little</button><button class="chip on">Quite a bit</button><button class="chip">A lot</button></div>
+    <div class="lbl">Started</div>
+    <div class="chips" data-single><button class="chip">Just now</button><button class="chip on">About an hour ago</button><button class="chip">Pick a time</button></div>
+    <div class="sec">Eaten in the 24 hours before</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>Lunch today, 12:30</b><span class="d">Sweet potato, lentils (trying), yoghurt</span></div><span class="tag try">3 h ago</span></div>
+      <div class="row"><div class="g"><b>Breakfast today, 8:15</b><span class="d">Oatmeal, banana</span></div><span class="tag">8 h ago</span></div>
+      <div class="row"><div class="g"><b>Dinner yesterday, 5:25</b><span class="d">Chicken, carrot, rice</span></div><span class="tag">23 h ago</span></div>
+    </div>
+    <p class="xs mut" style="margin-top:10px">Aliyah keeps count across days. One bad evening never puts a food on the avoid list; you decide that.</p>
+    <div class="fld ta" style="margin-top:14px"><small>Note (optional)</small><div class="mut"> </div></div>
+  </div>
+  <div class="foot"><button class="btn" data-go="today" data-toast="Symptom logged. Lentils: 1 of 3 tries followed by gas.">Save</button></div>
+</section>
+
+<section class="phone" id="log-med" data-group="Every day" data-title="Give medicine" data-note="The double-dose guard. When two or three people share the care, “did anyone already give her something?” is the question that matters most.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="x"></i></button><h3>Medicine and temperature</h3><span class="ib"></span></div>
+    <div class="card never" style="margin-top:6px;display:flex;gap:12px"><i data-i="alert"></i><div><b>Acetaminophen was given at 1:30 pm by Dana</b><p class="sm" style="margin-top:3px">3 h 12 m ago. Earliest next dose is 5:30 pm. One other dose in the last 24 hours: 8:40 pm yesterday, by Marcus.</p></div></div>
+    <div class="sec">Iris's medicines</div>
+    <div class="card flat">
+      <div class="row"><span class="ico c"><i data-i="pill"></i></span><div class="g"><b>Infant acetaminophen</b><span class="d">1.7 ml of the 80 mg/ml drops · at least 4 h apart · dose from Dr. Anand, 2 Mar</span></div><span class="tag no">5:30</span></div>
+      <div class="row"><span class="ico"><i data-i="drop"></i></span><div class="g"><b>Vitamin D drops</b><span class="d">1 drop daily with breakfast</span></div><span class="tag ok">Given 8:15</span></div>
+      <button class="row" data-toast="Add a medicine: name, dose, how often, who prescribed it"><span class="ico n"><i data-i="plus"></i></span><div class="g"><b>Add a medicine</b></div></button>
+    </div>
+    <div class="sec">Temperature</div>
+    <div class="card" style="display:flex;align-items:center;gap:14px"><span class="ico b"><i data-i="thermo"></i></span><div style="flex:1"><b>37.1 °C</b><span class="sm sub" style="display:block">Underarm · 1:25 pm · Dana</span></div><button class="btn m o" data-toast="Enter a reading and where it was taken">Add reading</button></div>
+    <p class="xs mut" style="margin-top:14px">Doses and timings here are the ones your family entered. Aliyah reminds and keeps count; it does not decide doses.</p>
+  </div>
+  <div class="foot"><button class="btn" data-go="today" data-toast="Reminder set for 5:30 pm, for whoever is on duty">Remind whoever is on duty at 5:30</button><button class="btn t" data-toast="Logged with a note: given early">Log a dose anyway</button></div>
+</section>
+
+<section class="phone" id="history" data-group="Every day" data-title="The whole day" data-note="Every entry, who made it, and filters. Edits keep their history, so a correction never looks like a cover-up.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Sat 6 March</h3><button class="ib" data-toast="Pick a day"><i data-i="cal"></i></button></div>
+    <div class="chips scroll" data-single><button class="chip on">Everything</button><button class="chip">Feeds</button><button class="chip">Sleep</button><button class="chip">Diapers</button><button class="chip">Health</button><button class="chip">Notes</button></div>
+    <div class="three" style="margin:14px 0">
+      <div class="tile"><small>Milk</small><b>510 ml</b><span>3 bottles</span></div>
+      <div class="tile"><small>Day sleep</small><b>2 h 45 m</b><span>2 naps</span></div>
+      <div class="tile"><small>Diapers</small><b>3</b><span>1 dirty</span></div>
+    </div>
+    <div class="card flat">
+      <div class="tl"><time>3:35</time><i data-i="bottle"></i><div><b>Bottle · 180 ml</b><span>Kendamil Goat, all of it · Dana</span></div></div>
+      <div class="tl"><time>3:25</time><i data-i="drop"></i><div><b>Diaper · wet</b><span>Dana</span></div></div>
+      <div class="tl"><time>1:50</time><i data-i="moon"></i><div><b>Nap · 1 h 30 m, until 3:20</b><span>Laid down drowsy · Dana</span></div></div>
+      <div class="tl"><time>1:30</time><i data-i="pill"></i><div><b>Acetaminophen · 1.7 ml</b><span>Teething, lower gum. Temp 37.1 °C · Dana</span></div></div>
+      <div class="tl"><time>12:30</time><i data-i="bowl"></i><div><b>Lunch · ate most</b><span>Sweet potato, lentils (2nd try), yoghurt · Dana</span></div></div>
+      <div class="tl"><time>11:00</time><i data-i="bottle"></i><div><b>Bottle · 150 ml</b><span>Left about 30 ml · Marcus</span></div></div>
+      <div class="tl"><time>10:40</time><i data-i="drop"></i><div><b>Diaper · wet and dirty</b><span>Soft, brown. Cream on · Marcus</span></div></div>
+      <div class="tl"><time>9:20</time><i data-i="moon"></i><div><b>Nap · 1 h 15 m, until 10:35</b><span>Laid down drowsy · Marcus</span></div></div>
+      <div class="tl"><time>8:15</time><i data-i="bowl"></i><div><b>Breakfast · ate all</b><span>Oatmeal, banana. Vitamin D given · Marcus</span></div></div>
+      <div class="tl"><time>7:20</time><i data-i="drop"></i><div><b>Diaper · wet</b><span>Dana</span></div></div>
+      <div class="tl"><time>7:05</time><i data-i="bottle"></i><div><b>Bottle · 180 ml</b><span>Kendamil Goat · Dana</span></div></div>
+      <div class="tl"><time>6:50</time><i data-i="moon"></i><div><b>Woke for the day</b><span>Night: 10 h 55 m, one wake at 3:10 am (settled in 12 min, Marcus)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARE SHEET ================= -->
+<section class="phone" id="care" data-tab="care" data-group="Care sheet" data-title="Care sheet" data-note="The heart of the app. A log tells you what happened; this tells you what is true now. Grandma should never have to scroll three weeks of feeds to learn whether wheat is still off the menu.">
+  <div class="body">
+    <div class="top" style="margin:0"><div style="flex:1"><div class="h1" style="margin:0">Iris's care sheet</div></div><button class="ib" data-go="ask"><i data-i="search"></i></button></div>
+    <p class="sub sm">What's true right now. 23 facts, last changed 2 March by Marcus.</p>
+    <div class="chips scroll" data-single style="margin-top:14px"><button class="chip on">All</button><button class="chip">Food</button><button class="chip">Bottles</button><button class="chip">Sleep</button><button class="chip">Soothing</button><button class="chip">Skin and diapers</button><button class="chip">Routine</button></div>
+
+    <button class="card never" data-go="emergency" style="margin-top:14px;display:flex;gap:12px;width:100%"><i data-i="alert"></i><span><b style="display:block">Never: egg. She is allergic.</b><span class="sm">Hives on 21 January, confirmed by Dr. Anand. That includes baked goods, fresh pasta and mayonnaise. Check labels.</span></span></button>
+
+    <div class="sec">Food</div>
+    <div class="card flat">
+      <button class="row" data-go="fact"><div class="g"><b>Wheat</b><span class="d">Gassy and unsettled within hours, 3 times out of 4. Try again after her 12-month visit.</span><span class="xs mut">Dana · 18 Feb</span></div><span class="tag no">Avoid for now</span></button>
+      <button class="row" data-go="fact"><div class="g"><b>Honey</b><span class="d">Not before her first birthday.</span><span class="xs mut">Dana · 4 Nov</span></div><span class="tag no">Avoid for now</span></button>
+      <button class="row" data-go="fact"><div class="g"><b>Lentils</b><span class="d">Two tries so far. One more clear try and it moves to Fine.</span><span class="xs mut">Dana · 27 Feb</span></div><span class="tag try">Trying</span></button>
+      <div class="row" style="display:block"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Fine, 24 foods</b><span class="tag ok">Fine</span></div>
+        <div class="chips"><span class="chip">Oatmeal</span><span class="chip">Banana</span><span class="chip">Sweet potato</span><span class="chip">Avocado</span><span class="chip">Yoghurt</span><span class="chip">Salmon</span><span class="chip">Peas</span><span class="chip">Rice</span><span class="chip">Chicken</span><span class="chip">Pear</span><span class="chip" style="color:var(--brand);font-weight:600">14 more</span></div></div>
+    </div>
+
+    <div class="sec">Bottles</div>
+    <div class="card flat">
+      <button class="row" data-go="product"><span class="ico"><i data-i="bottle"></i></span><div class="g"><b>Kendamil Goat, Stage 2</b><span class="d">Not Enfamil A+. That one made her constipated.</span><span class="xs mut">Dana · switched 9 Feb</span></div><i data-i="chev-r" class="s"></i></button>
+      <button class="row" data-go="fact"><span class="ico"><i data-i="bottle"></i></span><div class="g"><b>180 to 210 ml, four a day</b><span class="d">Dr. Brown's bottle, level 3 teat. Warm, not hot. She won't take it cold.</span><span class="xs mut">Marcus · 2 Mar</span></div></button>
+    </div>
+
+    <div class="sec">Sleep</div>
+    <div class="card">
+      <b>How she goes down</b>
+      <ol class="steps sm" style="margin-top:6px"><li>Fresh diaper, sleep sack, curtains closed.</li><li>White noise on low (the grey speaker on the shelf).</li><li>Lay her down drowsy but awake, on her back.</li><li>Hand on her chest for a minute, then leave.</li></ol>
+      <p class="sm" style="margin-top:8px;color:var(--clay)"><b>Doesn't work:</b> rocking her fully to sleep. She wakes when you put her down.</p>
+      <p class="xs mut" style="margin-top:6px">Marcus · 11 Feb</p>
+    </div>
+
+    <div class="sec">Soothing</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>Walk with her facing outward, and hum</b><span class="xs mut">Dana · 30 Jan</span></div><span class="tag ok">Works</span></div>
+      <div class="row"><div class="g"><b>Cold teether from the fridge door</b><span class="d">For the lower gum. Two are always in there.</span><span class="xs mut">Marcus · 26 Feb</span></div><span class="tag ok">Works</span></div>
+      <div class="row"><div class="g"><b>Pacifier</b><span class="d">Refuses it since January. Don't bother.</span><span class="xs mut">Dana · 14 Jan</span></div><span class="tag no">Doesn't</span></div>
+    </div>
+
+    <div class="sec">Skin and diapers</div>
+    <div class="card flat">
+      <button class="row" data-go="product"><span class="ico"><i data-i="drop"></i></span><div class="g"><b>Pampers Pure, size 4</b><span class="d">Huggies gave her a rash at the waistband.</span><span class="xs mut">Dana · 12 Dec</span></div><i data-i="chev-r" class="s"></i></button>
+      <div class="row"><span class="ico"><i data-i="heart"></i></span><div class="g"><b>Sudocrem at every change</b><span class="d">While she's teething. Thin layer.</span><span class="xs mut">Dana · 26 Feb</span></div></div>
+    </div>
+    <button class="btn o" style="margin-top:18px" data-go="fact-edit"><i data-i="plus" class="s"></i>Add a fact</button>
+  </div>
+</section>
+
+<section class="phone" id="fact" data-group="Care sheet" data-title="One fact, with its reasons" data-note="A fact keeps its why, its author, the log entries behind it and every earlier version. When the brand changes, the old one stays visible as “not this, because…”.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Food</h3><button class="ib" data-go="fact-edit"><i data-i="pencil"></i></button></div>
+    <span class="tag no">Avoid for now</span>
+    <div class="h1">Wheat</div>
+    <p style="font-size:17px">Gassy and unsettled within a few hours of eating it. Nothing with wheat until we try again after her 12-month visit.</p>
+    <p class="sm mut" style="margin-top:8px;display:flex;align-items:center;gap:8px"><span class="av d sm">D</span>Dana · 18 February 2027</p>
+
+    <div class="sec">What this means in practice</div>
+    <div class="card"><ul class="pl sm"><li>No toast, crackers, pasta, teething biscuits or couscous.</li><li>Her oat cereal is the wheat-free one (blue box).</li><li>Rice, oats, potato and corn are all fine.</li></ul></div>
+
+    <div class="sec">What it's based on</div>
+    <div class="card flat">
+      <div class="tl"><time>16 Feb</time><i data-i="pulse"></i><div><b>Toast fingers at breakfast</b><span>Gas and crying from 11 am · Dana</span></div></div>
+      <div class="tl"><time>12 Feb</time><i data-i="pulse"></i><div><b>Pasta stars at dinner</b><span>Up twice in the night, gassy · Marcus</span></div></div>
+      <div class="tl"><time>8 Feb</time><i data-i="check"></i><div><b>Teething biscuit</b><span>Nothing logged afterwards · Ruth</span></div></div>
+      <div class="tl"><time>5 Feb</time><i data-i="pulse"></i><div><b>Toast fingers at breakfast</b><span>Gas by lunchtime · Dana</span></div></div>
+    </div>
+
+    <div class="sec">Look at this again</div>
+    <div class="card" style="display:flex;gap:12px;align-items:center"><span class="ico a"><i data-i="cal"></i></span><div style="flex:1"><b>After Tuesday 4 May</b><span class="sm sub" style="display:block">12-month visit. It's on the list of questions for Dr. Anand.</span></div></div>
+
+    <div class="sec">Earlier versions</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>Trying</b><span class="d">“Started wheat, toast fingers.”</span></div><span class="r">Marcus<br>2 Feb</span></div>
+    </div>
+    <p class="xs mut" style="margin-top:12px;display:flex;gap:6px"><i data-i="people" class="s"></i><span>Seen by everyone who has the care sheet: Dana, Marcus, Ruth, and guests during a handover.</span></p>
+  </div>
+</section>
+
+<section class="phone" id="fact-edit" data-group="Care sheet" data-title="Add or change a fact" data-note="Reached from “Add a fact” or from a suggestion on Today. The log proposes; a parent decides. Family members without edit rights send the same form as a suggestion.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="x"></i></button><h3>New fact</h3><span class="ib"></span></div>
+    <div class="lbl" style="margin-top:6px">About</div>
+    <div class="chips" data-single><button class="chip on">Food</button><button class="chip">Bottles</button><button class="chip">Sleep</button><button class="chip">Soothing</button><button class="chip">Skin and diapers</button><button class="chip">Routine</button></div>
+    <div class="fld" style="margin-top:16px"><small>What</small><div>Broccoli</div></div>
+    <div class="lbl">Where does it stand?</div>
+    <div class="chips" data-single><button class="chip">Fine</button><button class="chip on">Fine, with a condition</button><button class="chip">Trying</button><button class="chip">Avoid for now</button><button class="chip">Never</button></div>
+    <div class="fld ta" style="margin-top:16px"><small>What should someone caring for her know?</small><div>Lunch only. At dinner it gives her gas overnight.</div></div>
+    <div class="fld"><small>Why</small><div>Gas on all 3 nights after broccoli at dinner. Fine both times at lunch.</div></div>
+    <div class="card flat" style="margin-bottom:10px">
+      <div class="row"><div class="g"><b>Attach the 5 log entries</b><span class="d">So the reason can be checked later</span></div><button class="sw on"></button></div>
+      <div class="row"><div class="g"><b>Remind us to look again</b><span class="d">In 6 weeks, 17 April</span></div><button class="sw on"></button></div>
+    </div>
+    <p class="xs mut">This replaces “Broccoli: fine” (Dana, 20 Jan). The old version stays in the history.</p>
+  </div>
+  <div class="foot"><button class="btn" data-go="care" data-toast="Care sheet updated. Marcus and Ruth will see the change.">Save to care sheet</button></div>
+</section>
+
+<!-- ================= HANDOVER ================= -->
+<section class="phone" id="handover" data-group="Handover" data-title="Hand over" data-note="Mom's night out, in three choices: who, until when, and anything special about tonight. The briefing builds itself from the log and the care sheet.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="x"></i></button><h3>Hand over Iris</h3><span class="ib"></span></div>
+    <div class="lbl" style="margin-top:6px">To</div>
+    <div class="chips" data-single>
+      <button class="chip"><span class="av m sm">M</span>Marcus</button>
+      <button class="chip on"><span class="av r sm">R</span>Ruth</button>
+      <button class="chip" data-go="invite"><i data-i="link" class="s"></i>Someone new, by link</button>
+    </div>
+    <div class="two" style="margin-top:16px"><div class="fld"><small>From</small><div>5:30 pm</div></div><div class="fld"><small>Until</small><div>10:30 pm</div></div></div>
+    <div class="fld ta"><small>Just for tonight</small><div>Dinner is in the fridge, blue lid: salmon, peas and rice. Medicine only if her teeth are really bothering her. We're at Lina's, phones on.</div></div>
+    <div class="sec">Ruth will see</div>
+    <div class="card flat">
+      <div class="row"><span class="ico c"><i data-i="alert"></i></span><div class="g"><b>Allergy and avoid list</b><span class="d">Egg, wheat, honey</span></div><i data-i="lock" class="s mut"></i></div>
+      <div class="row"><span class="ico"><i data-i="clock"></i></span><div class="g"><b>Where things stand</b><span class="d">Last feed, sleep, diaper, medicine</span></div><button class="sw on"></button></div>
+      <div class="row"><span class="ico"><i data-i="cal"></i></span><div class="g"><b>What's due while you're out</b><span class="d">Dinner, bottle, bedtime</span></div><button class="sw on"></button></div>
+      <div class="row"><span class="ico"><i data-i="moon"></i></span><div class="g"><b>How bedtime goes</b><span class="d">From the care sheet</span></div><button class="sw on"></button></div>
+      <div class="row"><span class="ico"><i data-i="phone"></i></span><div class="g"><b>Emergency card</b><span class="d">Your numbers, Dr. Anand</span></div><i data-i="lock" class="s mut"></i></div>
+    </div>
+    <p class="xs mut" style="margin-top:10px">You keep seeing everything live. Ruth's usual sharing switches still apply.</p>
+  </div>
+  <div class="foot"><button class="btn" data-go="takeover" data-toast="Sent to Ruth. This is what she sees.">Hand over to Ruth at 5:30</button></div>
+</section>
+
+<section class="phone" id="takeover" data-time="5:28" data-group="Handover" data-title="Taking over (Ruth's phone)" data-note="What the person walking in the door reads. Dangers first, then where things stand, then tonight in order. No guessing whether she still has wheat.">
+  <div class="body">
+    <div class="top" style="margin:0"><span class="av r">R</span><div style="flex:1;margin-left:10px"><b>Ruth</b><div class="sm sub">Team Bennett</div></div><button class="ib" data-go="emergency"><i data-i="phone"></i></button></div>
+    <div class="h1" style="margin-top:12px">You have Iris until 10:30 pm</div>
+    <p class="sub">Handed over by Dana. She and Marcus can see what you log.</p>
+
+    <div class="card never" style="margin-top:14px"><b style="display:flex;gap:8px;align-items:center"><i data-i="alert" class="s"></i>Never: egg. She is allergic.</b><p class="sm" style="margin-top:4px">Also no wheat (gas) and no honey. Tonight's dinner is already safe.</p></div>
+
+    <div class="sec">Where things stand</div>
+    <div class="two">
+      <div class="tile"><small><i data-i="bottle" class="s"></i>Last bottle</small><b>3:35 pm</b><span>180 ml, all of it</span></div>
+      <div class="tile"><small><i data-i="moon" class="s"></i>Awake since</small><b>3:20 pm</b><span>Napped 1 h 30 m</span></div>
+      <div class="tile"><small><i data-i="drop" class="s"></i>Last diaper</small><b>3:25 pm</b><span>Wet. Dirty at 10:40 am</span></div>
+      <div class="tile"><small><i data-i="pill" class="s"></i>Medicine</small><b>1:30 pm</b><span>Not again before 5:30</span></div>
+    </div>
+
+    <div class="sec">Tonight</div>
+    <div class="card flat">
+      <div class="tl"><time>5:30</time><i data-i="bowl"></i><div><b>Dinner</b><span>Fridge, blue lid: salmon, peas and rice. Warm it through. She feeds herself the peas.</span></div></div>
+      <div class="tl"><time>6:45</time><i data-i="bottle"></i><div><b>Bottle, 210 ml</b><span>Kendamil Goat: 7 level scoops in 210 ml of water. Warm, not hot.</span></div></div>
+      <div class="tl"><time>7:00</time><i data-i="moon"></i><div><b>Bed by 7:30</b><span>Diaper and cream, sleep sack, white noise on low. Lay her down drowsy and leave. Don't rock her to sleep.</span></div></div>
+    </div>
+
+    <div class="sec">If she's upset</div>
+    <div class="card"><ul class="pl sm"><li>Walk with her facing outward and hum.</li><li>Cold teether from the fridge door for her gums.</li><li>Don't try the pacifier. She refuses it.</li><li>Acetaminophen, 1.7 ml, only if the teeth are really bothering her.</li></ul></div>
+
+    <div class="sec">From Dana</div>
+    <div class="card" style="font-family:var(--serif);font-size:16px">“Medicine only if her teeth are really bothering her. We're at Lina's, phones on.”</div>
+  </div>
+  <div class="foot"><button class="btn" data-go="handback" data-toast="Later that night: what Dana sees at 10:30">Got it, I'm on</button><div class="two" style="margin-top:8px"><button class="btn m q" data-toast="Calling Dana, 519-555-0142">Call Dana</button><button class="btn m q" data-go="care">Full care sheet</button></div></div>
+</section>
+
+<section class="phone" id="handback" data-time="10:34" data-group="Handover" data-title="While you were out" data-note="The hand-back. Five hours in one screen, the carer's own words, and anything she learned offered back to the care sheet so it isn't lost.">
+  <div class="body">
+    <div class="top"><button class="ib" data-go="today"><i data-i="x"></i></button><h3></h3><span class="ib"></span></div>
+    <p class="sm sub" style="font-weight:600">5:30 to 10:30 pm with Ruth</p>
+    <div class="h1">While you were out</div>
+    <div class="card brand" style="margin-top:10px"><div class="sm" style="opacity:.8;font-weight:600">Right now</div><div style="font:600 26px var(--serif);margin-top:2px">Asleep since 7:20 pm</div><div class="sm" style="opacity:.9">One wake at 9:05, settled in 10 minutes. No medicine given.</div></div>
+    <div class="card flat" style="margin-top:12px">
+      <div class="tl"><time>5:35</time><i data-i="bowl"></i><div><b>Dinner · ate most</b><span>Salmon, peas, rice. Left some rice.</span></div></div>
+      <div class="tl"><time>6:40</time><i data-i="drop"></i><div><b>Diaper · wet and dirty</b><span>Soft. Cream on.</span></div></div>
+      <div class="tl"><time>6:50</time><i data-i="bottle"></i><div><b>Bottle · 190 of 210 ml</b><span>Kendamil Goat</span></div></div>
+      <div class="tl"><time>7:20</time><i data-i="moon"></i><div><b>Asleep</b><span>Laid down drowsy, 15 minutes to settle</span></div></div>
+      <div class="tl"><time>9:05</time><i data-i="pulse"></i><div><b>Woke crying, 10 min</b><span>Walked and hummed. Back down at 9:15.</span></div></div>
+    </div>
+    <div class="sec">Ruth's note</div>
+    <div class="card" style="font-family:var(--serif);font-size:16px">“She pulled at her left ear a couple of times at dinner. Could be the teeth. Happy otherwise, and she loved the salmon.”</div>
+    <div class="sec">Worth keeping?</div>
+    <div class="card warn"><b>Ruth suggests a fact for the care sheet</b><p class="sm" style="margin-top:4px">Soothing: “Humming <i>Edelweiss</i> settles her at night, faster than walking alone.”</p><div class="bts"><button class="btn m" data-toast="Added to Soothing, credited to Ruth">Add it</button><button class="btn m q" data-toast="Dismissed">No thanks</button></div></div>
+    <button class="card" style="display:flex;gap:12px;align-items:center;width:100%;margin-top:12px" data-go="health"><span class="ico a"><i data-i="pulse"></i></span><span style="flex:1"><b style="display:block">Ear pulling, logged once</b><span class="sm sub">Added to the questions for Dr. Anand</span></span><i data-i="chev-r" class="s"></i></button>
+  </div>
+  <div class="foot"><button class="btn" data-go="today" data-toast="You're on duty. Ruth has been thanked.">Take over and thank Ruth</button></div>
+</section>
+
+<!-- ================= LISTS ================= -->
+<section class="phone" id="lists" data-tab="lists" data-group="Lists" data-title="Lists" data-note="Groceries that know the care sheet. An item for Iris points at the exact product the family uses, so the wrong brand doesn't come home. Supplies run low on their own, from the log.">
+  <div class="body">
+    <div class="top" style="margin:0"><div class="h1" style="flex:1;margin:0">Lists</div><button class="ib" data-go="send"><i data-i="share"></i></button></div>
+    <div class="chips scroll" data-single style="margin-top:10px"><button class="chip on">Groceries · 8</button><button class="chip">Pharmacy · 2</button><button class="chip">For Grandma's house · 4</button><button class="chip"><i data-i="plus" class="s"></i>New list</button></div>
+
+    <div class="card warn" style="margin-top:14px;display:flex;gap:12px;align-items:center"><div style="flex:1"><b>Formula: about 3 days left</b><p class="sm">Tin opened 1 March, four bottles a day.</p></div><button class="btn m" data-toast="Kendamil Goat Stage 2 added to Groceries">Add</button></div>
+
+    <div class="fld" style="margin:14px 0 0;display:flex;align-items:center;gap:10px"><i data-i="plus" class="mut"></i><div class="mut" style="flex:1">Add an item</div></div>
+
+    <div class="sec">For Iris</div>
+    <div class="card flat">
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Pampers Pure, size 4</b><span>The one we use · not Huggies · Dana</span></div><button class="ib" data-go="product" aria-label="Product details"><i data-i="chev-r" class="s"></i></button></div>
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Oat cereal, wheat-free</b><span>Blue box · check the label · Marcus</span></div></div>
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Plain yoghurt, full fat</b><span>Large tub · Dana</span></div></div>
+    </div>
+    <div class="sec">For the house</div>
+    <div class="card flat">
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Salmon fillets</b><span>2 packs · Marcus</span></div></div>
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Sweet potatoes</b><span>Dana</span></div></div>
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Bananas</b><span>Dana</span></div></div>
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Coffee beans</b><span>Marcus</span></div></div>
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Dish soap</b><span>Ruth</span></div></div>
+    </div>
+    <div class="sec">Got it</div>
+    <div class="card flat">
+      <div class="gi done"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Pear pouches</b><span>Marcus · 2:10 pm</span></div></div>
+      <div class="gi done"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Frozen peas</b><span>Marcus · 2:08 pm</span></div></div>
+    </div>
+    <div class="card never" style="margin-top:14px"><b class="sm" style="display:flex;gap:6px;align-items:center"><i data-i="shield" class="s"></i>Not for Iris</b><p class="sm" style="margin-top:2px">Anything with egg. Wheat crackers, teething biscuits, pasta. Honey.</p></div>
+    <button class="btn" style="margin-top:16px" data-go="send"><i data-i="share" class="s"></i>Send this list</button>
+  </div>
+</section>
+
+<section class="phone" id="product" data-group="Lists" data-title="The one we use" data-note="A product is a care-sheet fact with a picture: which one, which one not and why, where to get it, how long it lasts. Shown to whoever is standing in the aisle.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Formula</h3><button class="ib" data-go="fact-edit"><i data-i="pencil"></i></button></div>
+    <div class="card" style="display:grid;place-items:center;padding:22px;background:var(--surface2);border:0">
+      <svg width="130" height="150" viewBox="0 0 130 150" aria-label="Formula tin"><rect x="15" y="14" width="100" height="126" rx="8" fill="#F3EFE6" stroke="#B9B2A4" stroke-width="2"/><rect x="11" y="6" width="108" height="16" rx="5" fill="#1E4B45"/><rect x="15" y="52" width="100" height="56" fill="#1E4B45"/><text x="65" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-weight="700" fill="#fff">Kendamil</text><text x="65" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#DCE8E4">GOAT · STAGE 2</text><text x="65" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#55605C">6–12 months · 800 g</text><circle cx="65" cy="38" r="9" fill="none" stroke="#1E4B45" stroke-width="2"/><text x="65" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" fill="#1E4B45">2</text></svg>
+    </div>
+    <span class="tag ok" style="margin-top:14px">The one we use</span>
+    <div class="h1">Kendamil Goat, Stage 2</div>
+    <p class="sub">800 g tin, green lid. For 6 to 12 months.</p>
+    <div class="card never" style="margin-top:14px"><b>Not this: Enfamil A+</b><p class="sm" style="margin-top:3px">It made her constipated: hard stools on 6 of 9 days in early February. Switched on 9 Feb, soft again within four days. <span style="opacity:.75">Dana</span></p></div>
+    <div class="sec">Supply</div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between"><b>About 3 days left</b><span class="sm sub">opened 1 Mar</span></div>
+      <div style="height:8px;border-radius:9px;background:var(--surface2);margin:10px 0 8px;overflow:hidden"><div style="width:34%;height:100%;background:var(--amber)"></div></div>
+      <p class="sm sub">A tin lasts about 9 days at four bottles a day. Aliyah adds it to Groceries when 3 days are left.</p>
+    </div>
+    <div class="sec">Where we get it</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>Greenway Pharmacy, King Street</b><span class="d">Baby aisle, top shelf. Usually in stock.</span></div></div>
+      <div class="row"><div class="g"><b>If they're out</b><span class="d">Call Dana before buying anything else.</span></div></div>
+    </div>
+    <div class="sec">How to make it</div>
+    <div class="card sm">1 level scoop per 30 ml of cooled boiled water. A bedtime bottle is 7 scoops in 210 ml. <span class="mut">Marcus · 2 Mar</span></div>
+    <div class="bts"><button class="btn" data-go="lists" data-toast="Kendamil Goat Stage 2 added to Groceries">Add to Groceries</button></div>
+  </div>
+</section>
+
+<section class="phone" id="send" data-group="Lists" data-title="Send a list" data-note="A quick list to someone who doesn't have the app is plain text they can read in any messenger. The brand warnings travel with it.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="x"></i></button><h3>Send Groceries</h3><span class="ib"></span></div>
+    <div class="lbl" style="margin-top:6px">To</div>
+    <div class="card flat">
+      <div class="row"><span class="av m">M</span><div class="g"><b>Marcus</b><span class="d">In the app · gets a notification</span></div><button class="sw on"></button></div>
+      <div class="row"><span class="av r">R</span><div class="g"><b>Ruth</b><span class="d">In the app</span></div><button class="sw"></button></div>
+      <div class="row"><span class="ico n"><i data-i="chat"></i></span><div class="g"><b>Someone else, as a text message</b><span class="d">No app needed</span></div><button class="sw on"></button></div>
+    </div>
+    <div class="lbl">What the text says</div>
+    <div class="card mono">Groceries, Team Bennett (Sat 6 Mar)
+
+FOR IRIS
+[ ] Pampers Pure, size 4 (not Huggies)
+[ ] Oat cereal, WHEAT-FREE, blue box
+[ ] Plain yoghurt, full fat, large tub
+
+FOR THE HOUSE
+[ ] Salmon fillets x2
+[ ] Sweet potatoes
+[ ] Bananas
+[ ] Coffee beans
+[ ] Dish soap
+
+Not for Iris: egg, wheat, honey.</div>
+    <div class="card flat" style="margin-top:12px"><div class="row"><div class="g"><b>Include a live link</b><span class="d">They can tick items off for 24 hours</span></div><button class="sw"></button></div></div>
+  </div>
+  <div class="foot"><button class="btn" data-go="lists" data-toast="List sent to Marcus and copied as a text message">Send</button></div>
+</section>
+
+<!-- ================= FAMILY ================= -->
+<section class="phone" id="family" data-tab="family" data-group="Family" data-title="Family" data-note="The team: who is in it, who is on duty, and what each person has looked at or changed. This is the private “community” from the original idea: your own people, nobody else.">
+  <div class="body">
+    <div class="top" style="margin:0"><div class="h1" style="flex:1;margin:0">Team Bennett</div><button class="ib" data-go="settings"><i data-i="gear"></i></button></div>
+    <div class="card brand" style="margin-top:10px;display:flex;align-items:center;gap:12px"><span class="av d" style="box-shadow:0 0 0 2px rgba(255,255,255,.5)">D</span><div style="flex:1"><b>Dana is on duty</b><div class="sm" style="opacity:.85">Ruth takes over at 5:30 pm</div></div><button class="btn m w" data-go="handover">Change</button></div>
+
+    <div class="sec">People</div>
+    <div class="card flat">
+      <div class="row"><span class="av d">D</span><div class="g"><b>Dana Bennett</b><span class="d">Mom · you</span></div><span class="tag br">Parent</span></div>
+      <button class="row" data-go="member"><span class="av m">M</span><div class="g"><b>Marcus Bennett</b><span class="d">Dad · active 20 min ago</span></div><span class="tag br">Parent</span></button>
+      <button class="row" data-go="member"><span class="av r">R</span><div class="g"><b>Ruth Bennett</b><span class="d">Grandma · opened the care sheet at 4:12</span></div><span class="tag in">Family</span></button>
+      <button class="row" data-go="invite"><span class="av t">T</span><div class="g"><b>Tobi Adeyemi</b><span class="d">Sitter · guest link ended 27 Feb</span></div><span class="tag">Renew</span></button>
+      <button class="row" data-go="invite"><span class="ico n"><i data-i="plus"></i></span><div class="g"><b>Invite someone</b><span class="d">With the app, or by a guest link</span></div></button>
+    </div>
+
+    <div class="sec">Children</div>
+    <div class="card flat">
+      <button class="row" data-go="child"><span class="av i">I</span><div class="g"><b>Iris</b><span class="d">10 months</span></div><i data-i="chev-r" class="s"></i></button>
+      <button class="row" data-toast="Switched to Theo. His care sheet has 9 facts."><span class="av th">T</span><div class="g"><b>Theo</b><span class="d">3 years · care sheet and lists only</span></div><i data-i="chev-r" class="s"></i></button>
+      <button class="row" data-go="setup-child"><span class="ico n"><i data-i="plus"></i></span><div class="g"><b>Add a child</b></div></button>
+    </div>
+
+    <div class="sec">Lately</div>
+    <div class="card flat">
+      <div class="tl"><time>4:12</time><span class="av r sm">R</span><div><b>Ruth read the care sheet</b><span>Food and Sleep</span></div></div>
+      <div class="tl"><time>2:10</time><span class="av m sm">M</span><div><b>Marcus ticked off 2 grocery items</b></div></div>
+      <div class="tl"><time>2 Mar</time><span class="av m sm">M</span><div><b>Marcus changed “Bottles”</b><span>150–180 ml became 180–210 ml</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="phone" id="member" data-group="Family" data-title="Sharing switches" data-note="Share certain data with certain people. A role fills in the switches; any switch can then be flipped by hand. Two things cannot be switched off for anyone who is caring for her: allergies and the emergency card.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Sharing</h3><span class="ib"></span></div>
+    <div style="display:flex;gap:14px;align-items:center;margin-top:4px"><span class="av r big">R</span><div><div class="h2">Ruth Bennett</div><div class="sub sm">Grandma · joined 14 December</div></div></div>
+    <div class="lbl">Start from</div>
+    <div class="chips" id="presets"><button class="chip" data-preset="P">Parent</button><button class="chip on" data-preset="F">Family</button><button class="chip" data-preset="S">Sitter</button><button class="chip" data-preset="C">Custom</button></div>
+
+    <div class="sec">Ruth can see</div>
+    <div class="card flat" id="switches">
+      <div class="row"><div class="g"><b>Today</b><span class="d">Live status, today's entries, what's due</span></div><button class="sw" data-in="PFS"></button></div>
+      <div class="row"><div class="g"><b>Care sheet</b><span class="d">What works, what doesn't, the brands</span></div><button class="sw" data-in="PFS"></button></div>
+      <div class="row"><div class="g"><b>Past days</b><span class="d">History and trends</span></div><button class="sw" data-in="PF"></button></div>
+      <div class="row"><div class="g"><b>Health records</b><span class="d">Medicines, temperatures, vaccines, doctor visits</span></div><button class="sw" data-in="PF"></button></div>
+      <div class="row"><div class="g"><b>Growth and milestones</b></div><button class="sw" data-in="PF"></button></div>
+      <div class="row"><div class="g"><b>Photos</b></div><button class="sw" data-in="PF"></button></div>
+      <div class="row"><div class="g"><b>Lists</b><span class="d">Groceries, pharmacy, her own list</span></div><button class="sw" data-in="PF"></button></div>
+      <div class="row"><div class="g"><b>Home details</b><span class="d">Address, door code, health card number</span></div><button class="sw" data-in="P"></button></div>
+    </div>
+    <div class="sec">Ruth can do</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>Log entries</b><span class="d">Feeds, sleep, diapers, notes</span></div><button class="sw" data-in="PFS"></button></div>
+      <div class="row"><div class="g"><b>Log medicine</b><span class="d">With the double-dose guard</span></div><button class="sw" data-in="PF"></button></div>
+      <div class="row"><div class="g"><b>Change the care sheet</b><span class="d">When off, her changes arrive as suggestions</span></div><button class="sw" data-in="P"></button></div>
+      <div class="row"><div class="g"><b>Edit lists</b></div><button class="sw" data-in="PF"></button></div>
+      <div class="row"><div class="g"><b>Ask Aliyah</b><span class="d">Answers only from what she's allowed to see</span></div><button class="sw" data-in="PFS"></button></div>
+      <div class="row"><div class="g"><b>Invite and remove people</b></div><button class="sw" data-in="P"></button></div>
+    </div>
+    <div class="sec">Always on</div>
+    <div class="card flat">
+      <div class="row"><span class="ico c"><i data-i="alert"></i></span><div class="g"><b>Allergies and the avoid list</b></div><button class="sw on lock"></button></div>
+      <div class="row"><span class="ico c"><i data-i="phone"></i></span><div class="g"><b>Emergency card</b><span class="d">Parents' numbers and the doctor</span></div><button class="sw on lock"></button></div>
+    </div>
+    <div class="sec">Which children</div>
+    <div class="card flat">
+      <div class="row"><span class="av i">I</span><div class="g"><b>Iris</b></div><button class="sw on"></button></div>
+      <div class="row"><span class="av th">T</span><div class="g"><b>Theo</b></div><button class="sw on"></button></div>
+    </div>
+    <button class="btn t" style="color:var(--clay);margin-top:10px" data-toast="Ruth would lose access on all her devices straight away">Remove Ruth from the team</button>
+  </div>
+</section>
+
+<section class="phone" id="invite" data-group="Family" data-title="Invite, or make a guest link" data-note="Family join with the app. A sitter gets a link that opens in any browser, needs no account, and stops working when you say so.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="x"></i></button><h3>Invite</h3><span class="ib"></span></div>
+    <div class="fld" style="margin-top:6px"><small>Name</small><div>Tobi Adeyemi</div></div>
+    <div class="lbl">Who are they to Iris?</div>
+    <div class="chips" data-single><button class="chip">Parent</button><button class="chip">Grandparent</button><button class="chip">Aunt or uncle</button><button class="chip on">Sitter</button><button class="chip">Nanny</button><button class="chip">Daycare</button><button class="chip">Friend</button></div>
+    <div class="lbl">How should they get in?</div>
+    <div class="seg" data-tabs style="margin-top:0"><button data-panel="i-app">With the app</button><button class="on" data-panel="i-link">Guest link</button></div>
+    <div class="panel" id="i-app">
+      <div class="card" style="text-align:center"><div class="sm sub">Invite code, good for 48 hours</div><div style="font:600 34px var(--serif);letter-spacing:.12em;margin:6px 0">KD7-2QM</div><p class="sm sub">They download Aliyah on iPhone or Android, choose “I have an invite code”, and land in Team Bennett with the switches you set.</p></div>
+    </div>
+    <div class="panel on" id="i-link">
+      <div class="url"><i data-i="lock" class="s"></i>aliyah.app/g/7Q4-KD2-M9X</div>
+      <div class="lbl" style="margin-top:4px">The link stops working</div>
+      <div class="chips" data-single><button class="chip on">When the handover ends</button><button class="chip">After 24 hours</button><button class="chip">After a week</button><button class="chip">When I turn it off</button></div>
+      <div class="lbl">A guest sees</div>
+      <div class="card flat">
+        <div class="row"><div class="g"><b>Allergies, today, care sheet, emergency numbers</b></div><i data-i="check" class="s" style="color:var(--ok)"></i></div>
+        <div class="row"><div class="g"><b>Can log feeds, sleep, diapers and notes</b></div><button class="sw on"></button></div>
+        <div class="row"><div class="g"><b>Home address and door code</b></div><button class="sw"></button></div>
+        <div class="row"><div class="g"><b class="mut">Past days, health records, photos, lists</b><span class="d">Never by guest link</span></div><i data-i="x" class="s mut"></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn" data-go="guest" data-toast="Link sent. This is what Tobi sees.">Send to Tobi</button></div>
+</section>
+
+<section class="phone" id="guest" data-time="6:02" data-group="Family" data-title="Guest view (sitter's browser)" data-note="No download, no account. A sitter gets exactly what she needs for one evening, with four big buttons to log what happened, and it closes behind her.">
+  <div class="body">
+    <div class="url" style="margin-top:4px"><i data-i="lock" class="s"></i><span style="flex:1">aliyah.app/g/7Q4-KD2-M9X</span><i data-i="share" class="s"></i></div>
+    <div style="display:flex;align-items:center;gap:12px"><span class="av i big">I</span><div><div class="h2">Iris, 10 months</div><div class="sm sub">Shared with Tobi by Team Bennett</div><div class="xs" style="color:var(--amber);font-weight:600">This page closes tonight at 11:00 pm</div></div></div>
+    <div class="card never" style="margin-top:14px"><b style="display:flex;gap:8px;align-items:center"><i data-i="alert" class="s"></i>Never: egg. She is allergic.</b><p class="sm" style="margin-top:4px">No wheat and no honey either. Only give her what Dana left out.</p></div>
+    <div class="sec">Tap when it happens</div>
+    <div class="two">
+      <button class="btn q" data-toast="Fed at 6:02 pm. Dana can see it."><i data-i="bottle"></i>Fed</button>
+      <button class="btn q" data-toast="Diaper at 6:02 pm"><i data-i="drop"></i>Diaper</button>
+      <button class="btn q" data-toast="Asleep at 6:02 pm"><i data-i="moon"></i>Asleep</button>
+      <button class="btn q" data-toast="Awake at 6:02 pm"><i data-i="smile"></i>Awake</button>
+    </div>
+    <button class="btn o" style="margin-top:10px" data-toast="Note sent to Dana"><i data-i="pencil" class="s"></i>Leave a note for Dana</button>
+    <div class="sec">Tonight</div>
+    <div class="card flat">
+      <div class="tl"><time>6:45</time><i data-i="bottle"></i><div><b>Bottle, 210 ml</b><span>7 level scoops of the Kendamil tin in 210 ml of water. Warm, not hot.</span></div></div>
+      <div class="tl"><time>7:00</time><i data-i="moon"></i><div><b>Bed by 7:30</b><span>Sleep sack, white noise on low, lay her down drowsy. Don't rock her to sleep.</span></div></div>
+    </div>
+    <div class="sec">If she's upset</div>
+    <div class="card"><ul class="pl sm"><li>Walk with her facing outward and hum.</li><li>Cold teether from the fridge door.</li><li>No pacifier. She refuses it.</li><li>No medicine without calling Dana first.</li></ul></div>
+    <div class="bts"><button class="btn" data-toast="Calling Dana, 519-555-0142"><i data-i="phone" class="s"></i>Call Dana</button><button class="btn o" data-toast="Calling Marcus, 519-555-0168">Call Marcus</button></div>
+    <p class="xs mut" style="text-align:center;margin-top:14px">In an emergency call 911 first, then Dana.</p>
+  </div>
+</section>
+
+<!-- ================= CHILD & RECORDS ================= -->
+<section class="phone" id="child" data-group="Iris's records" data-title="Iris" data-note="Everything that isn't needed hour to hour lives one tap behind her name: history, trends, the day plan, health, growth and the emergency card.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3></h3><button class="ib" data-toast="Edit Iris's profile"><i data-i="pencil"></i></button></div>
+    <div style="text-align:center"><span class="av i big" style="margin:0 auto;width:84px;height:84px;font-size:36px">I</span><div class="h1" style="margin-top:10px">Iris Bennett</div><p class="sub">10 months and 4 days · born 2 May 2026</p></div>
+    <div class="chips" data-single style="justify-content:center;margin-top:14px"><button class="chip on"><span class="av i sm">I</span>Iris</button><button class="chip" data-toast="Switched to Theo"><span class="av th sm">T</span>Theo</button><button class="chip" data-go="setup-child"><i data-i="plus" class="s"></i>Add</button></div>
+    <div class="three" style="margin-top:16px">
+      <div class="tile"><small>Weight</small><b>8.9 kg</b><span>1 Mar</span></div>
+      <div class="tile"><small>Length</small><b>72.5 cm</b><span>1 Mar</span></div>
+      <div class="tile"><small>Teeth</small><b>4</b><span>2 on the way</span></div>
+    </div>
+    <div class="card flat" style="margin-top:14px">
+      <button class="row" data-go="history"><span class="ico"><i data-i="clock"></i></span><div class="g"><b>History</b><span class="d">Every day, every entry</span></div><i data-i="chev-r" class="s"></i></button>
+      <button class="row" data-go="trends"><span class="ico"><i data-i="chart"></i></span><div class="g"><b>Trends</b><span class="d">Sleep, feeding and diapers by week</span></div><i data-i="chev-r" class="s"></i></button>
+      <button class="row" data-go="dayplan"><span class="ico"><i data-i="moon"></i></span><div class="g"><b>Day plan</b><span class="d">Naps and bedtime for her age and her habits</span></div><i data-i="chev-r" class="s"></i></button>
+      <button class="row" data-go="health"><span class="ico c"><i data-i="cross"></i></span><div class="g"><b>Health</b><span class="d">Medicines, vaccines, visits, questions for the doctor</span></div><i data-i="chev-r" class="s"></i></button>
+      <button class="row" data-go="growing"><span class="ico b"><i data-i="star"></i></span><div class="g"><b>Growing</b><span class="d">Measurements and milestones</span></div><i data-i="chev-r" class="s"></i></button>
+      <button class="row" data-go="emergency"><span class="ico c"><i data-i="phone"></i></span><div class="g"><b>Emergency card</b><span class="d">What a stranger would need to know</span></div><i data-i="chev-r" class="s"></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="phone" id="trends" data-group="Iris's records" data-title="Trends" data-note="Plain counts, not confidence scores. A pattern is stated as “6 of 7 days”, so a tired parent can judge it for themselves.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Trends</h3><span class="ib"></span></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px"><button class="ib" data-toast="Week of 20 Feb"><i data-i="chev-l" class="s"></i></button><b>27 Feb to 5 Mar</b><button class="ib mut"><i data-i="chev-r" class="s"></i></button></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b>Sleep</b><span class="sm sub">average 13 h 35 m a day</span></div>
+      <svg viewBox="0 0 330 162" width="100%" style="margin-top:8px;display:block" role="img" aria-label="Sleep per day, night and naps">
+        <g stroke="var(--line)" stroke-width="1"><path d="M28 20H326M28 62H326M28 104H326"/></g>
+        <g font-size="10" fill="var(--ink3)" font-family="Arial,sans-serif"><text x="0" y="24">15 h</text><text x="0" y="66">10 h</text><text x="4" y="108">5 h</text>
+        <text x="50" y="159" text-anchor="middle">Sat</text><text x="93" y="159" text-anchor="middle">Sun</text><text x="136" y="159" text-anchor="middle">Mon</text><text x="179" y="159" text-anchor="middle">Tue</text><text x="222" y="159" text-anchor="middle">Wed</text><text x="265" y="159" text-anchor="middle">Thu</text><text x="308" y="159" text-anchor="middle">Fri</text></g>
+        <g fill="var(--brand)"><rect x="36" y="56" width="28" height="90" rx="3"/><rect x="79" y="54" width="28" height="92" rx="3"/><rect x="122" y="60" width="28" height="86" rx="3"/><rect x="165" y="55" width="28" height="91" rx="3"/><rect x="208" y="62" width="28" height="84" rx="3"/><rect x="251" y="54" width="28" height="92" rx="3"/><rect x="294" y="55" width="28" height="91" rx="3"/></g>
+        <g fill="var(--amber)" opacity=".8"><rect x="36" y="32" width="28" height="22" rx="3"/><rect x="79" y="29" width="28" height="23" rx="3"/><rect x="122" y="38" width="28" height="20" rx="3"/><rect x="165" y="30" width="28" height="23" rx="3"/><rect x="208" y="43" width="28" height="17" rx="3"/><rect x="251" y="29" width="28" height="23" rx="3"/><rect x="294" y="32" width="28" height="21" rx="3"/></g>
+      </svg>
+      <div class="sm sub" style="display:flex;gap:14px;margin-top:6px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--brand);margin-right:5px"></i>Night 10 h 50 m</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--amber);margin-right:5px"></i>Naps 2 h 45 m</span></div>
+    </div>
+    <div class="two" style="margin-top:10px">
+      <div class="tile"><small><i data-i="bottle" class="s"></i>Milk a day</small><b>705 ml</b><span>4 bottles · up 30 ml on last week</span></div>
+      <div class="tile"><small><i data-i="bowl" class="s"></i>Solid meals</small><b>3 a day</b><span>2 new foods this week</span></div>
+      <div class="tile"><small><i data-i="drop" class="s"></i>Diapers</small><b>6 a day</b><span>Dirty: 9 this week, all soft</span></div>
+      <div class="tile"><small><i data-i="moon" class="s"></i>Night wakes</small><b>4</b><span>this week · 7 the week before</span></div>
+    </div>
+    <div class="sec">What the week shows</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>First nap starts within 20 minutes of 9:20</b><span class="d">6 of 7 days</span></div></div>
+      <button class="row" data-go="fact-edit"><div class="g"><b>Broccoli at dinner, gas that night</b><span class="d">3 of 3 times. Not at lunch (0 of 2).</span></div><span class="tag try">Suggest</span></button>
+      <div class="row"><div class="g"><b>Soft stools every day since the formula switch</b><span class="d">25 days running. Before the switch: hard on 6 of 9 days.</span></div></div>
+      <div class="row"><div class="g"><b>Wednesday was the short-sleep day</b><span class="d">Second nap was 50 minutes, in the stroller</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="phone" id="dayplan" data-group="Iris's records" data-title="Day plan" data-note="The old sleep coach, rebuilt. It reads her age from her profile and her last two weeks from the log, so nobody types in “age in months” by hand. It's a guide; the copy says so.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Day plan</h3><span class="ib"></span></div>
+    <div class="h1">Saturday's rhythm</div>
+    <p class="sub">Two naps, about 3 to 3½ hours awake between sleeps. Based on her age and her last 14 days.</p>
+    <div class="card" style="margin-top:14px">
+      <svg viewBox="0 0 330 64" width="100%" role="img" aria-label="Today's sleep on a timeline from 6 am to 8 pm">
+        <rect x="0" y="18" width="330" height="20" rx="10" fill="var(--surface2)"/>
+        <rect x="0" y="18" width="20" height="20" rx="8" fill="var(--brand)"/>
+        <rect x="78.500" y="18" width="29.500" height="20" rx="6" fill="var(--brand)"/>
+        <rect x="184.600" y="18" width="35.400" height="20" rx="6" fill="var(--brand)"/>
+        <rect x="306.400" y="18" width="23.600" height="20" rx="6" fill="var(--brand)" opacity=".35"/>
+        <path d="M252.300 12v32" stroke="var(--clay)" stroke-width="2"/>
+        <g font-size="10" fill="var(--ink3)" font-family="Arial,sans-serif"><text x="0" y="58">6 am</text><text x="141" y="58" text-anchor="middle">noon</text><text x="330" y="58" text-anchor="end">8 pm</text><text x="252" y="9" text-anchor="middle" fill="var(--clay)">now</text></g>
+      </svg>
+    </div>
+    <div class="card flat" style="margin-top:12px">
+      <div class="tl"><time>6:50</time><i data-i="check"></i><div><b>Woke up</b><span>Usual range 6:40 to 7:05</span></div></div>
+      <div class="tl"><time>9:20</time><i data-i="check"></i><div><b>First nap · 1 h 15 m</b><span>Planned 9:20 to 10:40</span></div></div>
+      <div class="tl"><time>1:50</time><i data-i="check"></i><div><b>Second nap · 1 h 30 m</b><span>Planned 1:45 to 3:15</span></div></div>
+      <div class="tl"><time>7:00</time><i data-i="moon"></i><div><b>Bedtime window, until 7:30</b><span>She woke at 3:20, so aim to start the routine at 6:40</span></div></div>
+    </div>
+    <div class="sec">Tomorrow, if she wakes at 6:50</div>
+    <div class="card sm">First nap around 9:20. Second around 1:45. Bed between 7:00 and 7:30.</div>
+    <div class="card flat" style="margin-top:12px">
+      <div class="row"><div class="g"><b>Tell whoever is on duty</b><span class="d">20 minutes before a nap window opens</span></div><button class="sw on"></button></div>
+      <div class="row"><div class="g"><b>Follow her habits, not just her age</b><span class="d">Off: use the usual windows for a 10-month-old</span></div><button class="sw on"></button></div>
+    </div>
+    <p class="xs mut" style="margin-top:12px">A guide, not a rule. Babies vary, and you know yours.</p>
+  </div>
+</section>
+
+<section class="phone" id="health" data-group="Iris's records" data-title="Health" data-note="Medicines, vaccines and visits in one place, plus a running list of questions that fills itself from the log and prints as a one-page summary for the appointment.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Health</h3><button class="ib" data-go="log-med"><i data-i="plus"></i></button></div>
+    <div class="card" style="display:flex;gap:12px;align-items:center;margin-top:4px"><span class="ico a"><i data-i="cal"></i></span><div style="flex:1"><b>12-month visit, Tue 4 May, 10:15 am</b><span class="sm sub" style="display:block">Dr. Priya Anand · Riverside Children's Clinic</span></div></div>
+    <div class="sec">Questions for Dr. Anand</div>
+    <div class="card flat">
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Can we try wheat again?</b><span>From the care sheet · Dana</span></div></div>
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>Pulling at her left ear</b><span>Logged once, 6 Mar · Ruth</span></div></div>
+      <div class="gi"><span class="bx"><i data-i="check" class="s"></i></span><div class="g"><b>When to retest the egg allergy</b><span>Marcus</span></div></div>
+    </div>
+    <button class="btn o" style="margin-top:12px" data-go="report"><i data-i="doc" class="s"></i>Make a visit summary</button>
+    <div class="sec">Medicines</div>
+    <div class="card flat">
+      <button class="row" data-go="log-med"><span class="ico c"><i data-i="pill"></i></span><div class="g"><b>Infant acetaminophen</b><span class="d">As needed · 5 doses in the last 7 days</span></div><span class="r">today<br>1:30 pm</span></button>
+      <div class="row"><span class="ico"><i data-i="drop"></i></span><div class="g"><b>Vitamin D drops</b><span class="d">Daily · given 7 of the last 7 days</span></div><span class="r">today<br>8:15 am</span></div>
+    </div>
+    <div class="sec">Vaccines</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>12-month vaccines</b><span class="d">Due at the 4 May visit</span></div><span class="tag try">Due</span></div>
+      <div class="row"><div class="g"><b>6-month vaccines</b><span class="d">4 Nov 2026 · mild fever that evening</span></div><span class="tag ok">Done</span></div>
+      <div class="row"><div class="g"><b>4-month vaccines</b><span class="d">3 Sep 2026</span></div><span class="tag ok">Done</span></div>
+      <div class="row"><div class="g"><b>2-month vaccines</b><span class="d">6 Jul 2026</span></div><span class="tag ok">Done</span></div>
+    </div>
+    <div class="sec">Illness and temperatures</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>Teething, lower gum</b><span class="d">Since 24 Feb · highest reading 37.4 °C</span></div><span class="tag in">Ongoing</span></div>
+      <div class="row"><div class="g"><b>Cold</b><span class="d">9 to 14 Jan · highest reading 38.2 °C</span></div><span class="tag">Past</span></div>
+      <div class="row"><div class="g"><b>Hives after scrambled egg</b><span class="d">21 Jan · seen by Dr. Anand the same day</span></div><span class="tag no">Allergy</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="phone" id="report" data-group="Iris's records" data-title="Visit summary" data-note="One page for the paediatrician, made from records the family already has. Nothing in it is an interpretation; it is counts, dates and the family's own questions.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Visit summary</h3><button class="ib" data-toast="Saved as a PDF"><i data-i="share"></i></button></div>
+    <div class="chips" data-single style="margin-bottom:12px"><button class="chip">Last 2 weeks</button><button class="chip on">Since last visit</button><button class="chip">Custom</button></div>
+    <div class="paper">
+      <h6>Iris Bennett</h6>
+      <div>Born 2 May 2026 · 10 months · for Dr. P. Anand, 4 May 2027</div>
+      <h5>Allergies and foods</h5>
+      <div><b>Egg:</b> hives 21 Jan 2027. <b>Avoiding:</b> wheat since 18 Feb (gas after 3 of 4 exposures). 24 foods tolerated.</div>
+      <h5>Growth</h5>
+      <div>1 Mar: 8.9 kg · 72.5 cm · head 44.6 cm. &nbsp;4 Nov: 7.5 kg · 66.0 cm.</div>
+      <h5>Feeding, daily average over 28 days</h5>
+      <div>Formula 700 ml in 4 bottles (Kendamil Goat 2 since 9 Feb; previously Enfamil A+, hard stools on 6 of 9 days). 3 solid meals.</div>
+      <h5>Sleep, daily average over 28 days</h5>
+      <div>Night 10 h 45 m, 0.7 wakes. Two naps, 2 h 40 m.</div>
+      <h5>Stools</h5>
+      <div>1.3 a day, soft on 25 of the last 25 days.</div>
+      <h5>Medicines</h5>
+      <div>Vitamin D daily. Acetaminophen 1.7 ml (80 mg/ml): 11 doses since 24 Feb for teething.</div>
+      <h5>Our questions</h5>
+      <div>1. Can we try wheat again? &nbsp;2. Pulling at left ear (6 Mar). &nbsp;3. When to retest for egg?</div>
+    </div>
+    <div class="card flat" style="margin-top:14px">
+      <div class="row"><div class="g"><b>Include the day-by-day log</b><span class="d">Adds 4 pages</span></div><button class="sw"></button></div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn" data-toast="Summary saved as a PDF, ready to print or send">Save as PDF</button></div>
+</section>
+
+<section class="phone" id="growing" data-group="Iris's records" data-title="Growing" data-note="Measurements and milestones together: the keepsake side of the app, kept deliberately quiet. Sharing photos is its own switch.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Growing</h3><button class="ib" data-toast="Add a measurement or a milestone"><i data-i="plus"></i></button></div>
+    <div class="seg" data-tabs><button class="on">Weight</button><button>Length</button><button>Head</button></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:600 26px var(--serif)">8.9 kg</b><span class="sm sub">1 March · up 300 g in a month</span></div>
+      <svg viewBox="0 0 330 160" width="100%" style="display:block;margin-top:6px" role="img" aria-label="Weight since birth">
+        <path d="M20 115.500L68.300 85.100L116.700 63.500L165 50.500L237.500 34.600L310 21.600L310 54.800L237.500 64.900L165 76.500L116.700 88L68.300 103.900L20 128.400z" fill="var(--brand-soft)"/>
+        <path d="M20 121.200L68.300 95.200L116.700 75L165 60.600L237.500 44.700L261.700 40.400" fill="none" stroke="var(--brand)" stroke-width="2.500" stroke-linejoin="round"/>
+        <g fill="var(--brand)"><circle cx="20" cy="121.200" r="3.500"/><circle cx="68.300" cy="95.200" r="3.500"/><circle cx="116.700" cy="75" r="3.500"/><circle cx="165" cy="60.600" r="3.500"/><circle cx="237.500" cy="44.700" r="3.500"/><circle cx="261.700" cy="40.400" r="5"/></g>
+        <g font-size="10" fill="var(--ink3)" font-family="Arial,sans-serif"><text x="20" y="156" text-anchor="middle">birth</text><text x="116.700" y="156" text-anchor="middle">4 mo</text><text x="213" y="156" text-anchor="middle">8 mo</text><text x="310" y="156" text-anchor="end">12 mo</text></g>
+      </svg>
+      <p class="xs mut" style="margin-top:4px">Shaded: the typical range for girls her age. Her line is what matters to her doctor.</p>
+    </div>
+    <div class="sec">Milestones <a data-toast="Add a milestone, with a photo if you like">Add</a></div>
+    <div class="card flat">
+      <div class="row"><span class="ico b"><i data-i="star"></i></span><div class="g"><b>Pulled herself up to stand</b><span class="d">On the coffee table. Very pleased with herself.</span></div><span class="r">27 Feb<br>Marcus</span></div>
+      <div class="row"><span class="ico b"><i data-i="star"></i></span><div class="g"><b>Said “baba”</b><span class="d">To the dog next door, not to Marcus.</span></div><span class="r">14 Feb<br>Dana</span></div>
+      <div class="row"><span class="ico b"><i data-i="star"></i></span><div class="g"><b>Crawling</b><span class="d">Backwards first, for a week.</span></div><span class="r">9 Jan<br>Ruth</span></div>
+      <div class="row"><span class="ico b"><i data-i="star"></i></span><div class="g"><b>First tooth</b><span class="d">Bottom left.</span></div><span class="r">12 Dec<br>Dana</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="phone" id="emergency" data-group="Iris's records" data-title="Emergency card" data-note="What a neighbour, a paramedic or a brand-new sitter needs in ten seconds. Always available to anyone on duty, and readable offline.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Emergency card</h3><button class="ib" data-toast="Edit the emergency card"><i data-i="pencil"></i></button></div>
+    <div class="card never" style="margin-top:4px"><div class="xs" style="font-weight:700;letter-spacing:.08em;color:var(--clay)">ALLERGY</div><div style="font:600 26px var(--serif);margin:2px 0">Egg</div><p class="sm">Hives within 20 minutes, 21 January 2027. No breathing trouble that time. No auto-injector prescribed.</p></div>
+    <div class="card" style="margin-top:10px;display:flex;gap:14px;align-items:center"><span class="av i big">I</span><div><b style="font-size:17px">Iris Bennett</b><div class="sm sub">Born 2 May 2026 · 10 months</div><div class="sm sub">8.9 kg, weighed 1 March</div></div></div>
+    <div class="sec">Call</div>
+    <div class="card flat">
+      <button class="row" data-toast="Calling Dana, 519-555-0142"><span class="av d">D</span><div class="g"><b>Dana, mom</b><span class="d">519-555-0142</span></div><i data-i="phone" style="color:var(--brand)"></i></button>
+      <button class="row" data-toast="Calling Marcus, 519-555-0168"><span class="av m">M</span><div class="g"><b>Marcus, dad</b><span class="d">519-555-0168</span></div><i data-i="phone" style="color:var(--brand)"></i></button>
+      <button class="row" data-toast="Calling Riverside Children's Clinic"><span class="ico c"><i data-i="cross"></i></span><div class="g"><b>Dr. Priya Anand</b><span class="d">Riverside Children's Clinic · 519-555-0117</span></div><i data-i="phone" style="color:var(--brand)"></i></button>
+    </div>
+    <div class="sec">Medicines she takes</div>
+    <div class="card sm">Vitamin D drops daily. Infant acetaminophen as needed for teething; last dose today 1:30 pm.</div>
+    <div class="sec">Home</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>48 Alder Row, Guelph</b><span class="d">Side door. Code hidden; tap to show.</span></div><i data-i="lock" class="s mut"></i></div>
+      <div class="row"><div class="g"><b>Health card</b><span class="d">•••• ••• 482 · tap to show</span></div><i data-i="lock" class="s mut"></i></div>
+    </div>
+    <p class="xs mut" style="margin-top:10px">Home details are shown only to people with the “Home details” switch on.</p>
+    <button class="btn" style="background:var(--clay);color:#fff;margin-top:14px" data-toast="Calling 911"><i data-i="phone" class="s"></i>Call 911</button>
+  </div>
+</section>
+
+<!-- ================= ASK ================= -->
+<section class="phone" id="ask" data-group="Ask Aliyah" data-title="Ask Aliyah" data-note="The companion is Aliyah herself: no mascot, a calm voice. She answers from this family's own records and shows where each answer came from. Health questions get the family's facts and a clear line where a clinician takes over.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Ask Aliyah</h3><span class="ib"></span></div>
+    <p class="xs mut" style="text-align:center">Answers come from Team Bennett's own records.</p>
+    <div class="bub me">Can she have toast?</div>
+    <div class="bub al"><b>No.</b> Wheat is on Iris's avoid list. She was gassy and unsettled after 3 of the 4 times she had it. Dana set that on 18 February, to look at again after the 12-month visit.<br><br>Rice cakes and her oat cereal are both on the fine list.<div class="src"><span data-go="fact">Care sheet · Wheat</span></div></div>
+    <div class="bub me">When did she last poop?</div>
+    <div class="bub al">At 10:40 this morning. Soft, brown, changed by Marcus. She has gone every day for the last 25 days.<div class="src"><span data-go="history">Today's log</span><span data-go="trends">Trends</span></div></div>
+    <div class="bub me">She feels warm. Should I give her more Tylenol?</div>
+    <div class="bub al">Here is what your records say. Her last dose was at 1:30 pm, so the earliest next one is 5:30 pm. Her last temperature was 37.1 °C at 1:25 pm.<br><br>Whether she needs more, and what a temperature means for her, is a question for a nurse or doctor, not for me. Dr. Anand's clinic is on her emergency card.<div class="src"><span data-go="log-med">Take her temperature</span><span data-go="emergency">Emergency card</span></div></div>
+    <div class="chips" style="margin-top:14px"><button class="chip" data-toast="“Naps today: 9:20 to 10:35 and 1:50 to 3:20.”">How did she nap today?</button><button class="chip" data-go="product">Which formula do we buy?</button><button class="chip" data-go="handover">Write tonight's handover</button></div>
+  </div>
+  <div class="foot" style="padding-bottom:26px"><div class="fld" style="margin:0;display:flex;align-items:center;gap:10px;border-radius:26px"><div class="mut" style="flex:1">Ask about Iris</div><span class="ico" style="width:34px;height:34px;border-radius:50%"><i data-i="chev-r" class="s"></i></span></div></div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section class="phone" id="settings" data-group="Settings" data-title="Settings" data-note="Night mode for 3 am, alerts that follow her age, and the daily line as a personal choice: off, encouragement or scripture, set per person so a sitter's view never assumes it.">
+  <div class="body">
+    <div class="top"><button class="ib" data-back><i data-i="chev-l"></i></button><h3>Settings</h3><span class="ib"></span></div>
+    <div class="card" style="display:flex;gap:14px;align-items:center"><span class="av d big">D</span><div style="flex:1"><div class="h2">Dana Bennett</div><div class="sm sub">Mom · Parent · Team Bennett</div></div><i data-i="chev-r" class="s"></i></div>
+    <div class="sec">Appearance</div>
+    <div class="card">
+      <div class="chips" data-single id="looks"><button class="chip on" data-theme="day">Day</button><button class="chip" data-theme="night">Night</button><button class="chip" data-theme="day">Follow the clock</button></div>
+      <p class="sm sub" style="margin-top:8px">Night is dim and warm, with larger buttons, from 7 pm to 7 am.</p>
+    </div>
+    <div class="sec">Tell me when</div>
+    <div class="card flat">
+      <div class="row"><div class="g"><b>It's been a while since a feed</b><span class="d">After 4 hours in the daytime. Set from her age; change it any time.</span></div><button class="sw on"></button></div>
+      <div class="row"><div class="g"><b>A medicine can be given again</b></div><button class="sw on"></button></div>
+      <div class="row"><div class="g"><b>A nap window is opening</b></div><button class="sw on"></button></div>
+      <div class="row"><div class="g"><b>Someone changes the care sheet</b></div><button class="sw on"></button></div>
+      <div class="row"><div class="g"><b>Supplies are running low</b></div><button class="sw on"></button></div>
+      <div class="row"><div class="g"><b>Every entry others log</b><span class="d">Only while I'm away on a handover</span></div><button class="sw"></button></div>
+    </div>
+    <div class="sec">A line for the day</div>
+    <div class="card">
+      <div class="chips" data-single><button class="chip">Off</button><button class="chip on">Encouragement</button><button class="chip">Scripture</button></div>
+      <p class="sm sub" style="margin-top:8px">One quiet line at the bottom of Today. Only you see your choice.</p>
+    </div>
+    <div class="sec">Units</div>
+    <div class="card"><div class="chips" data-single><button class="chip on">ml · kg · °C</button><button class="chip">oz · lb · °F</button></div></div>
+    <div class="sec">Your family's records</div>
+    <div class="card flat">
+      <button class="row" data-go="family"><span class="ico"><i data-i="people"></i></span><div class="g"><b>Who can see what</b><span class="d">3 people, 1 guest link ended</span></div><i data-i="chev-r" class="s"></i></button>
+      <button class="row" data-toast="Export started. You'll get one file with everything."><span class="ico"><i data-i="doc"></i></span><div class="g"><b>Export everything</b><span class="d">Readable files, yours to keep</span></div></button>
+      <div class="row"><span class="ico"><i data-i="lock"></i></span><div class="g"><b>Works without signal</b><span class="d">Entries save on the phone and catch up later</span></div><span class="tag ok">Synced</span></div>
+      <button class="row" data-go="welcome"><span class="ico n"><i data-i="swap"></i></span><div class="g"><b>Sign out</b><span class="d">Your records stay with the team</span></div></button>
+      <button class="row" data-toast="This asks for both parents to confirm"><span class="ico c"><i data-i="x"></i></span><div class="g"><b style="color:var(--clay)">Delete Team Bennett and all its records</b></div></button>
+    </div>
+    <p class="xs mut" style="margin-top:14px;text-align:center">Aliyah is not a medical device. Your records are never sold or used for advertising.</p>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var phones=$$('.phone'), ids=phones.map(function(p){return p.id}), stack=[], cur=null;
+  var TABS=[['today','home','Today'],['care','sheet','Care sheet'],['log','plus',''],['lists','list','Lists'],['family','people','Family']];
+
+  // status bar + tab bar
+  phones.forEach(function(p){
+    var sb=document.createElement('div');sb.className='sb';
+    sb.innerHTML='<span>'+(p.dataset.time||'4:42')+'</span><span><u></u><em></em></span>';
+    if(p.classList.contains('dim'))sb.style.color='#fff';
+    p.insertBefore(sb,p.firstChild);
+    if(p.dataset.tab){
+      var t=document.createElement('nav');t.className='tabs';
+      t.innerHTML=TABS.map(function(x){
+        return x[0]==='log'?'<button class="add" data-go="log" aria-label="Add to the log"><i data-i="plus" class="l"></i></button>'
+          :'<button data-go="'+x[0]+'"'+(p.dataset.tab===x[0]?' class="on"':'')+'><i data-i="'+x[1]+'"></i>'+x[2]+'</button>';
+      }).join('');
+      p.appendChild(t);
+    }
+  });
+  // icons
+  $$('i[data-i]').forEach(function(el){
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('class','ic '+el.className);s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
+    if(el.getAttribute('style'))s.setAttribute('style',el.getAttribute('style'));
+    var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#'+el.dataset.i);s.appendChild(u);
+    el.parentNode.replaceChild(s,el);
+  });
+  // slots, map, select
+  var map=$('#map'), jump=$('#jump'), lastG='', og=null;
+  phones.forEach(function(p,i){
+    var slot=document.createElement('div');slot.className='slot';slot.id='slot-'+p.id;
+    p.parentNode.insertBefore(slot,p);
+    var cap=document.createElement('div');cap.className='cap';cap.textContent=(i+1)+'. '+p.dataset.title;
+    var wrap=document.createElement('div');wrap.appendChild(cap);wrap.appendChild(p);slot.appendChild(wrap);
+    var a=document.createElement('aside');
+    a.innerHTML='<h4>'+p.dataset.title+'</h4><p>'+p.dataset.note+'</p><small>Screen '+(i+1)+' of '+phones.length+' · '+p.dataset.group+'</small>';
+    slot.appendChild(a);
+    if(p.dataset.group!==lastG){lastG=p.dataset.group;var h=document.createElement('h5');h.textContent=lastG;map.appendChild(h);og=document.createElement('optgroup');og.label=lastG;jump.appendChild(og);}
+    var l=document.createElement('a');l.textContent=p.dataset.title;l.dataset.go=p.id;l.id='map-'+p.id;map.appendChild(l);
+    var o=document.createElement('option');o.value=p.id;o.textContent=p.dataset.title;og.appendChild(o);
+  });
+
+  function go(id,push,still){
+    if(ids.indexOf(id)<0)return;
+    if(push!==false&&cur&&cur!==id)stack.push(cur);
+    cur=id;
+    $$('.slot').forEach(function(s){s.classList.toggle('active',s.id==='slot-'+id)});
+    $$('.map a').forEach(function(a){a.classList.toggle('on',a.id==='map-'+id)});
+    jump.value=id;
+    var b=$('#'+id+' .body');if(b&&!document.body.classList.contains('gallery'))b.scrollTop=0;
+    if(document.body.classList.contains('gallery')&&!still){
+      var s=$('#slot-'+id);s.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});
+      s.classList.add('flash');setTimeout(function(){s.classList.remove('flash')},1200);
+    }
+    try{history.replaceState(null,'','#'+id)}catch(e){}
+  }
+  function toast(msg,id){
+    var p=$('#'+(id||cur));if(!p)return;
+    $$('.toast',p).forEach(function(t){t.remove()});
+    var t=document.createElement('div');t.className='toast';t.textContent=msg;
+    if(!p.dataset.tab)t.style.bottom=$('.foot',p)?'120px':'40px';
+    p.appendChild(t);setTimeout(function(){t.remove()},3000);
+  }
+  function setTheme(night){document.body.classList.toggle('night',night);$('#theme').textContent=night?'Day':'Night';$('#theme').classList.toggle('on',night);}
+  function applyPreset(k){
+    $$('#member .sw[data-in]').forEach(function(s){s.classList.toggle('on',s.dataset.in.indexOf(k)>=0)});
+  }
+  applyPreset('F');
+
+  document.addEventListener('click',function(e){
+    var t=e.target, el;
+    var phone=t.closest('.phone'), here=phone?phone.id:cur;
+    if((el=t.closest('.sw'))){el.classList.toggle('on');
+      if(el.dataset.in){$$('#presets .chip').forEach(function(c){c.classList.toggle('on',c.dataset.preset==='C')});}
+      return;}
+    if((el=t.closest('[data-step]'))){var m=$('#ml');m.textContent=Math.max(10,Math.min(300,+m.textContent+(+el.dataset.step)));return;}
+    if((el=t.closest('[data-preset]'))){
+      $$('#presets .chip').forEach(function(c){c.classList.toggle('on',c===el)});
+      if(el.dataset.preset!=='C')applyPreset(el.dataset.preset);return;}
+    if((el=t.closest('[data-tabs] button'))){
+      $$('button',el.parentNode).forEach(function(b){b.classList.toggle('on',b===el);if(b.dataset.panel)$('#'+b.dataset.panel).classList.toggle('on',b===el)});return;}
+    if((el=t.closest('[data-theme]'))){setTheme(el.dataset.theme==='night');}
+    if((el=t.closest('.chip'))&&el.tagName==='BUTTON'&&!el.dataset.go&&!el.dataset.toast){
+      var grp=el.parentNode;
+      if(grp.hasAttribute('data-single'))$$('.chip',grp).forEach(function(c){c.classList.toggle('on',c===el)});
+      else el.classList.toggle('on');
+      return;}
+    el=t.closest('[data-go],[data-back],[data-toast]');
+    if(el){
+      if(el.hasAttribute('data-back')){var prev=stack.pop()||'today';go(prev,false);}
+      else if(el.dataset.go){cur=here||cur;go(el.dataset.go);}
+      if(el.dataset.toast)toast(el.dataset.toast,el.dataset.go||here);
+      return;}
+    if((el=t.closest('.gi'))){el.classList.toggle('done');}
+  });
+
+  jump.addEventListener('change',function(){go(jump.value)});
+  $('#prev').addEventListener('click',function(){go(ids[(ids.indexOf(cur)-1+ids.length)%ids.length])});
+  $('#next').addEventListener('click',function(){go(ids[(ids.indexOf(cur)+1)%ids.length])});
+  $('#mode').addEventListener('click',function(){
+    var g=document.body.classList.toggle('gallery');this.textContent=g?'Tap through':'All screens';this.classList.toggle('on',g);
+    if(g)go(cur,false);else window.scrollTo(0,0);
+  });
+  $('#theme').addEventListener('click',function(){setTheme(!document.body.classList.contains('night'))});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')$('#next').click();if(e.key==='ArrowLeft')$('#prev').click();});
+  function fit(){var z=Math.min(1,Math.max(.6,(window.innerHeight-110)/864));document.documentElement.style.setProperty('--z',window.innerWidth>520?z:1);}
+  window.addEventListener('resize',fit);fit();
+  if(/[?&]all\b/.test(location.search))$("#mode").click();
+  if(/[?&]night(=|&|$)/.test(location.search))setTheme(true);
+  var start=location.hash.slice(1), has=ids.indexOf(start)>=0;
+  try{history.scrollRestoration='manual'}catch(e){}
+  go(has?start:'today',false,!has);
+  function topp(){if(!document.body.classList.contains('gallery')||!has)window.scrollTo(0,0)}
+  topp();window.addEventListener('load',function(){setTimeout(topp,0)});
+})();
+</script>
+</body>
+</html>

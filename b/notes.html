@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design B: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; All designs</a>
+<h1>Design B: the designer's notes</h1>
+<h1>Aliyah — design notes</h1>
+<p><code>mockup.html</code> is the whole app: 34 phone screens at 390×844, one self-contained file, no external requests.</p>
+<h2>How to look at it</h2>
+<ul>
+<li><strong>Tap through.</strong> It opens on Today. Every button, tab and row that leads somewhere works; the back arrows go back.</li>
+<li><strong>All screens.</strong> The "All screens" button lays all 34 out side by side with their names. Adding <code>?all</code> to the address opens it that way.</li>
+<li><strong>Night.</strong> The "Night" button switches every screen to the night theme. <code>?night</code> opens it that way.</li>
+<li><strong>Jumping.</strong> The dropdown and the ‹ › buttons (or the arrow keys) step through screens. On a wide screen there is a screen list on the left and a one-paragraph reason for each screen on the right.</li>
+<li><strong>On a real phone</strong> the frame disappears and the app fills the screen.</li>
+</ul>
+<p>The sample family is Team Bennett: Dana (mom), Marcus (dad), Ruth (grandma), Tobi (sitter), Iris (10 months) and her brother Theo (3). The day is Saturday 6 March 2027, 4:42 pm, and Dana is about to hand Iris to Ruth for the evening.</p>
+<h2>The idea in one sentence</h2>
+<p>A log says what happened; the <strong>care sheet</strong> says what is true now, and the app's job is to put that in front of whoever is holding the baby.</p>
+<p>the founder's own examples ("we use this brand now, the other one gives baby gas") are standing facts, not log entries. The three earlier attempts only had logs. So the care sheet is the centre, and logging, handover, lists and the assistant all read from it.</p>
+<h2>Features</h2>
+<p><strong>Care sheet</strong>
+- One page per child: allergies at the top, then food (never / avoid for now / trying / fine), bottles, sleep, soothing (works / doesn't), skin and diapers.
+- Every fact carries its reason, who wrote it and when, the log entries behind it, a date to look again, and its earlier versions.
+- A changed brand keeps the old one visible as "not this, because…".
+- The log proposes facts with plain counts ("broccoli at dinner, gas that night: 3 of 3"). A parent accepts or dismisses. Nothing changes on its own.
+- People without edit rights send the same form as a suggestion.</p>
+<p><strong>Logging</strong>
+- One centre button. "Same as last time" chips log the usual bottle, diaper or sleep in one tap.
+- Feed (bottle, breast with side timers, solids), sleep, diaper, symptom, medicine, temperature, mood, note, pumping, growth, milestone.
+- Solids only offers foods from the care sheet and leaves out anything on the avoid list.
+- Diapers record stool consistency, so constipation can be tracked.
+- Symptoms look back over the last 24 hours of food, because gas and rashes arrive hours after the meal.
+- Medicine has a double-dose guard: who gave what, when, and the earliest next dose.
+- Every entry shows who logged it.</p>
+<p><strong>Handover</strong>
+- Hand over: who, until when, a note for tonight.
+- Taking over (the carer's phone): dangers first, where things stand, tonight in order, what to do if she's upset.
+- While you were out: the evening in one screen, the carer's note, and anything she learned offered back to the care sheet.
+- "On duty" is always visible, so nobody double-feeds.</p>
+<p><strong>Family and sharing</strong>
+- The team is "Team Bennett", "The Bennetts" or just "Family".
+- Sharing is switches per person, as the founder decided. Eight "can see" switches and six "can do" switches, plus which children.
+- Parent, Family and Sitter are starting points that fill the switches in; flipping any switch turns the role to Custom.
+- Two things can't be switched off for someone caring for the child: allergies and the emergency card.
+- Guest link for sitters: opens in a browser, no app, no account, ends when the handover ends.
+- An activity list shows who read or changed what.</p>
+<p><strong>Lists</strong>
+- Groceries, pharmacy, and any other list.
+- Items for the child point at "the one we use", with the wrong brand named.
+- Supplies run low from the log (formula tin opened 1 March, four bottles a day, about 3 days left).
+- A list goes out as plain text to someone without the app, with the "not for Iris" line attached.</p>
+<p><strong>Records</strong> (behind the child's name)
+- History, trends, day plan, health, growing, emergency card.
+- Trends are counts and averages; no confidence percentages.
+- The day plan is the old sleep coach, reading age from the profile and habits from the log.
+- Health holds medicines, vaccines, illnesses, the next appointment, questions for the doctor, and a one-page visit summary.
+- Emergency card: allergy, weight, parents' numbers, doctor, home details behind a switch.</p>
+<p><strong>Ask Aliyah</strong>
+- The companion is Aliyah: a calm voice, no mascot.
+- She answers from the family's own records and shows the source of each answer.
+- On health questions she gives the family's recorded facts and says plainly where a nurse or doctor takes over.
+- She only answers from what that person's switches allow them to see.</p>
+<p><strong>Settings</strong>
+- Day, night, or follow the clock. Night is dim and warm.
+- Alerts set from the child's age (the old fixed three-hour feed alert is gone).
+- "A line for the day": off, encouragement, or scripture, chosen per person.
+- Units, export everything, delete, works without signal.</p>
+<h2>How a person moves through it</h2>
+<p>Four tabs and a centre button: <strong>Today · Care sheet · ＋ · Lists · Family</strong>.</p>
+<ul>
+<li><strong>A parent's ordinary day:</strong> Today → ＋ → one tap. The top card shows how long she's been awake or asleep.</li>
+<li><strong>Going out:</strong> Today → Hand over → pick Ruth → send. Coming home: While you were out → Take over.</li>
+<li><strong>Grandma arriving:</strong> notification → Taking over → "Got it, I'm on" → she logs with the same ＋ button.</li>
+<li><strong>A sitter:</strong> taps a link in a text → guest page → four big buttons and a phone number.</li>
+<li><strong>In the shop:</strong> Lists → tap an item → the tin, the wrong brand, and why.</li>
+<li><strong>A question:</strong> the search icon on Today or the care sheet → Ask Aliyah.</li>
+<li><strong>First run:</strong> Welcome → name the team → add the child (allergies asked here) → invite people → Today.</li>
+</ul>
+<h2>What I changed or left out, and why</h2>
+<ul>
+<li><strong>No public community.</strong> the founder's examples are all about his own family's people, so "community" here means the family team. A public forum needs moderation and child-safety work that would swamp a first release.</li>
+<li><strong>No mascot.</strong> He asked for mature. Woofie and Luna are gone; the assistant is Aliyah, and the logo is a plain mark (a circle of four arcs around a dot).</li>
+<li><strong>Faith content is a personal setting, not the app's voice.</strong> One quiet line at the bottom of Today, off / encouragement / scripture, per person. The app is going to other families, and a sitter's view shouldn't assume it. The flip cards and scripture rows are not separate screens.</li>
+<li><strong>Feeding and Meals merged.</strong> Both recorded solids in the old builds.</li>
+<li><strong>Confidence figures and "Take Action" removed.</strong> Replaced by counts and a specific action (add this fact).</li>
+<li><strong>The daily "how was yesterday?" star rating and the breathing card are out.</strong> Neither helps a second carer, and both add to a home screen that needs to stay glanceable.</li>
+<li><strong>My first-round answer said roles instead of switches.</strong> the founder chose switches, so the design has both: roles pre-fill, switches decide.</li>
+<li><strong>Predictions are worded as habits</strong> ("she's eaten between 5:20 and 5:45 all week"), not as forecasts.</li>
+<li><strong>Chat between family members is not in.</strong> Notes on handovers and entries cover it; families already have a messenger.</li>
+<li><strong>Photos are a switch and a milestone attachment only.</strong> A photo journal is a second product.</li>
+<li><strong>Pricing is not designed.</strong> No paywall screens are drawn.</li>
+<li><strong>Theo (3 years) is shown only in the child switcher.</strong> The data model must allow several children; the screens for an older child (care sheet and lists, little logging) are not drawn out.</li>
+</ul>
+<h2>What I checked, and what I didn't</h2>
+<ul>
+<li>Checked by script: all 34 screens are reachable, all 148 navigation targets resolve, no duplicate ids, no missing icons, no external URLs (the only <code>http</code> string is the SVG namespace inside the script).</li>
+<li>Checked in headless Chrome: a scripted click-through (handover flow, log sheet, feed tabs, back, role presets, list ticking, night, all-screens), plus screenshots of twelve screens across day, night and gallery.</li>
+<li>Not checked: Safari and Firefox, a real phone, and screen-reader behaviour. Roughly two thirds of the screens were verified by script only, not by eye.</li>
+<li>Sample medical details (dose, formula scoops, growth range) are illustrative family-entered data, not advice. They should be reviewed before any of it appears in store screenshots.</li>
+</ul></main>
+</body>
+</html>

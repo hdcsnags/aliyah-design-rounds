@@ -1,0 +1,3375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliyah — Family Baby & Child Care App (2027 Interactive Mockup)</title>
+<style>
+  :root {
+    --studio-bg: #EDEAE4;
+    --studio-bar: #1A2824;
+    --studio-bar-text: #F4F1EA;
+    --studio-muted: #A3B3AD;
+
+    /* Warm Daylight Theme (Phone Default) */
+    --bg: #FAF7F2;
+    --bg-subtle: #F2EDE4;
+    --surface: #FFFFFF;
+    --surface-2: #F6F3EC;
+    --border: #E6DFD3;
+    --border-strong: #D4CBBBE0;
+    --ink: #182622;
+    --ink-2: #465650;
+    --ink-3: #71807A;
+    --brand: #1F4B3F;
+    --brand-soft: #E5EFEA;
+    --brand-ink: #14362C;
+    --accent: #C46841;
+    --accent-soft: #FBECE5;
+
+    /* Semantic Care Status Colors */
+    --safe: #236B48;
+    --safe-bg: #E6F4EC;
+    --safe-border: #B8DFC9;
+    --watch: #945D14;
+    --watch-bg: #FEF4E2;
+    --watch-border: #F3D59B;
+    --avoid: #A63232;
+    --avoid-bg: #FDECEC;
+    --avoid-border: #F2BDBD;
+    --info: #28567A;
+    --info-bg: #E8F1F8;
+
+    --nav-bg: rgba(255, 255, 255, 0.94);
+    --shadow-sm: 0 1px 3px rgba(24, 38, 34, 0.05);
+    --shadow-md: 0 6px 20px rgba(24, 38, 34, 0.08);
+    --bezel: #1D2321;
+  }
+
+  [data-theme="dark"] {
+    --studio-bg: #0B0E0D;
+    --bg: #0D1210;
+    --bg-subtle: #131A17;
+    --surface: #17201D;
+    --surface-2: #1E2925;
+    --border: #283631;
+    --border-strong: #354740;
+    --ink: #F2EFE9;
+    --ink-2: #B8C4BE;
+    --ink-3: #7E8E87;
+    --brand: #52A88B;
+    --brand-soft: #1B352C;
+    --brand-ink: #9FE0C8;
+    --accent: #E0835B;
+    --accent-soft: #362119;
+
+    --safe: #6BD19E;
+    --safe-bg: #152E22;
+    --safe-border: #25523C;
+    --watch: #F2B866;
+    --watch-bg: #302412;
+    --watch-border: #59411D;
+    --avoid: #F28585;
+    --avoid-bg: #331818;
+    --avoid-border: #5E2A2A;
+    --info: #7BB8E8;
+    --info-bg: #162836;
+
+    --nav-bg: rgba(23, 32, 29, 0.95);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --bezel: #2A3330;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--studio-bg);
+    color: var(--ink);
+    min-height: 100vh;
+    transition: background 0.25s ease;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, input, textarea, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  /* Top Presentation Studio Bar (Outside Phone Viewports) */
+  .studio-topbar {
+    background: var(--studio-bar);
+    color: var(--studio-bar-text);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.09);
+  }
+
+  .studio-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .studio-brand-title {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  .studio-brand-sub {
+    font-size: 12px;
+    color: var(--studio-muted);
+  }
+
+  .studio-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .studio-seg {
+    display: inline-flex;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .studio-seg button {
+    border: none;
+    background: transparent;
+    color: #CBD6D1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .studio-seg button.active {
+    background: #F4F1EA;
+    color: #182622;
+  }
+
+  .studio-pill-btn {
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06);
+    color: #F4F1EA;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .studio-pill-btn:hover {
+    background: rgba(255,255,255,0.14);
+  }
+
+  /* Stage Layout */
+  .stage {
+    padding: 22px 16px 48px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+    max-width: 1760px;
+    margin: 0 auto;
+  }
+
+  .phone-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .frame-caption {
+    width: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 28px;
+  }
+
+  .frame-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  [data-theme="dark"] .frame-label {
+    color: #B8C4BE;
+  }
+
+  .live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #2E9E66;
+    box-shadow: 0 0 0 3px rgba(46, 158, 102, 0.2);
+  }
+
+  .mini-switcher {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .mini-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .mini-chip.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+  }
+
+  [data-theme="dark"] .mini-chip.active {
+    color: #0B1411;
+  }
+
+  /* Exact 390x844 Phone Viewport inside Protective Hardware Bezel */
+  .phone-shell {
+    padding: 11px;
+    background: var(--bezel);
+    border-radius: 48px;
+    box-shadow: 0 20px 50px rgba(15, 23, 20, 0.22), inset 0 0 0 1.5px rgba(255,255,255,0.12);
+    position: relative;
+  }
+
+  .phone-viewport {
+    width: 390px;
+    height: 844px;
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 38px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    height: 40px;
+    padding: 10px 24px 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    background: var(--bg);
+    z-index: 5;
+  }
+
+  .dynamic-pill {
+    width: 96px;
+    height: 22px;
+    background: #101514;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #9FE0C8;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* App Top Header */
+  .app-header {
+    padding: 6px 16px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+
+  .child-selector {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .avatar-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    border: 1.5px solid var(--brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--brand);
+    flex-shrink: 0;
+  }
+
+  .header-titles {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .family-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .child-main-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .handoff-pill {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(196, 104, 65, 0.3);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  /* Scrollable Screen Body */
+  .screen-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .screen-body::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .screen-body::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    height: 68px;
+    padding: 6px 8px 12px;
+    background: var(--nav-bg);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .nav-item {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    color: var(--ink-3);
+    border-radius: 12px;
+    padding: 4px 2px;
+    position: relative;
+  }
+
+  .nav-item.active {
+    color: var(--brand);
+  }
+
+  .nav-item.active .nav-icon-wrap {
+    background: var(--brand-soft);
+  }
+
+  .nav-icon-wrap {
+    width: 38px;
+    height: 26px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+  }
+
+  .nav-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-badge {
+    position: absolute;
+    top: 2px;
+    right: 12px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFF;
+    font-size: 9.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Shared UI Cards & Elements */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .card-subtle {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .hero-shift-card {
+    background: linear-gradient(145deg, #1D463B 0%, #15332B 100%);
+    color: #F7F4EE;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow-md);
+  }
+
+  [data-theme="dark"] .hero-shift-card {
+    background: linear-gradient(145deg, #1E3E34 0%, #142923 100%);
+    border: 1px solid #2D594B;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .hero-greeting {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-sub {
+    font-size: 12px;
+    color: #C4DAD2;
+    margin-top: 2px;
+  }
+
+  .wake-pill {
+    background: rgba(255,255,255,0.14);
+    color: #FFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .pinned-note-box {
+    margin-top: 9px;
+    background: rgba(255,255,255,0.1);
+    border-left: 3px solid #F0B27A;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #F6F2EA;
+  }
+
+  .dose-lock-banner {
+    background: var(--avoid-bg);
+    border: 1px solid var(--avoid-border);
+    color: var(--avoid);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .dose-lock-title {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .dose-lock-sub {
+    font-size: 11.5px;
+    opacity: 0.9;
+    margin-top: 1px;
+  }
+
+  .dose-time-badge {
+    background: var(--avoid);
+    color: #FFF;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  [data-theme="dark"] .dose-time-badge {
+    color: #1A0B0B;
+  }
+
+  /* Live Timer Banner */
+  .live-timer-card {
+    background: var(--info-bg);
+    border: 1.5px solid var(--info);
+    color: var(--info);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* 4-Tile Snapshot Grid */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .metric-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 11px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s ease;
+  }
+
+  .metric-tile:hover {
+    border-color: var(--brand);
+  }
+
+  .metric-kicker {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .metric-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-top: 3px;
+    letter-spacing: -0.02em;
+  }
+
+  .metric-foot {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+
+  /* Quick Log Buttons */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .section-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .text-link {
+    border: none;
+    background: transparent;
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .quick-actions-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+
+  .quick-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.1s ease, border-color 0.15s ease;
+  }
+
+  .quick-btn:active {
+    transform: scale(0.97);
+  }
+
+  .quick-btn-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .repeat-strip {
+    background: var(--brand-soft);
+    border: 1px solid var(--safe-border);
+    border-radius: 12px;
+    padding: 8px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--brand-ink);
+  }
+
+  .repeat-btn {
+    background: var(--brand);
+    color: #FFF;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  [data-theme="dark"] .repeat-btn {
+    color: #091511;
+  }
+
+  /* Segmented Controls & Filter Pills */
+  .seg-bar {
+    display: grid;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 3px;
+    border-radius: 12px;
+    gap: 3px;
+  }
+
+  .seg-bar.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .seg-bar.cols-2 { grid-template-columns: repeat(2, 1fr); }
+
+  .seg-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 6px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pill-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .pill-row::-webkit-scrollbar { display: none; }
+
+  .filter-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .filter-pill.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* Timeline Items */
+  .timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tl-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 11px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .tl-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .tl-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .tl-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .tl-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  .tl-note {
+    font-size: 11.5px;
+    color: var(--ink-2);
+    line-height: 1.38;
+    margin-top: 2px;
+  }
+
+  .tl-by {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-3);
+    background: var(--bg-subtle);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  /* Food & Brand Cards */
+  .brand-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 11px;
+    display: flex;
+    gap: 11px;
+    align-items: flex-start;
+  }
+
+  .brand-card.status-avoid {
+    border-color: var(--avoid-border);
+    background: var(--avoid-bg);
+  }
+
+  .brand-card.status-testing {
+    border-color: var(--watch-border);
+  }
+
+  .pkg-thumb {
+    width: 48px;
+    height: 56px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2.5px 7px;
+    border-radius: 6px;
+  }
+
+  .tag-approved { background: var(--safe-bg); color: var(--safe); border: 1px solid var(--safe-border); }
+  .tag-testing { background: var(--watch-bg); color: var(--watch); border: 1px solid var(--watch-border); }
+  .tag-avoid { background: var(--avoid); color: #FFF; }
+  [data-theme="dark"] .tag-avoid { color: #1F0909; }
+
+  .low-toggle-btn {
+    margin-top: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink-2);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .low-toggle-btn.on-list {
+    background: var(--brand-soft);
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  /* Playbook What Works / Doesn't */
+  .routine-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .works-block {
+    background: var(--safe-bg);
+    border: 1px solid var(--safe-border);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+
+  .skip-block {
+    background: var(--avoid-bg);
+    border: 1px solid var(--avoid-border);
+    border-radius: 11px;
+    padding: 9px 10px;
+  }
+
+  .block-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 5px;
+  }
+
+  .works-block .block-label { color: var(--safe); }
+  .skip-block .block-label { color: var(--avoid); }
+
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    line-height: 1.38;
+    color: var(--ink);
+  }
+
+  /* Grocery List */
+  .grocery-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 11px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .grocery-row.checked {
+    opacity: 0.58;
+  }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    background: var(--surface);
+  }
+
+  .grocery-row.checked .check-box {
+    background: var(--brand);
+    color: #FFF;
+  }
+
+  .sub-warn {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--avoid);
+    background: var(--avoid-bg);
+    border: 1px solid var(--avoid-border);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  /* Sharing Switches (Toggle Switches) */
+  .member-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .member-head {
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .switches-panel {
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+    padding: 10px 13px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .switch-label-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .switch-label-sub {
+    font-size: 10.5px;
+    color: var(--ink-3);
+  }
+
+  .toggle-switch {
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--border-strong);
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.18s ease;
+  }
+
+  .toggle-switch.on {
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+
+  .toggle-switch.locked {
+    opacity: 0.72;
+    cursor: not-allowed;
+  }
+
+  .toggle-knob {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.18s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+
+  .toggle-switch.on .toggle-knob {
+    transform: translateX(18px);
+  }
+
+  /* Aliyah Companion Chat */
+  .chat-bubble {
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 12.5px;
+    line-height: 1.44;
+    max-width: 92%;
+  }
+
+  .chat-user {
+    align-self: flex-end;
+    background: var(--brand);
+    color: #FFFFFF;
+    border-bottom-right-radius: 4px;
+  }
+
+  [data-theme="dark"] .chat-user {
+    color: #081510;
+    font-weight: 600;
+  }
+
+  .chat-aliyah {
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    border-bottom-left-radius: 4px;
+  }
+
+  .cite-chip {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  /* Primary Buttons */
+  .btn-primary {
+    width: 100%;
+    background: var(--brand);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  [data-theme="dark"] .btn-primary {
+    color: #081510;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-outline {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* In-Phone Bottom Sheet / Modal Overlay */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 20, 18, 0.52);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    animation: fadeIn 0.16s ease;
+  }
+
+  .sheet-panel {
+    background: var(--bg);
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
+    border-top: 1px solid var(--border);
+    max-height: 87%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.22);
+    animation: slideUp 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .sheet-header {
+    padding: 13px 16px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sheet-body {
+    padding: 14px 16px 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Form Controls inside Modals */
+  .field-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  .input-box {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  .choice-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .choice-chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-2);
+    border-radius: 10px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .choice-chip.selected {
+    background: var(--brand-soft);
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  /* Parent Sanctuary Breathing & Flip Cards */
+  .breath-circle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 10px;
+    background: var(--brand-soft);
+    border-radius: 16px;
+    gap: 10px;
+  }
+
+  .breath-orb {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--brand) 0%, rgba(31,75,63,0.35) 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFF;
+    font-size: 11px;
+    font-weight: 700;
+    transition: transform 0.3s ease;
+  }
+
+  .breath-orb.breathing {
+    animation: calmBreathe 8s ease-in-out infinite;
+  }
+
+  @keyframes calmBreathe {
+    0%, 100% { transform: scale(0.86); opacity: 0.82; }
+    45% { transform: scale(1.26); opacity: 1; }
+  }
+
+  .flip-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 14px;
+    cursor: pointer;
+    min-height: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.18s ease, background 0.2s ease;
+  }
+
+  .flip-card.flipped {
+    background: var(--brand-soft);
+    border-color: var(--brand);
+  }
+
+  /* Toast inside Phone */
+  .phone-toast {
+    position: absolute;
+    bottom: 78px;
+    left: 16px;
+    right: 16px;
+    background: #182622;
+    color: #F7F4EE;
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: slideUp 0.18s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  @media (max-width: 900px) {
+    .studio-topbar { padding: 8px 12px; }
+    .stage { padding: 14px 8px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="studio-topbar">
+  <div class="studio-brand">
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+      <rect width="32" height="32" rx="9" fill="#2A6353"/>
+      <path d="M16 6C19.5 11 23 14.5 23 19.2C23 23.1 19.9 26 16 26C12.1 26 9 23.1 9 19.2C9 14.5 12.5 11 16 6Z" fill="#F3E9D7"/>
+      <path d="M16 11.5C17.8 14.4 19.5 16.5 19.5 19.3C19.5 21.3 17.9 22.8 16 22.8C14.1 22.8 12.5 21.3 12.5 19.3C12.5 16.5 14.2 14.4 16 11.5Z" fill="#C46841"/>
+    </svg>
+    <div>
+      <div class="studio-brand-title">Aliyah · Total Family Care (2027 iOS &amp; Android)</div>
+      <div class="studio-brand-sub">390×844 interactive prototype · Live multi-phone sync &amp; sharing switches</div>
+    </div>
+  </div>
+
+  <div class="studio-controls">
+    <div class="studio-seg" id="layoutModeSeg">
+      <button data-mode="trio" class="active" onclick="setStudioMode('trio')">Side-by-Side Live Sync (3×)</button>
+      <button data-mode="single" onclick="setStudioMode('single')">Single Phone (390×844)</button>
+      <button data-mode="gallery" onclick="setStudioMode('gallery')">All 10 Screens Side-by-Side</button>
+    </div>
+    <button class="studio-pill-btn" onclick="toggleUnits()" id="unitBtn">Units: mL · kg</button>
+    <button class="studio-pill-btn" onclick="toggleTheme()" id="themeBtn">Theme: Warm Daylight</button>
+  </div>
+</header>
+
+<main class="stage" id="stageContainer"></main>
+
+<script>
+/* =========================================================================
+   ALIYAH — SELF-CONTAINED APP STATE & MULTI-SCREEN ENGINE
+   Zero external requests. Sample family: Team Rivera · Baby Maya (7.5 mo).
+   ========================================================================= */
+
+const state = {
+  studioMode: window.innerWidth < 920 ? 'single' : 'trio',
+  theme: 'light',
+  units: 'metric', // 'metric' | 'imperial'
+  familyNameStyle: 'team', // 'team' -> "Team Rivera", 'family' -> "Rivera Family"
+  sanctuaryMode: 'faith', // 'faith' | 'mindful' | 'off'
+  daytimeAlertsOnly: true,
+
+  // Primary Phone Navigation
+  primaryTab: 'today', // 'today' | 'playbook' | 'groceries' | 'aliyah' | 'family'
+  playbookSub: 'foods', // 'foods' | 'routines' | 'sleep'
+  foodFilter: 'all', // 'all' | 'approved' | 'testing' | 'avoid'
+  foodSearch: '',
+  timelineFilter: 'all', // 'all' | 'feed' | 'sleep' | 'diaper' | 'health'
+  aliyahSub: 'ask', // 'ask' | 'insights'
+  expandedMember: 'elena',
+
+  // Caregiver Phone (Frame 2) Active Role Lens
+  caregiverLens: 'elena', // 'elena' | 'carlos' | 'chloe'
+  caregiverTab: 'handoff', // 'handoff' | 'playbook' | 'groceries' | 'logs'
+
+  // Companion Inspector Phone (Frame 3) Active Screen
+  inspectorScreen: 'foods', // 'foods' | 'routines' | 'groceries' | 'aliyah' | 'sanctuary'
+
+  // Active Modal inside Primary or Caregiver Phone
+  modal: null, // { frame: 1|2, type: 'feed'|'sleep'|'diaper'|'meds'|'handoff'|'settings'|'sendGrocery'|'pediatrician'|'sanctuary'|'addFood'|'childProfile' }
+  toast: null, // { frame: 1|2, text: string }
+
+  // Modal Form Drafts
+  draftFeed: { method: 'bottle', ml: 150, source: 'Enfamil Gentlease (Purple Tub)', leftMin: 10, rightMin: 9, solidId: 'oatmeal', reaction: 'Happy & settled', note: '' },
+  draftDiaper: { kind: 'both', texture: 'Normal / Seedy', note: '' },
+  draftSleep: { mins: 65, quality: 'Good', note: 'Woolino sleep sack + rain sound' },
+  draftMeds: { mode: 'med', medName: 'Simethicone Gas Drops', dose: '0.3 mL', symptom: 'Evening trapped gas', note: '' },
+  draftNewFood: { name: '', brand: '', status: 'approved', note: '' },
+  breathingActive: false,
+  flippedCards: { c1: false, c2: false, c3: false },
+
+  // Live Synced Sleep Timer
+  sleepTimer: { running: false, seconds: 1420, label: 'Evening Nap / Bedtime' },
+
+  // Handoff Pass
+  handoff: {
+    title: "Parents' Night Out",
+    window: '6:00 PM – 10:30 PM',
+    pinnedNote: 'Teething bottom tooth today—extra drooly! Pre-measured 180 mL Gentlease bottle is on the counter. Start sleep sack around 6:05 PM; full 5-min upright burp before crib.'
+  },
+
+  // Medication Safety Locks
+  doseLocks: [
+    { id: 'd1', med: 'Infant Acetaminophen', dose: '2.5 mL (80 mg)', givenAt: '4:30 PM', safeAt: '8:30 PM', by: 'Hannah', locked: true, reason: 'Bottom central incisor teething discomfort' },
+    { id: 'd2', med: 'Simethicone Gas Drops', dose: '0.3 mL', givenAt: '1:15 PM', safeAt: 'Safe now', by: 'David', locked: false, reason: 'After lunch sweet potato' }
+  ],
+
+  // Family Circle & Granular Sharing Switches
+  members: {
+    hannah: {
+      id: 'hannah', name: 'Hannah Rivera', relation: 'Mom · Family Admin', initials: 'HR', preset: 'Co-Parent',
+      switches: { safetyAndFood: true, dailyLogs: true, playbook: true, groceries: true, growthMilestones: true, sanctuary: true }
+    },
+    david: {
+      id: 'david', name: 'David Rivera', relation: 'Dad · Co-Parent', initials: 'DR', preset: 'Co-Parent',
+      switches: { safetyAndFood: true, dailyLogs: true, playbook: true, groceries: true, growthMilestones: true, sanctuary: true }
+    },
+    elena: {
+      id: 'elena', name: 'Grandma Elena', relation: 'Grandmother · Tonight 6:00–10:30 PM', initials: 'GE', preset: 'Trusted Caregiver',
+      switches: { safetyAndFood: true, dailyLogs: true, playbook: true, groceries: true, growthMilestones: false, sanctuary: false }
+    },
+    carlos: {
+      id: 'carlos', name: 'Grandpa Carlos', relation: 'Grandfather · Picking up supplies', initials: 'GC', preset: 'Shopper / Helper',
+      switches: { safetyAndFood: true, dailyLogs: false, playbook: false, groceries: true, growthMilestones: false, sanctuary: false }
+    },
+    chloe: {
+      id: 'chloe', name: 'Chloe M. (Web Pass)', relation: 'Evening Sitter · Expires 10:30 PM', initials: 'CM', preset: 'Temporary Sitter',
+      switches: { safetyAndFood: true, dailyLogs: true, playbook: true, groceries: false, growthMilestones: false, sanctuary: false }
+    }
+  },
+
+  // Stateful Food & Brand Registry
+  foods: [
+    { id: 'gentlease', name: 'Enfamil NeuroPro Gentlease', category: 'Primary Formula · Purple Tub', status: 'approved', pkg: 'purpleTub', onList: true, updated: 'Nov 12', note: 'Switched from yellow tub—completely solved constipation. Warm slightly & swirl gently (do NOT shake hard; bubbles cause gas).' },
+    { id: 'wheat', name: 'SunnyGrain Wheat Baby Cereal', category: 'Grain Cereal · Yellow Box', status: 'avoid', pkg: 'wheatBox', onList: false, updated: 'Nov 18', note: 'PAUSED: Caused painful trapped evening gas & night waking 5–7 hrs after breakfast on 3 tries (Nov 12, 15, 17). Retry at 9 mos.' },
+    { id: 'yellowFormula', name: 'Standard Infant Formula (Yellow Tub)', category: 'Cow Milk Formula · Do Not Buy', status: 'avoid', pkg: 'yellowTub', onList: false, updated: 'Nov 11', note: 'DO NOT BUY: Caused hard pebble stools and straining for 4 days. Buy Purple Gentlease Tub only.' },
+    { id: 'oatmeal', name: "Earth's Best Organic Oatmeal", category: 'Morning Cereal · Red Box', status: 'approved', pkg: 'oatBox', onList: true, updated: 'Nov 19', note: 'Safe daily cereal! Mix 2 tbsp with 30 mL warm Gentlease + mashed pear. Zero belly tightness.' },
+    { id: 'peanut', name: 'Smooth Peanut Butter (Thinned)', category: 'Allergen Intro · Day 2 of 3', status: 'testing', pkg: 'peanutJar', onList: false, updated: 'Today', note: '1/4 tsp thinned in warm oatmeal or lunch purée. Watch 2 hrs for hives, rash, or vomiting. Day 1 & Day 2 completely clear.' },
+    { id: 'wipes', name: 'WaterWipes Unscented', category: 'Diapering · Blue 4-Pack', status: 'approved', pkg: 'wipesPack', onList: true, updated: 'Oct 30', note: '99.9% water, unscented. Keeps skin clear even during heavy teething drool.' },
+    { id: 'scentedWipes', name: 'Fresh Blossom Scented Wipes', category: 'Wipes · Avoid Fragrance', status: 'avoid', pkg: 'redSlash', onList: false, updated: 'Oct 28', note: 'AVOID: Triggers red diaper rash within 24 hours.' },
+    { id: 'sweetPotato', name: 'Steamed Sweet Potato & Avocado', category: 'Lunch Solids · Fresh', status: 'approved', pkg: 'avocadoBowl', onList: true, updated: 'Nov 24', note: 'Favorite midday meal. Easy to mash with fork; keeps stools soft and regular.' },
+    { id: 'peas', name: 'Organic Green Peas Purée', category: 'Vegetable · Watchlist', status: 'testing', pkg: 'peaBowl', onList: false, updated: 'Dec 2', note: 'Had mild evening gas Tuesday night; re-testing small 1 tbsp spoonful alongside lunch.' },
+    { id: 'diapers', name: 'Pampers Pure Protection · Size 3', category: 'Diapers · Cotton Leaf Box', status: 'approved', pkg: 'diaperBox', onList: true, updated: 'Nov 25', note: 'Moved up from Size 2 on Nov 25—stopped 5 AM leaks.' }
+  ],
+
+  // What Works / What Doesn't Living Playbook
+  routines: [
+    {
+      id: 'r1', title: 'Bedtime & Nap Put-Down', updated: 'Updated 2d ago by David',
+      works: [
+        'Zip into Woolino sleep sack, turn Hatch machine to Rain at 45% volume.',
+        'Hold upright on left shoulder for 2 mins until eyelids droop, lay down drowsy with warm hand on chest for 20 sec.'
+      ],
+      skip: [
+        'Bouncing on the yoga ball—overstimulates her since turning 7 months.',
+        'Laying her flat right after bottle without a full 5-min upright burp (she will wake crying with gas 25 mins in).'
+      ]
+    },
+    {
+      id: 'r2', title: 'Gas, Burping & Teething Rescues', updated: 'Updated today by Hannah',
+      works: [
+        'Clockwise "I Love You" tummy circles + slow bicycle kicks for 2 minutes on changing pad.',
+        'Chilled (not frozen) green silicone teether ring in fridge door compartment.',
+        '"Tiger in the Tree" tummy-down forearm carry walking slowly down dim hallway.'
+      ],
+      skip: [
+        'Offering pacifier when a burp is stuck—makes her arch her back and cry harder.',
+        'Frozen solid freezer rings (too cold on gums, startles her).'
+      ]
+    },
+    {
+      id: 'r3', title: 'Bottle Prep & Pumped Milk Stash', updated: 'Updated yesterday by Hannah',
+      works: [
+        "Dr. Brown's narrow bottle with Level 2 nipple—always insert the green internal vent stem.",
+        'Front fridge tray has 1 bag pumped milk (Dec 3 · 140 mL)—warm in mug of tap-hot water, never microwave.'
+      ],
+      skip: [
+        'Shaking formula powder vigorously—swirl in figure-8s instead to keep air bubbles out.'
+      ]
+    }
+  ],
+
+  // Brand-Linked Grocery & Supply List
+  groceries: [
+    { id: 'g1', name: 'Enfamil NeuroPro Gentlease (19.5 oz)', spec: 'Purple Tub · Formula Aisle', pkg: 'purpleTub', warn: 'Do NOT buy Yellow Tub (causes constipation)', urgent: true, checked: false },
+    { id: 'g2', name: 'WaterWipes Unscented (Blue 4-Pack)', spec: 'Baby Aisle · Fragrance-Free', pkg: 'wipesPack', warn: 'Unscented ONLY — scented wipes cause rash', urgent: true, checked: false },
+    { id: 'g3', name: 'Ripe Hass Avocados (2 count)', spec: 'Produce · Slightly soft for tomorrow', pkg: 'avocadoBowl', warn: '', urgent: true, checked: false },
+    { id: 'g4', name: "Earth's Best Organic Oatmeal Cereal", spec: 'Red Box · Whole Grain Oat', pkg: 'oatBox', warn: 'NO Wheat or Multi-Grain box (evening gas)', urgent: false, checked: false },
+    { id: 'g5', name: 'Pampers Pure Protection · Size 3', spec: '1 Club Box · Nursery down to 9 diapers', pkg: 'diaperBox', warn: 'Size 3 (moved up from Size 2)', urgent: false, checked: false },
+    { id: 'g6', name: 'Infant Simethicone Gas Drops', spec: 'Picked up by David · 3:10 PM', pkg: 'medDrop', warn: '', urgent: false, checked: true }
+  ],
+
+  // Today's Chronological Timeline
+  timeline: [
+    { id: 't1', time: '4:30 PM', type: 'health', title: 'Infant Acetaminophen · 2.5 mL', ml: 0, note: 'Bottom tooth cutting through, tugging left ear. Next safe dose locked until 8:30 PM.', by: 'Hannah' },
+    { id: 't2', time: '4:15 PM', type: 'feed', title: 'Bottle · Enfamil Gentlease', ml: 150, note: 'Warm bottle, finished happily. Big burp after 4 mins upright.', by: 'Hannah' },
+    { id: 't3', time: '2:50 PM', type: 'diaper', title: 'Diaper · Wet + Dirty (Normal/Seedy)', ml: 0, note: 'Soft mustard stool—zero straining or pebble texture.', by: 'David' },
+    { id: 't4', time: '1:35 – 2:45 PM', type: 'sleep', title: 'Afternoon Nap · 1h 10m (Good)', ml: 0, note: 'Woolino sack + rain noise. Woke babbling happily.', by: 'David' },
+    { id: 't5', time: '12:30 PM', type: 'feed', title: 'Solids Lunch · Sweet Potato, Avocado + Peanut', ml: 0, note: '3 tbsp mashed + 1/4 tsp thinned peanut butter (Test Day 2/3 — zero hives or fussiness).', by: 'Hannah' },
+    { id: 't6', time: '11:15 AM', type: 'feed', title: 'Bottle · Pumped Breastmilk', ml: 140, note: 'Used Dec 2 fridge bag. Took full bottle.', by: 'David' },
+    { id: 't7', time: '9:15 – 10:35 AM', type: 'sleep', title: 'Morning Nap · 1h 20m (Excellent)', ml: 0, note: 'Asleep in 3 mins after shoulder rock.', by: 'Hannah' },
+    { id: 't8', time: '8:10 AM', type: 'feed', title: "Breakfast · Earth's Best Oat Cereal + Pear", ml: 30, note: '2 tbsp oat cereal mixed with 30 mL Gentlease. Loved it, soft tummy.', by: 'Hannah' },
+    { id: 't9', time: '7:00 AM', type: 'feed', title: 'Morning Nursing · Left 11m, Right 9m', ml: 160, note: 'Woke for day at 6:45 AM rested after 11h night.', by: 'Hannah' }
+  ],
+
+  // Grounded Aliyah Companion Chat
+  chat: [
+    { sender: 'aliyah', text: "Hi Hannah. Maya's evening handoff for Grandma Elena is ready. Acetaminophen dose-lock is active until 8:30 PM, and bedtime shifted 15 minutes earlier (6:15 PM) since Nap 2 ended at 2:45 PM.", cite: 'Synced with Today & Sleep Plan' },
+    { sender: 'user', text: 'Can Grandma give Maya wheat puffs if she gets fussy before dinner?' },
+    { sender: 'aliyah', text: "No — keep wheat paused. You marked SunnyGrain Wheat Avoid on Nov 18 after evening trapped gas followed 3 of 4 wheat meals. Safe soothing options right now: chilled green silicone teether ring or 2 tbsp Earth's Best Oat Cereal.", cite: 'Food & Brand Guide · Updated Nov 18' }
+  ],
+
+  // Pediatrician Visit Questions Checklist
+  mdQuestions: [
+    { id: 'q1', text: 'When should we re-challenge wheat after her 7-month evening gas reactions?', done: false },
+    { id: 'q2', text: 'Confirm updated Acetaminophen & Ibuprofen mL dose for 8.1 kg weight.', done: true },
+    { id: 'q3', text: 'Peanut Day 3 complete—how often each week to maintain tolerance?', done: false }
+  ]
+};
+
+/* =========================================================================
+   FORMATTERS & INLINE SVG ARTWORK
+   ========================================================================= */
+
+function familyLabel() {
+  return state.familyNameStyle === 'team' ? 'Team Rivera' : 'Rivera Family';
+}
+
+function fmtVol(ml) {
+  if (!ml) return '';
+  if (state.units === 'metric') return `${ml} mL`;
+  return `${(ml / 29.5735).toFixed(1).replace(/\.0$/, '')} oz`;
+}
+
+function fmtWeight(kg) {
+  if (state.units === 'metric') return `${kg.toFixed(1)} kg`;
+  const totalOz = kg * 35.274;
+  const lb = Math.floor(totalOz / 16);
+  const oz = Math.round(totalOz % 16);
+  return `${lb} lb ${oz} oz`;
+}
+
+function fmtLen(cm) {
+  if (state.units === 'metric') return `${cm.toFixed(1)} cm`;
+  return `${(cm / 2.54).toFixed(1)} in`;
+}
+
+function totalMilkToday() {
+  return state.timeline.reduce((sum, item) => sum + (item.ml || 0), 0);
+}
+
+function pkgSvg(kind) {
+  const map = {
+    purpleTub: `<svg width="36" height="44" viewBox="0 0 36 44"><rect x="4" y="8" width="28" height="32" rx="5" fill="#5D3B8C"/><rect x="3" y="4" width="30" height="6" rx="3" fill="#3F2466"/><rect x="7" y="16" width="22" height="12" rx="3" fill="#F7F2FF"/><circle cx="18" cy="22" r="3.5" fill="#D99B26"/><path d="M25 33l3 3 5-6" stroke="#4ADE80" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+    yellowTub: `<svg width="36" height="44" viewBox="0 0 36 44"><rect x="4" y="8" width="28" height="32" rx="5" fill="#EAB308"/><rect x="3" y="4" width="30" height="6" rx="3" fill="#B45309"/><rect x="7" y="16" width="22" height="12" rx="3" fill="#FEF9C3"/><circle cx="27" cy="33" r="7" fill="#B91C1C"/><path d="M24 30l6 6M30 30l-6 6" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>`,
+    oatBox: `<svg width="36" height="44" viewBox="0 0 36 44"><rect x="5" y="4" width="26" height="36" rx="4" fill="#C25934"/><rect x="8" y="13" width="20" height="18" rx="3" fill="#FBF5EB"/><path d="M18 16v12M14 20l4-3 4 3M14 25l4-3 4 3" stroke="#8C5828" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`,
+    wheatBox: `<svg width="36" height="44" viewBox="0 0 36 44"><rect x="5" y="4" width="26" height="36" rx="4" fill="#D99B26"/><rect x="8" y="12" width="20" height="18" rx="3" fill="#FFFBEB"/><path d="M18 15v12M15 19l3 2 3-2" stroke="#92400E" stroke-width="1.8" fill="none"/><circle cx="27" cy="33" r="7" fill="#B91C1C"/><path d="M24.5 30.5v5M29.5 30.5v5" stroke="#FFF" stroke-width="2" stroke-linecap="round"/></svg>`,
+    wipesPack: `<svg width="36" height="44" viewBox="0 0 36 44"><rect x="3" y="11" width="30" height="24" rx="6" fill="#2B6CB0"/><rect x="10" y="16" width="16" height="9" rx="4.5" fill="#EBF8FF"/><path d="M18 18c1.5 2 2.2 3 2.2 4a2.2 2.2 0 11-4.4 0c0-1 .7-2 2.2-4z" fill="#2B6CB0"/></svg>`,
+    diaperBox: `<svg width="36" height="44" viewBox="0 0 36 44"><rect x="4" y="7" width="28" height="31" rx="5" fill="#2C7A7B"/><rect x="8" y="13" width="20" height="16" rx="3" fill="#E6FFFA"/><text x="18" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#234E52">3</text></svg>`,
+    peanutJar: `<svg width="36" height="44" viewBox="0 0 36 44"><rect x="7" y="10" width="22" height="28" rx="6" fill="#C07A3E"/><rect x="9" y="5" width="18" height="6" rx="2.5" fill="#7C2D12"/><rect x="9" y="17" width="18" height="12" rx="2" fill="#FEF3C7"/></svg>`,
+    avocadoBowl: `<svg width="36" height="44" viewBox="0 0 36 44"><ellipse cx="18" cy="24" rx="12" ry="14" fill="#3F6212"/><ellipse cx="18" cy="24" rx="8.5" ry="10.5" fill="#BEF264"/><circle cx="18" cy="26" r="4.5" fill="#78350F"/></svg>`,
+    peaBowl: `<svg width="36" height="44" viewBox="0 0 36 44"><path d="M6 22a12 12 0 0024 0H6z" fill="#2F855A"/><circle cx="13" cy="19" r="3.5" fill="#68D391"/><circle cx="19" cy="18" r="3.5" fill="#48BB78"/><circle cx="24" cy="20" r="3" fill="#68D391"/></svg>`,
+    redSlash: `<svg width="36" height="44" viewBox="0 0 36 44"><circle cx="18" cy="22" r="12" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2.5"/><path d="M10 14l16 16" stroke="#B91C1C" stroke-width="2.5"/></svg>`,
+    medDrop: `<svg width="36" height="44" viewBox="0 0 36 44"><rect x="11" y="14" width="14" height="24" rx="4" fill="#2B6CB0"/><rect x="14" y="7" width="8" height="7" rx="2" fill="#90CDF4"/><path d="M18 21v8M14 25h8" stroke="#FFF" stroke-width="2.2" stroke-linecap="round"/></svg>`
+  };
+  return map[kind] || map.oatBox;
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+
+/* =========================================================================
+   LIVE SLEEP TIMER INTERVAL
+   ========================================================================= */
+
+setInterval(() => {
+  if (state.sleepTimer.running) {
+    state.sleepTimer.seconds += 1;
+    document.querySelectorAll('.js-live-timer-readout').forEach(el => {
+      el.textContent = formatDurationSec(state.sleepTimer.seconds);
+    });
+  }
+}, 1000);
+
+function formatDurationSec(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}m ${s < 10 ? '0' : ''}${s}s`;
+}
+
+/* =========================================================================
+   SCREEN RENDERERS (PURE FUNCTIONS RETURNING HTML FOR 390x844 VIEWPORTS)
+   ========================================================================= */
+
+function renderStatusBar(syncLabel) {
+  return `
+    <div class="status-bar">
+      <span>5:50</span>
+      <div class="dynamic-pill">
+        <span style="width:6px;height:6px;border-radius:50%;background:#4ADE80;display:inline-block;"></span>
+        <span>${escapeHtml(syncLabel)}</span>
+      </div>
+      <div class="status-icons">
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="7" width="2.5" height="4" rx="0.8"/><rect x="3.8" y="5" width="2.5" height="6" rx="0.8"/><rect x="7.6" y="2.5" width="2.5" height="8.5" rx="0.8"/><rect x="11.4" y="0" width="2.5" height="11" rx="0.8"/></svg>
+        <svg width="21" height="11" viewBox="0 0 21 11" fill="none"><rect x="0.6" y="0.6" width="17" height="9.8" rx="2.4" stroke="currentColor" stroke-width="1.2"/><rect x="2.2" y="2.2" width="12.5" height="6.6" rx="1.2" fill="currentColor"/><rect x="18.6" y="3.4" width="1.6" height="4.2" rx="0.8" fill="currentColor"/></svg>
+      </div>
+    </div>
+  `;
+}
+
+function renderParentHeader(interactive = true) {
+  return `
+    <div class="app-header">
+      <button class="child-selector" ${interactive ? `onclick="openModal(1,'childProfile')"` : ''}>
+        <div class="avatar-badge">MR</div>
+        <div class="header-titles">
+          <div class="family-kicker">
+            <span>${escapeHtml(familyLabel())}</span>
+            <span>·</span>
+            <span style="color:var(--safe);">Synced</span>
+          </div>
+          <div class="child-main-title">Maya · 7m 2w</div>
+        </div>
+      </button>
+      <div class="header-actions">
+        <button class="handoff-pill" ${interactive ? `onclick="openModal(1,'handoff')"` : ''}>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          Handoff
+        </button>
+        <button class="icon-btn" title="Preferences" ${interactive ? `onclick="openModal(1,'settings')"` : ''}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderBottomNav(activeTab, interactive = true) {
+  const openGroceryCount = state.groceries.filter(g => !g.checked).length;
+  const tabs = [
+    { id: 'today', label: 'Today', icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>` },
+    { id: 'playbook', label: 'Playbook', icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M9 8h6M9 12h4"/></svg>` },
+    { id: 'groceries', label: 'Groceries', badge: openGroceryCount, icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg>` },
+    { id: 'aliyah', label: 'Aliyah', icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3c3.5 4.8 6.5 8 6.5 12.2a6.5 6.5 0 11-13 0C5.5 11 8.5 7.8 12 3z"/><circle cx="12" cy="15" r="2.2"/></svg>` },
+    { id: 'family', label: 'Family', icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>` }
+  ];
+  return `
+    <nav class="bottom-nav">
+      ${tabs.map(t => `
+        <button class="nav-item ${activeTab === t.id ? 'active' : ''}" ${interactive ? `onclick="setPrimaryTab('${t.id}')"` : ''}>
+          ${t.badge ? `<span class="nav-badge">${t.badge}</span>` : ''}
+          <div class="nav-icon-wrap">${t.icon}</div>
+          <span class="nav-label">${t.label}</span>
+        </button>
+      `).join('')}
+    </nav>
+  `;
+}
+
+/* --- TAB 1: TODAY SCREEN --- */
+function renderTodayBody(interactive = true) {
+  const activeLock = state.doseLocks.find(d => d.locked);
+  const filteredTl = state.timeline.filter(item => state.timelineFilter === 'all' || item.type === state.timelineFilter);
+  const milkTotal = totalMilkToday();
+
+  return `
+    <div class="hero-shift-card">
+      <div class="hero-top">
+        <div>
+          <div class="hero-greeting">Good evening, ${escapeHtml(familyLabel())}</div>
+          <div class="hero-sub">Grandma Elena on shift · ${escapeHtml(state.handoff.window)}</div>
+        </div>
+        <span class="wake-pill">Bedtime ~6:15 PM</span>
+      </div>
+      <div class="pinned-note-box">
+        <strong>Pinned for tonight:</strong> ${escapeHtml(state.handoff.pinnedNote)}
+      </div>
+    </div>
+
+    ${state.sleepTimer.running ? `
+      <div class="live-timer-card">
+        <div>
+          <div style="font-size:12px;font-weight:800;">LIVE SYNCED SLEEP · ALL PHONES</div>
+          <div style="font-size:11.5px;">Maya sleeping · <span class="js-live-timer-readout" style="font-weight:800;">${formatDurationSec(state.sleepTimer.seconds)}</span></div>
+        </div>
+        <button class="repeat-btn" style="background:var(--info);" ${interactive ? `onclick="finishLiveSleep()"` : ''}>Wake &amp; Save</button>
+      </div>
+    ` : ''}
+
+    ${activeLock ? `
+      <div class="dose-lock-banner">
+        <div>
+          <div class="dose-lock-title">Safety Lock · ${escapeHtml(activeLock.med)}</div>
+          <div class="dose-lock-sub">${escapeHtml(activeLock.dose)} given ${escapeHtml(activeLock.givenAt)} by ${escapeHtml(activeLock.by)}</div>
+        </div>
+        <span class="dose-time-badge">Safe ${escapeHtml(activeLock.safeAt)}</span>
+      </div>
+    ` : ''}
+
+    <div class="metrics-grid">
+      <button class="metric-tile" ${interactive ? `onclick="openModal(1,'feed')"` : ''}>
+        <div class="metric-kicker"><span>MILK &amp; SOLIDS</span><span>4 feeds</span></div>
+        <div class="metric-val">${fmtVol(milkTotal)}</div>
+        <div class="metric-foot">Last 4:15 PM · +2 solid meals</div>
+      </button>
+      <button class="metric-tile" ${interactive ? `onclick="setPrimaryTab('playbook','sleep')"` : ''}>
+        <div class="metric-kicker"><span>DAY SLEEP</span><span>2 naps</span></div>
+        <div class="metric-val">2h 30m</div>
+        <div class="metric-foot">Woke 2:45 PM · Awake 3h 05m</div>
+      </button>
+      <button class="metric-tile" ${interactive ? `onclick="openModal(1,'diaper')"` : ''}>
+        <div class="metric-kicker"><span>DIAPERS</span><span>Today</span></div>
+        <div class="metric-val">4 wet · 1 dirty</div>
+        <div class="metric-foot">2:50 PM soft/normal · No constipation</div>
+      </button>
+      <button class="metric-tile" ${interactive ? `onclick="setPrimaryTab('playbook','foods')"` : ''}>
+        <div class="metric-kicker"><span>FOOD RULES</span><span style="color:var(--avoid);">3 avoid</span></div>
+        <div class="metric-val" style="font-size:14.5px;">Wheat Paused</div>
+        <div class="metric-foot">Peanut intro Day 2/3 clear</div>
+      </button>
+    </div>
+
+    <div class="section-head">
+      <span class="section-title">Quick Log</span>
+      <span style="font-size:11px;color:var(--ink-3);">Syncs to Care Circle immediately</span>
+    </div>
+
+    <div class="quick-actions-row">
+      <button class="quick-btn" ${interactive ? `onclick="openModal(1,'feed')"` : ''}>
+        <div class="quick-btn-circle" style="background:var(--brand-soft);color:var(--brand);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 2h6v4l2 3v11a2 2 0 01-2 2H9a2 2 0 01-2-2V9l2-3V2z"/><path d="M7 13h10"/></svg>
+        </div>
+        <span>+ Feed</span>
+      </button>
+      <button class="quick-btn" ${interactive ? `onclick="openModal(1,'sleep')"` : ''}>
+        <div class="quick-btn-circle" style="background:var(--info-bg);color:var(--info);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </div>
+        <span>+ Sleep</span>
+      </button>
+      <button class="quick-btn" ${interactive ? `onclick="openModal(1,'diaper')"` : ''}>
+        <div class="quick-btn-circle" style="background:var(--watch-bg);color:var(--watch);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16v5a8 8 0 01-16 0V7z"/><path d="M4 10h4M16 10h4"/></svg>
+        </div>
+        <span>+ Diaper</span>
+      </button>
+      <button class="quick-btn" ${interactive ? `onclick="openModal(1,'meds')"` : ''}>
+        <div class="quick-btn-circle" style="background:var(--avoid-bg);color:var(--avoid);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M2 12h20"/></svg>
+        </div>
+        <span>+ Med/Gas</span>
+      </button>
+    </div>
+
+    <div class="repeat-strip">
+      <span><strong>1-Tap Repeat:</strong> ${fmtVol(150)} Enfamil Gentlease</span>
+      <button class="repeat-btn" ${interactive ? `onclick="quickRepeatBottle(1, 'Hannah')"` : ''}>Log Now</button>
+    </div>
+
+    <div class="section-head" style="margin-top:2px;">
+      <span class="section-title">Today's Care Log</span>
+    </div>
+
+    <div class="pill-row">
+      ${[
+        ['all', 'All (9)'],
+        ['feed', 'Feeds & Solids'],
+        ['sleep', 'Sleep'],
+        ['diaper', 'Diapers'],
+        ['health', 'Meds & Symptoms']
+      ].map(([k, label]) => `
+        <button class="filter-pill ${state.timelineFilter === k ? 'active' : ''}" ${interactive ? `onclick="setTimelineFilter('${k}')"` : ''}>${label}</button>
+      `).join('')}
+    </div>
+
+    <div class="timeline-list">
+      ${filteredTl.map(item => renderTimelineItem(item)).join('')}
+    </div>
+
+    ${state.sanctuaryMode !== 'off' ? `
+      <div class="card" style="background:var(--brand-soft);border-color:var(--safe-border);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--brand);letter-spacing:0.04em;">
+            ${state.sanctuaryMode === 'faith' ? 'Parent Sanctuary · Blessing & Rest' : 'Parent Sanctuary · Quiet Pause'}
+          </div>
+          <div style="font-size:12px;color:var(--ink);margin-top:2px;line-height:1.35;">
+            ${state.sanctuaryMode === 'faith'
+              ? '“Grace meets you in the middle of a long week. Enjoy tonight out—Maya is in loving hands.”'
+              : '“You have prepared every detail thoughtfully. Step out tonight and rest easy.”'}
+          </div>
+        </div>
+        <button class="repeat-btn" ${interactive ? `onclick="openModal(1,'sanctuary')"` : ''}>Open</button>
+      </div>
+    ` : ''}
+  `;
+}
+
+function renderTimelineItem(item) {
+  const styles = {
+    feed: { bg: 'var(--brand-soft)', color: 'var(--brand)', sym: 'F' },
+    sleep: { bg: 'var(--info-bg)', color: 'var(--info)', sym: 'S' },
+    diaper: { bg: 'var(--watch-bg)', color: 'var(--watch)', sym: 'D' },
+    health: { bg: 'var(--avoid-bg)', color: 'var(--avoid)', sym: '+' }
+  };
+  const st = styles[item.type] || styles.feed;
+  const volTag = item.ml ? ` · ${fmtVol(item.ml)}` : '';
+  return `
+    <div class="tl-item">
+      <div class="tl-dot" style="background:${st.bg};color:${st.color};">${st.sym}</div>
+      <div class="tl-content">
+        <div class="tl-top">
+          <span class="tl-title">${escapeHtml(item.title)}${escapeHtml(volTag)}</span>
+          <span class="tl-time">${escapeHtml(item.time)}</span>
+        </div>
+        <div class="tl-note">${escapeHtml(item.note)}</div>
+        <span class="tl-by">Logged by ${escapeHtml(item.by)}</span>
+      </div>
+    </div>
+  `;
+}
+
+/* --- TAB 2: PLAYBOOK (FOODS & BRANDS / WHAT WORKS / SLEEP PLAN) --- */
+function renderPlaybookBody(forcedSub = null, interactive = true) {
+  const sub = forcedSub || state.playbookSub;
+  return `
+    <div class="seg-bar cols-3">
+      <button class="seg-btn ${sub === 'foods' ? 'active' : ''}" ${interactive ? `onclick="setPlaybookSub('foods')"` : ''}>Food &amp; Brands</button>
+      <button class="seg-btn ${sub === 'routines' ? 'active' : ''}" ${interactive ? `onclick="setPlaybookSub('routines')"` : ''}>What Works</button>
+      <button class="seg-btn ${sub === 'sleep' ? 'active' : ''}" ${interactive ? `onclick="setPlaybookSub('sleep')"` : ''}>Sleep Plan</button>
+    </div>
+    ${sub === 'foods' ? renderFoodsSub(interactive) : sub === 'routines' ? renderRoutinesSub(interactive) : renderSleepPlanSub(interactive)}
+  `;
+}
+
+function renderFoodsSub(interactive = true) {
+  const counts = {
+    all: state.foods.length,
+    approved: state.foods.filter(f => f.status === 'approved').length,
+    testing: state.foods.filter(f => f.status === 'testing').length,
+    avoid: state.foods.filter(f => f.status === 'avoid').length
+  };
+
+  const list = state.foods.filter(f => {
+    if (state.foodFilter !== 'all' && f.status !== state.foodFilter) return false;
+    if (state.foodSearch && !(`${f.name} ${f.category} ${f.note}`).toLowerCase().includes(state.foodSearch.toLowerCase())) return false;
+    return true;
+  });
+
+  return `
+    <div class="card-subtle" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div>
+        <div style="font-size:12.5px;font-weight:700;">No-Guesswork Brand &amp; Reaction Guide</div>
+        <div style="font-size:11px;color:var(--ink-2);">Exact tubs, boxes &amp; why we switched—shared with caregivers</div>
+      </div>
+      <button class="repeat-btn" ${interactive ? `onclick="openModal(1,'addFood')"` : ''}>+ Add</button>
+    </div>
+
+    <div class="pill-row">
+      <button class="filter-pill ${state.foodFilter === 'all' ? 'active' : ''}" ${interactive ? `onclick="setFoodFilter('all')"` : ''}>All (${counts.all})</button>
+      <button class="filter-pill ${state.foodFilter === 'avoid' ? 'active' : ''}" ${interactive ? `onclick="setFoodFilter('avoid')"` : ''}>Avoid / Gas (${counts.avoid})</button>
+      <button class="filter-pill ${state.foodFilter === 'approved' ? 'active' : ''}" ${interactive ? `onclick="setFoodFilter('approved')"` : ''}>Approved (${counts.approved})</button>
+      <button class="filter-pill ${state.foodFilter === 'testing' ? 'active' : ''}" ${interactive ? `onclick="setFoodFilter('testing')"` : ''}>Testing (${counts.testing})</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      ${list.map(f => `
+        <div class="brand-card status-${f.status}">
+          <div class="pkg-thumb">${pkgSvg(f.pkg)}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <span class="status-tag tag-${f.status}">
+                ${f.status === 'approved' ? 'Use This Brand' : f.status === 'testing' ? 'Watchlist · Day 2/3' : 'Avoid / Paused'}
+              </span>
+              <span style="font-size:10.5px;color:var(--ink-3);font-weight:600;">${escapeHtml(f.updated)}</span>
+            </div>
+            <div style="font-size:13px;font-weight:800;margin-top:4px;color:var(--ink);">${escapeHtml(f.name)}</div>
+            <div style="font-size:11px;font-weight:600;color:var(--ink-3);">${escapeHtml(f.category)}</div>
+            <div style="font-size:11.5px;line-height:1.38;color:var(--ink-2);margin-top:4px;">${escapeHtml(f.note)}</div>
+            ${f.status === 'approved' ? `
+              <button class="low-toggle-btn ${f.onList ? 'on-list' : ''}" ${interactive ? `onclick="toggleFoodGrocery('${f.id}')"` : ''}>
+                ${f.onList ? '✓ On Grocery List (Tap to remove)' : '+ Running Low → Add to Groceries'}
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderRoutinesSub(interactive = true) {
+  return `
+    <div class="card-subtle">
+      <div style="font-size:12.5px;font-weight:700;">Living Playbook · Maya at 7.5 Months</div>
+      <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">Freshness-stamped routines so Grandma, Dad, or a sitter never relies on outdated 3-month habits.</div>
+    </div>
+    ${state.routines.map(r => `
+      <div class="routine-card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+          <span style="font-size:13.5px;font-weight:800;">${escapeHtml(r.title)}</span>
+          <span style="font-size:10.5px;color:var(--ink-3);font-weight:600;">${escapeHtml(r.updated)}</span>
+        </div>
+        <div class="works-block">
+          <div class="block-label">✓ What Works Right Now</div>
+          <ul class="bullet-list">
+            ${r.works.map(w => `<li>• ${escapeHtml(w)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="skip-block">
+          <div class="block-label">✕ Skip / Doesn't Work</div>
+          <ul class="bullet-list">
+            ${r.skip.map(s => `<li>• ${escapeHtml(s)}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+function renderSleepPlanSub(interactive = true) {
+  return `
+    <div class="hero-shift-card">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#9FE0C8;">Connected Sleep Coach · Auto-Adjusted</div>
+      <div style="font-size:16px;font-weight:800;margin-top:3px;">Ideal Bedtime Tonight: 6:15 – 6:30 PM</div>
+      <div style="font-size:12px;color:#D3E5DEC8;margin-top:4px;line-height:1.4;">
+        Calculated automatically from Maya's age (7m 2w), 6:45 AM wake-up, and Nap 2 ending at 2:45 PM (shifted 15 min earlier than 6:45 PM norm).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-bottom:10px;">Today's Wake Windows (2.5h / 3h / 3.5h)</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+        <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--bg-subtle);border-radius:10px;">
+          <span><strong>6:45 AM</strong> · Morning Wake</span>
+          <span style="color:var(--safe);font-weight:700;">Logged</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--info-bg);color:var(--info);border-radius:10px;">
+          <span><strong>9:15 – 10:35 AM</strong> · Nap 1 (1h 20m)</span>
+          <span style="font-weight:700;">Excellent</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 10px;background:var(--info-bg);color:var(--info);border-radius:10px;">
+          <span><strong>1:35 – 2:45 PM</strong> · Nap 2 (1h 10m)</span>
+          <span style="font-weight:700;">Good</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:9px 10px;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(196,104,65,0.35);border-radius:10px;">
+          <span><strong>5:55 PM</strong> · Start Pajamas &amp; ${fmtVol(180)} Bottle</span>
+          <span style="font-weight:800;">Up Next</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:9px 10px;background:var(--brand-soft);color:var(--brand);border-radius:10px;">
+          <span><strong>6:15 PM</strong> · In Crib Drowsy (3h 30m window)</span>
+          <span style="font-weight:800;">Target</span>
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:12px;" ${interactive ? `onclick="toggleLiveSleepTimer()"` : ''}>
+        ${state.sleepTimer.running ? 'Stop Live Sleep Timer' : 'Start Live Bedtime Timer (Syncs All Phones)'}
+      </button>
+    </div>
+  `;
+}
+
+/* --- TAB 3: BRAND-LINKED GROCERIES & QUICK SEND --- */
+function renderGroceriesBody(interactive = true) {
+  const urgent = state.groceries.filter(g => g.urgent && !g.checked);
+  const regular = state.groceries.filter(g => !g.urgent && !g.checked);
+  const done = state.groceries.filter(g => g.checked);
+
+  return `
+    <div class="card" style="background:var(--brand-soft);border-color:var(--safe-border);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <div style="font-size:13.5px;font-weight:800;color:var(--brand-ink);">Brand-Safe Family Supply List</div>
+        <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">Carries exact package art &amp; red substitution warnings</div>
+      </div>
+      <button class="btn-accent" style="white-space:nowrap;padding:9px 12px;" ${interactive ? `onclick="openModal(1,'sendGrocery')"` : ''}>
+        Send List
+      </button>
+    </div>
+
+    ${urgent.length ? `
+      <div class="section-head">
+        <span class="section-title">Needed Tonight · Grandpa Carlos</span>
+        <span style="font-size:11px;font-weight:700;color:var(--accent);">${urgent.length} items</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${urgent.map(g => renderGroceryItem(g, interactive)).join('')}
+      </div>
+    ` : ''}
+
+    <div class="section-head" style="margin-top:2px;">
+      <span class="section-title">Nursery Restock This Week</span>
+      <span style="font-size:11px;color:var(--ink-3);">${regular.length} items</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${regular.map(g => renderGroceryItem(g, interactive)).join('')}
+    </div>
+
+    ${done.length ? `
+      <div class="section-head" style="margin-top:2px;">
+        <span class="section-title" style="color:var(--ink-3);">Picked Up Today</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${done.map(g => renderGroceryItem(g, interactive)).join('')}
+      </div>
+    ` : ''}
+  `;
+}
+
+function renderGroceryItem(g, interactive = true) {
+  return `
+    <div class="grocery-row ${g.checked ? 'checked' : ''}" ${interactive ? `onclick="toggleGroceryCheck('${g.id}', 'Hannah')"` : ''}>
+      <div class="check-box">${g.checked ? '✓' : ''}</div>
+      <div class="pkg-thumb" style="width:40px;height:46px;">${pkgSvg(g.pkg)}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:12.5px;font-weight:700;${g.checked ? 'text-decoration:line-through;' : ''}">${escapeHtml(g.name)}</div>
+        <div style="font-size:11px;color:var(--ink-3);">${escapeHtml(g.spec)}</div>
+        ${g.warn ? `<span class="sub-warn">⚠ ${escapeHtml(g.warn)}</span>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+/* --- TAB 4: ALIYAH COMPANION & INSIGHTS / PEDIATRICIAN --- */
+function renderAliyahBody(forcedSub = null, interactive = true) {
+  const sub = forcedSub || state.aliyahSub;
+  return `
+    <div class="seg-bar cols-2">
+      <button class="seg-btn ${sub === 'ask' ? 'active' : ''}" ${interactive ? `onclick="setAliyahSub('ask')"` : ''}>Ask Aliyah Companion</button>
+      <button class="seg-btn ${sub === 'insights' ? 'active' : ''}" ${interactive ? `onclick="setAliyahSub('insights')"` : ''}>Insights &amp; MD Visit</button>
+    </div>
+    ${sub === 'ask' ? renderAskAliyahSub(interactive) : renderInsightsSub(interactive)}
+  `;
+}
+
+function renderAskAliyahSub(interactive = true) {
+  const prompts = [
+    'Which formula tub do we buy & how do we mix it?',
+    'When is her next safe Acetaminophen dose?',
+    'Why did we pause wheat cereal?',
+    'Summarize Maya’s week for Grandma'
+  ];
+  return `
+    <div class="card-subtle" style="display:flex;align-items:center;gap:10px;">
+      <div style="width:36px;height:36px;border-radius:11px;background:var(--brand);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 5C19.8 10.2 23.5 14 23.5 19C23.5 23.1 20.1 26.5 16 26.5C11.9 26.5 8.5 23.1 8.5 19C8.5 14 12.2 10.2 16 5Z" fill="#F3E9D7"/><circle cx="16" cy="19" r="3.5" fill="#C46841"/></svg>
+      </div>
+      <div>
+        <div style="font-size:12.5px;font-weight:800;">Aliyah · Family Care Companion</div>
+        <div style="font-size:11px;color:var(--ink-2);">Answers strictly from Maya's Playbook &amp; verified logs—never guesses medical rules.</div>
+      </div>
+    </div>
+
+    <div class="pill-row">
+      ${prompts.map((p, idx) => `
+        <button class="filter-pill" ${interactive ? `onclick="askPresetPrompt(${idx})"` : ''}>${escapeHtml(p)}</button>
+      `).join('')}
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      ${state.chat.map(msg => `
+        <div class="chat-bubble ${msg.sender === 'user' ? 'chat-user' : 'chat-aliyah'}">
+          <div>${escapeHtml(msg.text)}</div>
+          ${msg.cite ? `<span class="cite-chip">Source: ${escapeHtml(msg.cite)}</span>` : ''}
+        </div>
+      `).join('')}
+    </div>
+
+    ${interactive ? `
+      <form onsubmit="submitCustomChat(event)" style="display:flex;gap:6px;margin-top:auto;padding-top:4px;">
+        <input id="aliyahInput" class="input-box" placeholder="Ask about Maya's food, meds, or routines..." />
+        <button type="submit" class="repeat-btn" style="padding:0 14px;">Ask</button>
+      </form>
+    ` : ''}
+  `;
+}
+
+function renderInsightsSub(interactive = true) {
+  return `
+    <div class="card" style="border-color:var(--safe-border);background:var(--safe-bg);">
+      <div style="font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--safe);letter-spacing:0.04em;">Symptom Pattern · Verified</div>
+      <div style="font-size:13px;font-weight:800;color:var(--ink);margin-top:3px;">Zero evening gas in 16 days since pausing Wheat</div>
+      <div style="font-size:11.5px;color:var(--ink-2);margin-top:3px;line-height:1.4;">
+        Between Nov 12–18, trapped gas was logged within 6 hours after <strong>3 of 4 wheat meals</strong>. Since switching to Earth's Best Oat Cereal + Purple Gentlease, night wakings dropped from 3×/night to 1 brief feed.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head" style="margin-bottom:8px;">
+        <span class="section-title">7-Day Milk Intake &amp; Sleep Consistency</span>
+        <span style="font-size:11px;color:var(--brand);font-weight:700;">Avg ${fmtVol(760)}/day</span>
+      </div>
+      <svg width="100%" height="108" viewBox="0 0 320 108">
+        <line x1="10" y1="86" x2="310" y2="86" stroke="#D5CEC2" stroke-width="1"/>
+        ${[
+          ['Sat', 72, 22], ['Sun', 76, 30], ['Mon', 74, 26], ['Tue', 79, 20], ['Wed', 77, 25], ['Thu', 80, 18], ['Fri', 62, 34]
+        ].map(([d, h, y], i) => {
+          const x = 22 + i * 42;
+          return `
+            <rect x="${x}" y="${y}" width="18" height="${86 - y}" rx="5" fill="${i === 6 ? '#C46841' : '#1F4B3F'}" opacity="${i === 6 ? '0.9' : '0.85'}"/>
+            <text x="${x + 9}" y="101" text-anchor="middle" font-size="10" fill="#71807A" font-weight="600">${d}</text>
+          `;
+        }).join('')}
+      </svg>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:4px;">
+        <span>Avg Day Naps: 2h 35m</span>
+        <span>Avg Night Sleep: 10h 50m</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Growth &amp; Milestones (WHO Curve)</div>
+          <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">${fmtWeight(8.1)} (64th %ile) · ${fmtLen(69.2)} (68th %ile)</div>
+        </div>
+        <span class="status-tag tag-approved">Steady</span>
+      </div>
+      <div style="margin-top:8px;padding:8px 10px;background:var(--bg-subtle);border-radius:10px;font-size:11.5px;">
+        <strong>Latest Milestone (Dec 1):</strong> Sits unassisted for 10+ minutes &amp; passes wooden ring hand-to-hand.
+      </div>
+    </div>
+
+    <button class="btn-primary" ${interactive ? `onclick="openModal(1,'pediatrician')"` : ''}>
+      Open 1-Page Pediatrician Visit Summary
+    </button>
+  `;
+}
+
+/* --- TAB 5: FAMILY CIRCLE & SHARING SWITCHES --- */
+function renderFamilyBody(interactive = true) {
+  const memberOrder = ['elena', 'carlos', 'chloe', 'david'];
+  const switchDefs = [
+    { key: 'safetyAndFood', title: 'Allergies, Meds Lock & Food Brands', sub: 'Locked ON during active care so wheat/formula rules stay visible', lockWhenCare: true },
+    { key: 'dailyLogs', title: 'Feed, Sleep & Diaper Logs', sub: 'View today’s timeline & add quick-log entries' },
+    { key: 'playbook', title: 'What Works / Doesn’t Playbook', sub: 'Bedtime, soothing & bottle prep routines' },
+    { key: 'groceries', title: 'Brand-Safe Grocery & Supply List', sub: 'Check off items & receive quick supply cards' },
+    { key: 'growthMilestones', title: 'Growth Charts & Milestone Photos', sub: 'Weight percentiles & developmental keepsakes' },
+    { key: 'sanctuary', title: 'Parent Sanctuary & Reflections', sub: 'Private parent mood notes, blessings & scripture' }
+  ];
+
+  return `
+    <div class="hero-shift-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:15px;font-weight:800;">${escapeHtml(familyLabel())} · Care Circle</div>
+          <div style="font-size:11.5px;color:#C8DDD6;margin-top:2px;">Control exactly what each family member or sitter sees</div>
+        </div>
+        <button class="wake-pill" style="border:none;cursor:pointer;" ${interactive ? `onclick="openModal(1,'handoff')"` : ''}>QR Pass</button>
+      </div>
+    </div>
+
+    <div class="card-subtle" style="font-size:11.5px;color:var(--ink-2);line-height:1.4;">
+      <strong>Live Demo Tip:</strong> Toggle Grandma Elena’s or Grandpa Carlos’s <strong>Sharing Switches</strong> below and watch the Caregiver Phone update immediately.
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      ${memberOrder.map(id => {
+        const m = state.members[id];
+        const open = state.expandedMember === id;
+        const activeCount = Object.values(m.switches).filter(Boolean).length;
+        return `
+          <div class="member-card">
+            <div class="member-head" ${interactive ? `onclick="toggleExpandMember('${id}')"` : ''}>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="avatar-badge" style="width:34px;height:34px;font-size:12px;">${escapeHtml(m.initials)}</div>
+                <div>
+                  <div style="font-size:13px;font-weight:800;">${escapeHtml(m.name)}</div>
+                  <div style="font-size:11px;color:var(--ink-3);">${escapeHtml(m.relation)}</div>
+                </div>
+              </div>
+              <span style="font-size:11px;font-weight:700;color:var(--brand);">${activeCount}/6 shared ${open ? '▴' : '▾'}</span>
+            </div>
+            ${open ? `
+              <div class="switches-panel">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:4px;border-bottom:1px dashed var(--border);">
+                  <span style="font-size:11px;font-weight:700;color:var(--ink-2);">Role Preset: ${escapeHtml(m.preset)}</span>
+                  <button class="text-link" style="font-size:11px;" ${interactive ? `onclick="previewMemberOnFrame2('${id}')"` : ''}>Preview Phone →</button>
+                </div>
+                ${switchDefs.map(sd => {
+                  const isOn = m.switches[sd.key];
+                  const isLocked = sd.lockWhenCare && (m.switches.dailyLogs || m.switches.playbook);
+                  return `
+                    <div class="switch-row">
+                      <div style="flex:1;">
+                        <div class="switch-label-title">${escapeHtml(sd.title)} ${isLocked ? '<span style="font-size:10px;color:var(--safe);">(Safety Lock)</span>' : ''}</div>
+                        <div class="switch-label-sub">${escapeHtml(sd.sub)}</div>
+                      </div>
+                      <button class="toggle-switch ${isOn ? 'on' : ''} ${isLocked ? 'locked' : ''}"
+                        ${interactive ? `onclick="toggleMemberSwitch('${id}','${sd.key}', ${isLocked})"` : ''}>
+                        <span class="toggle-knob"></span>
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+/* =========================================================================
+   FRAME 2: CAREGIVER / SHOPPER / WEB SITTER LIVE-SYNCED VIEW (390x844)
+   Dynamically honors Sharing Switches!
+   ========================================================================= */
+
+function renderCaregiverPhone(interactive = true) {
+  const member = state.members[state.caregiverLens];
+  const sw = member.switches;
+  const activeLock = state.doseLocks.find(d => d.locked);
+  const avoidFoods = state.foods.filter(f => f.status === 'avoid');
+  const approvedFoods = state.foods.filter(f => f.status === 'approved');
+
+  // Determine allowed caregiver tabs based on sharing switches
+  const allowedTabs = [];
+  allowedTabs.push({ id: 'handoff', label: state.caregiverLens === 'carlos' ? 'Brand Guide' : 'Shift Brief' });
+  if (sw.playbook) allowedTabs.push({ id: 'playbook', label: 'What Works' });
+  if (sw.groceries) allowedTabs.push({ id: 'groceries', label: `Groceries (${state.groceries.filter(g => !g.checked).length})` });
+  if (sw.dailyLogs) allowedTabs.push({ id: 'logs', label: 'Today Log' });
+
+  const currentTab = allowedTabs.some(t => t.id === state.caregiverTab) ? state.caregiverTab : allowedTabs[0].id;
+
+  return `
+    ${renderStatusBar(state.caregiverLens === 'chloe' ? 'Web Pass · 4h left' : `${member.name.split(' ')[0]}'s View`)}
+    <div class="app-header" style="background:var(--surface);">
+      <div class="child-selector" style="cursor:default;">
+        <div class="avatar-badge" style="background:var(--accent-soft);border-color:var(--accent);color:var(--accent);">${escapeHtml(member.initials)}</div>
+        <div class="header-titles">
+          <div class="family-kicker" style="color:var(--accent);">
+            <span>Viewing as ${escapeHtml(member.name)}</span>
+          </div>
+          <div class="child-main-title">Maya · ${escapeHtml(familyLabel())}</div>
+        </div>
+      </div>
+      <span class="status-tag tag-approved">${Object.values(sw).filter(Boolean).length}/6 Shared</span>
+    </div>
+
+    ${allowedTabs.length > 1 ? `
+      <div style="padding:8px 16px 0;background:var(--bg);">
+        <div class="seg-bar" style="grid-template-columns:repeat(${allowedTabs.length}, 1fr);">
+          ${allowedTabs.map(t => `
+            <button class="seg-btn ${currentTab === t.id ? 'active' : ''}" ${interactive ? `onclick="setCaregiverTab('${t.id}')"` : ''}>${escapeHtml(t.label)}</button>
+          `).join('')}
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="screen-body">
+      ${currentTab === 'handoff' ? `
+        ${state.caregiverLens === 'carlos' && !sw.dailyLogs ? `
+          <div class="hero-shift-card">
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#9FE0C8;">Helper &amp; Shopper View</div>
+            <div style="font-size:15.5px;font-weight:800;margin-top:3px;">Maya’s Approved Brands &amp; Tonight’s Run</div>
+            <div style="font-size:12px;color:#D6E6DF;margin-top:4px;">Hannah shared Maya's exact formula, cereal &amp; wipe packages so you never have to guess in the aisle.</div>
+          </div>
+        ` : `
+          <div class="hero-shift-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;font-weight:800;text-transform:uppercase;color:#F0B27A;">Active Shift · ${escapeHtml(state.handoff.window)}</span>
+              <span class="wake-pill">Bedtime ~6:15 PM</span>
+            </div>
+            <div style="font-size:15.5px;font-weight:800;margin-top:5px;">Maya is awake &amp; teething</div>
+            <div class="pinned-note-box">${escapeHtml(state.handoff.pinnedNote)}</div>
+          </div>
+        `}
+
+        ${state.sleepTimer.running && sw.dailyLogs ? `
+          <div class="live-timer-card">
+            <div>
+              <div style="font-size:11.5px;font-weight:800;">MAYA IS ASLEEP (SYNCED)</div>
+              <div style="font-size:12px;font-weight:700;" class="js-live-timer-readout">${formatDurationSec(state.sleepTimer.seconds)}</div>
+            </div>
+            <button class="repeat-btn" style="background:var(--info);" ${interactive ? `onclick="finishLiveSleep('${member.name.split(' ')[0]}')"` : ''}>Log Wake-Up</button>
+          </div>
+        ` : ''}
+
+        ${sw.safetyAndFood && activeLock && sw.dailyLogs ? `
+          <div class="dose-lock-banner">
+            <div>
+              <div class="dose-lock-title">DO NOT REPEAT BEFORE ${escapeHtml(activeLock.safeAt)}</div>
+              <div class="dose-lock-sub">${escapeHtml(activeLock.med)} (${escapeHtml(activeLock.dose)}) given at ${escapeHtml(activeLock.givenAt)}</div>
+            </div>
+            <span class="dose-time-badge">Locked</span>
+          </div>
+        ` : ''}
+
+        ${sw.dailyLogs ? `
+          <div class="card">
+            <div class="section-title" style="margin-bottom:8px;">1-Tap Caregiver Quick Log</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;">
+              <button class="btn-outline" style="padding:10px 6px;" ${interactive ? `onclick="caregiverQuickLog('bottle')"` : ''}>+ ${fmtVol(180)} Bottle</button>
+              <button class="btn-outline" style="padding:10px 6px;" ${interactive ? `onclick="caregiverQuickLog('diaper')"` : ''}>+ Wet Diaper</button>
+              <button class="btn-outline" style="padding:10px 6px;" ${interactive ? `onclick="toggleLiveSleepTimer()"` : ''}>${state.sleepTimer.running ? 'Stop Sleep' : '+ Start Sleep'}</button>
+            </div>
+          </div>
+        ` : ''}
+
+        ${sw.safetyAndFood ? `
+          <div class="section-head">
+            <span class="section-title" style="color:var(--avoid);">Important: Do Not Give / Do Not Buy</span>
+          </div>
+          ${avoidFoods.slice(0, 2).map(f => `
+            <div class="brand-card status-avoid">
+              <div class="pkg-thumb">${pkgSvg(f.pkg)}</div>
+              <div style="flex:1;">
+                <span class="status-tag tag-avoid">Avoid</span>
+                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">${escapeHtml(f.name)}</div>
+                <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">${escapeHtml(f.note)}</div>
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="section-head">
+            <span class="section-title" style="color:var(--safe);">Approved Brands We Use Now</span>
+          </div>
+          ${approvedFoods.slice(0, 2).map(f => `
+            <div class="brand-card">
+              <div class="pkg-thumb">${pkgSvg(f.pkg)}</div>
+              <div style="flex:1;">
+                <span class="status-tag tag-approved">Approved</span>
+                <div style="font-size:12.5px;font-weight:800;margin-top:3px;">${escapeHtml(f.name)}</div>
+                <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px;">${escapeHtml(f.note)}</div>
+              </div>
+            </div>
+          `).join('')}
+        ` : ''}
+
+        ${sw.groceries && state.caregiverLens === 'carlos' ? `
+          <div class="section-head">
+            <span class="section-title">Tap to Check Off Tonight's Pickup</span>
+          </div>
+          ${state.groceries.filter(g => g.urgent).map(g => `
+            <div class="grocery-row ${g.checked ? 'checked' : ''}" ${interactive ? `onclick="toggleGroceryCheck('${g.id}', 'Grandpa Carlos')"` : ''}>
+              <div class="check-box">${g.checked ? '✓' : ''}</div>
+              <div style="flex:1;">
+                <div style="font-size:12.5px;font-weight:700;">${escapeHtml(g.name)}</div>
+                ${g.warn ? `<span class="sub-warn">⚠ ${escapeHtml(g.warn)}</span>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        ` : ''}
+
+        ${sw.growthMilestones ? `
+          <div class="card">
+            <div class="section-title">Shared Growth &amp; Milestones</div>
+            <div style="font-size:11.5px;color:var(--ink-2);margin-top:4px;">${fmtWeight(8.1)} · Sitting unassisted &amp; passing rings hand-to-hand!</div>
+          </div>
+        ` : ''}
+
+        <div class="card-subtle" style="font-size:11px;color:var(--ink-3);">
+          <strong>Pediatrician Emergency:</strong> Bayside Pediatrics · (555) 234-8890 · No known drug allergies.
+          ${!sw.sanctuary ? '<br><em>Private parent reflections &amp; sanctuary cards are hidden for this role.</em>' : ''}
+        </div>
+      ` : currentTab === 'playbook' ? renderRoutinesSub(false)
+        : currentTab === 'groceries' ? `
+          <div class="card-subtle" style="font-size:12px;">
+            Checking off any item below updates Hannah &amp; David's phones live.
+          </div>
+          ${state.groceries.map(g => `
+            <div class="grocery-row ${g.checked ? 'checked' : ''}" ${interactive ? `onclick="toggleGroceryCheck('${g.id}', '${member.name.split(' ')[0]}')"` : ''}>
+              <div class="check-box">${g.checked ? '✓' : ''}</div>
+              <div class="pkg-thumb" style="width:38px;height:44px;">${pkgSvg(g.pkg)}</div>
+              <div style="flex:1;">
+                <div style="font-size:12.5px;font-weight:700;${g.checked ? 'text-decoration:line-through;' : ''}">${escapeHtml(g.name)}</div>
+                ${g.warn ? `<span class="sub-warn">⚠ ${escapeHtml(g.warn)}</span>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        ` : `
+          <div class="section-title">Today's Shared Care Timeline</div>
+          <div class="timeline-list">
+            ${state.timeline.slice(0, 6).map(item => renderTimelineItem(item)).join('')}
+          </div>
+        `}
+    </div>
+  `;
+}
+
+/* =========================================================================
+   MODALS / IN-PHONE BOTTOM SHEETS (ALL INSIDE 390x844 VIEWPORT)
+   ========================================================================= */
+
+function renderModalOverlay() {
+  if (!state.modal || state.modal.frame !== 1) return '';
+  const type = state.modal.type;
+
+  let title = '';
+  let content = '';
+
+  if (type === 'feed') {
+    title = 'Log Feeding or Solid Meal';
+    const d = state.draftFeed;
+    const chosenSolid = state.foods.find(f => f.id === d.solidId) || state.foods[3];
+    content = `
+      <div class="seg-bar cols-3">
+        ${[['bottle','Bottle'],['breast','Nursing'],['solids','Solids']].map(([m, lbl]) => `
+          <button class="seg-btn ${d.method === m ? 'active' : ''}" onclick="updateDraft('draftFeed','method','${m}')">${lbl}</button>
+        `).join('')}
+      </div>
+
+      ${d.method === 'bottle' ? `
+        <div>
+          <span class="field-label">Amount (${state.units === 'metric' ? 'mL' : 'oz'})</span>
+          <div class="choice-grid">
+            ${[120, 150, 180, 210].map(v => `
+              <button class="choice-chip ${d.ml === v ? 'selected' : ''}" onclick="updateDraft('draftFeed','ml',${v})">${fmtVol(v)}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Milk / Formula Source</span>
+          <div class="choice-grid">
+            ${['Enfamil Gentlease (Purple Tub)', 'Pumped Breastmilk (Dec 3 Bag · 140 mL)'].map(src => `
+              <button class="choice-chip ${d.source === src ? 'selected' : ''}" onclick="updateDraft('draftFeed','source','${src.replace(/'/g, "\\'")}')">${escapeHtml(src)}</button>
+            `).join('')}
+          </div>
+        </div>
+      ` : d.method === 'breast' ? `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <span class="field-label">Left Side (mins)</span>
+            <input type="number" class="input-box" value="${d.leftMin}" onchange="updateDraft('draftFeed','leftMin',Number(this.value))" />
+          </div>
+          <div>
+            <span class="field-label">Right Side (mins)</span>
+            <input type="number" class="input-box" value="${d.rightMin}" onchange="updateDraft('draftFeed','rightMin',Number(this.value))" />
+          </div>
+        </div>
+      ` : `
+        <div>
+          <span class="field-label">Pick from Maya's Food &amp; Brand Guide</span>
+          <div class="choice-grid">
+            ${['oatmeal', 'sweetPotato', 'peanut', 'wheat'].map(fid => {
+              const f = state.foods.find(x => x.id === fid);
+              return `<button class="choice-chip ${d.solidId === fid ? 'selected' : ''}" onclick="updateDraft('draftFeed','solidId','${fid}')">${escapeHtml(f.name)}</button>`;
+            }).join('')}
+          </div>
+        </div>
+        ${chosenSolid.status === 'avoid' ? `
+          <div class="dose-lock-banner">
+            <div>
+              <div class="dose-lock-title">⚠ Care Playbook Warning: Paused Food</div>
+              <div class="dose-lock-sub">${escapeHtml(chosenSolid.note)}</div>
+            </div>
+          </div>
+        ` : ''}
+      `}
+
+      <div>
+        <span class="field-label">Caregiver Note (Optional)</span>
+        <input class="input-box" placeholder="Burped well, relaxed tummy..." value="${escapeHtml(d.note)}" oninput="state.draftFeed.note=this.value" />
+      </div>
+      <button class="btn-primary" onclick="saveFeedEntry()">Save to Shared Timeline</button>
+    `;
+  } else if (type === 'diaper') {
+    title = 'Log Diaper & Stool Check';
+    const d = state.draftDiaper;
+    content = `
+      <div>
+        <span class="field-label">Diaper Type</span>
+        <div class="choice-grid">
+          ${[['wet','Wet Only'],['dirty','Dirty (Stool)'],['both','Both (Wet + Dirty)']].map(([k, lbl]) => `
+            <button class="choice-chip ${d.kind === k ? 'selected' : ''}" onclick="updateDraft('draftDiaper','kind','${k}')">${lbl}</button>
+          `).join('')}
+        </div>
+      </div>
+      ${d.kind !== 'wet' ? `
+        <div>
+          <span class="field-label">Stool Texture (Tracks Formula / Food Tolerance)</span>
+          <div class="choice-grid">
+            ${['Normal / Seedy', 'Soft / Pasty', 'Hard / Pebbles (Constipation)', 'Loose / Watery', 'Mucousy'].map(tx => `
+              <button class="choice-chip ${d.texture === tx ? 'selected' : ''}" onclick="updateDraft('draftDiaper','texture','${tx}')">${tx}</button>
+            `).join('')}
+          </div>
+        </div>
+      ` : ''}
+      <div>
+        <span class="field-label">Notes</span>
+        <input class="input-box" placeholder="No redness, applied barrier cream..." value="${escapeHtml(d.note)}" oninput="state.draftDiaper.note=this.value" />
+      </div>
+      <button class="btn-primary" onclick="saveDiaperEntry()">Save Diaper Log</button>
+    `;
+  } else if (type === 'sleep') {
+    title = 'Sleep & Synced Nap Timer';
+    const d = state.draftSleep;
+    content = `
+      <div class="card-subtle" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-size:12.5px;font-weight:800;">Live Multi-Phone Sleep Timer</div>
+          <div style="font-size:11px;color:var(--ink-2);">Shows live sleeping banner on Grandma &amp; Dad's phones</div>
+        </div>
+        <button class="repeat-btn" onclick="toggleLiveSleepTimer();closeModal();">${state.sleepTimer.running ? 'Stop Timer' : 'Start Live'}</button>
+      </div>
+      <div>
+        <span class="field-label">Or Log Completed Sleep Duration</span>
+        <div class="choice-grid">
+          ${[35, 50, 65, 90].map(m => `
+            <button class="choice-chip ${d.mins === m ? 'selected' : ''}" onclick="updateDraft('draftSleep','mins',${m})">${m} mins</button>
+          `).join('')}
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Rest Quality</span>
+        <div class="choice-grid">
+          ${['Excellent', 'Good', 'Fair (Woke early)', 'Restless / Gassy'].map(q => `
+            <button class="choice-chip ${d.quality === q ? 'selected' : ''}" onclick="updateDraft('draftSleep','quality','${q}')">${q}</button>
+          `).join('')}
+        </div>
+      </div>
+      <button class="btn-primary" onclick="saveSleepEntry()">Save Completed Nap</button>
+    `;
+  } else if (type === 'meds') {
+    title = 'Medication Safety Lock & Symptoms';
+    const d = state.draftMeds;
+    content = `
+      <div class="seg-bar cols-2">
+        <button class="seg-btn ${d.mode === 'med' ? 'active' : ''}" onclick="updateDraft('draftMeds','mode','med')">Medication / Drops</button>
+        <button class="seg-btn ${d.mode === 'symptom' ? 'active' : ''}" onclick="updateDraft('draftMeds','mode','symptom')">Delayed Symptom</button>
+      </div>
+      ${d.mode === 'med' ? `
+        <div class="dose-lock-banner">
+          <div>
+            <div class="dose-lock-title">Acetaminophen Locked Until 8:30 PM</div>
+            <div class="dose-lock-sub">Given at 4:30 PM (2.5 mL) by Hannah</div>
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Safe to Log Now</span>
+          <div class="choice-grid">
+            ${[['Simethicone Gas Drops','0.3 mL'],['Vitamin D3 Drops','1 drop (400 IU)'],['Saline Nose Mist','2 sprays']].map(([n, ds]) => `
+              <button class="choice-chip ${d.medName === n ? 'selected' : ''}" onclick="state.draftMeds.medName='${n}';state.draftMeds.dose='${ds}';renderAll();">${n} (${ds})</button>
+            `).join('')}
+          </div>
+        </div>
+        <button class="btn-primary" onclick="saveMedOrSymptom()">Log Dose &amp; Notify Circle</button>
+      ` : `
+        <div>
+          <span class="field-label">What symptom appeared?</span>
+          <div class="choice-grid">
+            ${['Evening trapped gas', 'Hard stool / straining', 'Mild chin rash', 'Reflux / spit-up'].map(sym => `
+              <button class="choice-chip ${d.symptom === sym ? 'selected' : ''}" onclick="updateDraft('draftMeds','symptom','${sym}')">${sym}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="card-subtle" style="font-size:11.5px;color:var(--ink-2);">
+          <strong>Foods in prior 12h:</strong> Sweet Potato, Avocado, Smooth Peanut (Day 2), Oat Cereal, Enfamil Gentlease.
+        </div>
+        <button class="btn-primary" onclick="saveMedOrSymptom()">Log Symptom for Pattern Check</button>
+      `}
+    `;
+  } else if (type === 'handoff') {
+    title = 'Live Handoff Pass & Sitter QR';
+    content = `
+      <div class="hero-shift-card" style="text-align:center;">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#F0B27A;">Zero-Install Browser Pass · Active</div>
+        <div style="font-size:15px;font-weight:800;margin-top:3px;">${escapeHtml(state.handoff.title)} (${escapeHtml(state.handoff.window)})</div>
+        <div style="margin:12px auto;width:104px;height:104px;background:#FFF;border-radius:14px;padding:10px;display:flex;align-items:center;justify-content:center;">
+          <svg width="84" height="84" viewBox="0 0 84 84" fill="#182622">
+            <rect x="4" y="4" width="24" height="24" rx="3" fill="none" stroke="#182622" stroke-width="5"/><rect x="11" y="11" width="10" height="10"/>
+            <rect x="56" y="4" width="24" height="24" rx="3" fill="none" stroke="#182622" stroke-width="5"/><rect x="63" y="11" width="10" height="10"/>
+            <rect x="4" y="56" width="24" height="24" rx="3" fill="none" stroke="#182622" stroke-width="5"/><rect x="11" y="63" width="10" height="10"/>
+            <rect x="36" y="8" width="8" height="8"/><rect x="36" y="24" width="12" height="8"/><rect x="8" y="36" width="16" height="8"/>
+            <rect x="32" y="38" width="18" height="18" rx="3"/><rect x="58" y="38" width="8" height="14"/><rect x="70" y="44" width="10" height="8"/>
+            <rect x="38" y="62" width="10" height="16"/><rect x="54" y="60" width="24" height="8"/><rect x="62" y="72" width="16" height="8"/>
+          </svg>
+        </div>
+        <div style="font-size:11.5px;color:#D5E6DF;">aliyah.care/pass/maya-tonight · Auto-expires 10:30 PM</div>
+      </div>
+      <div>
+        <span class="field-label">Update Pinned Shift Note</span>
+        <textarea class="input-box" rows="3" oninput="state.handoff.pinnedNote=this.value">${escapeHtml(state.handoff.pinnedNote)}</textarea>
+      </div>
+      <button class="btn-primary" onclick="saveHandoffNote()">Update Live Handoff Briefing</button>
+    `;
+  } else if (type === 'sendGrocery') {
+    title = 'Send Brand-Safe Grocery Card';
+    const openItems = state.groceries.filter(g => !g.checked);
+    content = `
+      <div style="font-size:12px;color:var(--ink-2);">Sends a clean checklist with package visuals &amp; substitution warnings via text or Care Circle alert:</div>
+      <div class="card" style="background:var(--surface-2);">
+        <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">🛒 ${escapeHtml(familyLabel())} · Baby Supply Run (${openItems.length} items)</div>
+        ${openItems.map(g => `
+          <div style="font-size:11.5px;padding:5px 0;border-bottom:1px solid var(--border);">
+            <strong>• ${escapeHtml(g.name)}</strong>
+            ${g.warn ? `<div style="color:var(--avoid);font-weight:700;font-size:10.5px;">  ↳ ⚠ ${escapeHtml(g.warn)}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-primary" onclick="sendGroceryCard('Grandpa Carlos')">Send to Grandpa Carlos</button>
+        <button class="btn-outline" onclick="sendGroceryCard('David (SMS Link)')">Text to David</button>
+      </div>
+    `;
+  } else if (type === 'pediatrician') {
+    title = '9-Month Well-Visit Summary';
+    content = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:14px;font-weight:800;">Maya Rivera · DOB Apr 19, 2026</div>
+            <div style="font-size:11.5px;color:var(--ink-3);">30-Day Care &amp; Nutrition Snapshot</div>
+          </div>
+          <span class="status-tag tag-approved">Ready</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:11.5px;">
+          <div class="card-subtle"><strong>Weight / Height</strong><br>${fmtWeight(8.1)} (64%) · ${fmtLen(69.2)}</div>
+          <div class="card-subtle"><strong>Avg Intake</strong><br>${fmtVol(760)}/day + 2 solid meals</div>
+          <div class="card-subtle"><strong>Sleep Avg</strong><br>13h 25m total (2 naps)</div>
+          <div class="card-subtle"><strong>Stool / GI</strong><br>1–2 soft/day on Gentlease</div>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--avoid);background:var(--avoid-bg);padding:8px;border-radius:9px;">
+          <strong>Flagged Food Sensitivity:</strong> Wheat cereal triggered delayed evening gas (5–7h post-meal) on 3 occasions in Nov; asymptomatic on Oat cereal.
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Questions for Dr. Patel (Tap to check off in exam room)</span>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          ${state.mdQuestions.map(q => `
+            <div class="grocery-row ${q.done ? 'checked' : ''}" onclick="toggleMdQuestion('${q.id}')">
+              <div class="check-box">${q.done ? '✓' : ''}</div>
+              <div style="font-size:12px;font-weight:600;">${escapeHtml(q.text)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  } else if (type === 'sanctuary') {
+    title = 'Parent Sanctuary · Calm & Faith';
+    const cards = state.sanctuaryMode === 'faith' ? [
+      { id: 'c1', front: 'For Maya: “You are deeply loved, knit together with purpose and joy.”', back: '“For you created my inmost being; you knit me together in my mother’s womb.” — Psalm 139:13' },
+      { id: 'c2', front: 'For Tired Nights: “You do not have to hold watch in anxious strength.”', back: '“In peace I will lie down and sleep, for you alone, Lord, make me dwell in safety.” — Psalm 4:8' },
+      { id: 'c3', front: 'For Today: “Gentle patience in small moments builds a peaceful home.”', back: '“He tends his flock like a shepherd: He gathers the lambs in his arms and carries them close to his heart.” — Isaiah 40:11' }
+    ] : [
+      { id: 'c1', front: '“You don’t have to get every wake window perfect to be a wonderful parent.”', back: 'Release perfection tonight. Connection matters more than schedules.' },
+      { id: 'c2', front: '“Asking family for a night off is healthy care for Maya, too.”', back: 'Rested parents return with steadier hands and warmer patience.' }
+    ];
+    content = `
+      <div class="breath-circle-wrap">
+        <div class="breath-orb ${state.breathingActive ? 'breathing' : ''}" onclick="toggleBreathing()">
+          ${state.breathingActive ? 'Inhale · Exhale' : 'Tap to Breathe'}
+        </div>
+        <div style="font-size:11.5px;color:var(--brand-ink);font-weight:600;">4-second slow inhale · 4-second gentle exhale</div>
+      </div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--ink-2);">Tap any card to flip</div>
+      ${cards.map(c => {
+        const isFlipped = state.flippedCards[c.id];
+        return `
+          <div class="flip-card ${isFlipped ? 'flipped' : ''}" onclick="flipSanctuaryCard('${c.id}')">
+            <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--brand);">${isFlipped ? (state.sanctuaryMode === 'faith' ? 'Scripture' : 'Reflection') : 'Affirmation · Tap to Flip'}</div>
+            <div style="font-size:13px;font-weight:600;line-height:1.42;margin:6px 0;">${escapeHtml(isFlipped ? c.back : c.front)}</div>
+          </div>
+        `;
+      }).join('')}
+    `;
+  } else if (type === 'settings') {
+    title = 'Family & App Preferences';
+    content = `
+      <div>
+        <span class="field-label">Family Greeting Name</span>
+        <div class="seg-bar cols-2">
+          <button class="seg-btn ${state.familyNameStyle === 'team' ? 'active' : ''}" onclick="state.familyNameStyle='team';renderAll();">Team Rivera</button>
+          <button class="seg-btn ${state.familyNameStyle === 'family' ? 'active' : ''}" onclick="state.familyNameStyle='family';renderAll();">Rivera Family</button>
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Measurement Units</span>
+        <div class="seg-bar cols-2">
+          <button class="seg-btn ${state.units === 'metric' ? 'active' : ''}" onclick="state.units='metric';renderAll();">Metric (mL · kg · cm)</button>
+          <button class="seg-btn ${state.units === 'imperial' ? 'active' : ''}" onclick="state.units='imperial';renderAll();">US (oz · lb · in)</button>
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Appearance</span>
+        <div class="seg-bar cols-2">
+          <button class="seg-btn ${state.theme === 'light' ? 'active' : ''}" onclick="setTheme('light')">Warm Daylight</button>
+          <button class="seg-btn ${state.theme === 'dark' ? 'active' : ''}" onclick="setTheme('dark')">Night Nursery (OLED)</button>
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Parent Sanctuary Cards (Hidden from Caregivers)</span>
+        <div class="seg-bar cols-3">
+          <button class="seg-btn ${state.sanctuaryMode === 'faith' ? 'active' : ''}" onclick="state.sanctuaryMode='faith';renderAll();">Faith &amp; Verse</button>
+          <button class="seg-btn ${state.sanctuaryMode === 'mindful' ? 'active' : ''}" onclick="state.sanctuaryMode='mindful';renderAll();">Mindful</button>
+          <button class="seg-btn ${state.sanctuaryMode === 'off' ? 'active' : ''}" onclick="state.sanctuaryMode='off';renderAll();">Off</button>
+        </div>
+      </div>
+      <div class="switch-row" style="padding:8px 0;">
+        <div>
+          <div class="switch-label-title">Sleep-Safe Feed Reminders (7 AM – 8 PM Only)</div>
+          <div class="switch-label-sub">Never wake sleeping parents with 3-hour alerts overnight</div>
+        </div>
+        <button class="toggle-switch ${state.daytimeAlertsOnly ? 'on' : ''}" onclick="state.daytimeAlertsOnly=!state.daytimeAlertsOnly;renderAll();">
+          <span class="toggle-knob"></span>
+        </button>
+      </div>
+    `;
+  } else if (type === 'addFood') {
+    title = 'Add Food or Brand Rule';
+    const d = state.draftNewFood;
+    content = `
+      <div>
+        <span class="field-label">Product / Food Name</span>
+        <input class="input-box" placeholder="e.g., Gerber Whole Wheat Puffs or Yogurt" value="${escapeHtml(d.name)}" oninput="state.draftNewFood.name=this.value" />
+      </div>
+      <div>
+        <span class="field-label">Status for Caregivers</span>
+        <div class="seg-bar cols-3">
+          <button class="seg-btn ${d.status === 'approved' ? 'active' : ''}" onclick="updateDraft('draftNewFood','status','approved')">Approved</button>
+          <button class="seg-btn ${d.status === 'testing' ? 'active' : ''}" onclick="updateDraft('draftNewFood','status','testing')">Testing</button>
+          <button class="seg-btn ${d.status === 'avoid' ? 'active' : ''}" onclick="updateDraft('draftNewFood','status','avoid')">Avoid</button>
+        </div>
+      </div>
+      <div>
+        <span class="field-label">Caregiver Guidance / Reaction Reason</span>
+        <input class="input-box" placeholder="e.g., Buy plain unsweetened whole milk tub only" value="${escapeHtml(d.note)}" oninput="state.draftNewFood.note=this.value" />
+      </div>
+      <button class="btn-primary" onclick="saveNewFoodRule()">Add to Shared Registry</button>
+    `;
+  } else if (type === 'childProfile') {
+    title = 'Maya Rivera · Child Profile';
+    content = `
+      <div class="card">
+        <div style="font-size:14px;font-weight:800;">Maya Grace Rivera</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">Born April 19, 2026 (7 months, 2 weeks)</div>
+        <div style="font-size:12px;margin-top:8px;"><strong>Weight:</strong> ${fmtWeight(8.1)} · <strong>Length:</strong> ${fmtLen(69.2)} · <strong>Head:</strong> ${fmtLen(43.8)}</div>
+        <div style="font-size:12px;margin-top:4px;"><strong>Pediatrician:</strong> Dr. Priya Patel · Bayside Pediatrics</div>
+        <div style="font-size:12px;margin-top:4px;color:var(--avoid);font-weight:700;">Sensitivities: Wheat (delayed gas), Cow-milk standard formula (constipation)</div>
+      </div>
+      <button class="btn-outline" onclick="openModal(1,'pediatrician')">View Pediatrician Summary Sheet</button>
+    `;
+  }
+
+  return `
+    <div class="sheet-backdrop" onclick="if(event.target===this)closeModal()">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <span style="font-size:14px;font-weight:800;">${escapeHtml(title)}</span>
+          <button class="icon-btn" style="width:28px;height:28px;" onclick="closeModal()">✕</button>
+        </div>
+        <div class="sheet-body">${content}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   PRIMARY INTERACTIVE PHONE ASSEMBLER & GALLERY ASSEMBLER
+   ========================================================================= */
+
+function renderPrimaryPhone() {
+  let body = '';
+  if (state.primaryTab === 'today') body = renderTodayBody(true);
+  else if (state.primaryTab === 'playbook') body = renderPlaybookBody(null, true);
+  else if (state.primaryTab === 'groceries') body = renderGroceriesBody(true);
+  else if (state.primaryTab === 'aliyah') body = renderAliyahBody(null, true);
+  else if (state.primaryTab === 'family') body = renderFamilyBody(true);
+
+  return `
+    ${renderStatusBar('Live Sync')}
+    ${renderParentHeader(true)}
+    <div class="screen-body" id="primaryScrollBody">${body}</div>
+    ${renderBottomNav(state.primaryTab, true)}
+    ${renderModalOverlay()}
+    ${state.toast && state.toast.frame === 1 ? `<div class="phone-toast"><span>${escapeHtml(state.toast.text)}</span><span>✓</span></div>` : ''}
+  `;
+}
+
+function renderInspectorPhone() {
+  const s = state.inspectorScreen;
+  let tab = 'playbook';
+  let body = '';
+  if (s === 'foods') { tab = 'playbook'; body = renderPlaybookBody('foods', true); }
+  else if (s === 'routines') { tab = 'playbook'; body = renderPlaybookBody('routines', true); }
+  else if (s === 'groceries') { tab = 'groceries'; body = renderGroceriesBody(true); }
+  else if (s === 'aliyah') { tab = 'aliyah'; body = renderAliyahBody('ask', true); }
+  else if (s === 'insights') { tab = 'aliyah'; body = renderAliyahBody('insights', true); }
+
+  return `
+    ${renderStatusBar('Synced')}
+    ${renderParentHeader(true)}
+    <div class="screen-body">${body}</div>
+    ${renderBottomNav(tab, true)}
+  `;
+}
+
+function renderStaticScreenCard(title, tab, bodyHtml, jumpAction) {
+  return `
+    <div class="phone-column">
+      <div class="frame-caption">
+        <span class="frame-label"><span class="live-dot"></span>${escapeHtml(title)}</span>
+        <button class="mini-chip" onclick="${jumpAction}">Interact →</button>
+      </div>
+      <div class="phone-shell">
+        <div class="phone-viewport">
+          ${renderStatusBar('Aliyah 2027')}
+          ${renderParentHeader(false)}
+          <div class="screen-body">${bodyHtml}</div>
+          ${renderBottomNav(tab, false)}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   ACTIONS & EVENT HANDLERS
+   ========================================================================= */
+
+function showToast(frame, text) {
+  state.toast = { frame, text };
+  renderAll();
+  setTimeout(() => {
+    if (state.toast && state.toast.text === text) {
+      state.toast = null;
+      renderAll();
+    }
+  }, 2600);
+}
+
+function setStudioMode(mode) {
+  state.studioMode = mode;
+  document.querySelectorAll('#layoutModeSeg button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  renderAll();
+}
+
+function setTheme(t) {
+  state.theme = t;
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = t === 'dark' ? 'Theme: Night OLED' : 'Theme: Warm Daylight';
+  renderAll();
+}
+
+function toggleTheme() {
+  setTheme(state.theme === 'light' ? 'dark' : 'light');
+}
+
+function toggleUnits() {
+  state.units = state.units === 'metric' ? 'imperial' : 'metric';
+  document.getElementById('unitBtn').textContent = state.units === 'metric' ? 'Units: mL · kg' : 'Units: oz · lb';
+  renderAll();
+}
+
+function setPrimaryTab(tab, sub = null) {
+  state.primaryTab = tab;
+  if (tab === 'playbook' && sub) state.playbookSub = sub;
+  state.modal = null;
+  renderAll();
+}
+
+function setPlaybookSub(sub) {
+  state.playbookSub = sub;
+  renderAll();
+}
+
+function setFoodFilter(f) {
+  state.foodFilter = f;
+  renderAll();
+}
+
+function setTimelineFilter(f) {
+  state.timelineFilter = f;
+  renderAll();
+}
+
+function setAliyahSub(sub) {
+  state.aliyahSub = sub;
+  renderAll();
+}
+
+function setCaregiverLens(id) {
+  state.caregiverLens = id;
+  state.caregiverTab = 'handoff';
+  renderAll();
+}
+
+function setCaregiverTab(t) {
+  state.caregiverTab = t;
+  renderAll();
+}
+
+function setInspectorScreen(s) {
+  state.inspectorScreen = s;
+  renderAll();
+}
+
+function openModal(frame, type) {
+  state.modal = { frame, type };
+  renderAll();
+}
+
+function closeModal() {
+  state.modal = null;
+  state.breathingActive = false;
+  renderAll();
+}
+
+function updateDraft(group, key, val) {
+  state[group][key] = val;
+  renderAll();
+}
+
+function quickRepeatBottle(frame, author) {
+  state.timeline.unshift({
+    id: 't' + Date.now(),
+    time: 'Just now',
+    type: 'feed',
+    title: 'Bottle · Enfamil Gentlease',
+    ml: 150,
+    note: 'Logged via 1-Tap Repeat. Warmed & swirled gently.',
+    by: author
+  });
+  showToast(1, `Synced ${fmtVol(150)} Gentlease bottle across Care Circle`);
+}
+
+function saveFeedEntry() {
+  const d = state.draftFeed;
+  if (d.method === 'bottle') {
+    state.timeline.unshift({
+      id: 't' + Date.now(), time: 'Just now', type: 'feed',
+      title: `Bottle · ${d.source.split(' (')[0]}`, ml: d.ml,
+      note: d.note || 'Fed comfortably, upright burp completed.', by: 'Hannah'
+    });
+  } else if (d.method === 'breast') {
+    state.timeline.unshift({
+      id: 't' + Date.now(), time: 'Just now', type: 'feed',
+      title: `Nursing · Left ${d.leftMin}m, Right ${d.rightMin}m`, ml: 0,
+      note: d.note || 'Calm nursing session.', by: 'Hannah'
+    });
+  } else {
+    const f = state.foods.find(x => x.id === d.solidId) || state.foods[3];
+    state.timeline.unshift({
+      id: 't' + Date.now(), time: 'Just now', type: 'feed',
+      title: `Solids · ${f.name}`, ml: 0,
+      note: d.note || `Logged from Food Guide (${f.status}).`, by: 'Hannah'
+    });
+  }
+  state.draftFeed.note = '';
+  state.modal = null;
+  showToast(1, 'Feeding saved & synced to Grandma Elena');
+}
+
+function saveDiaperEntry() {
+  const d = state.draftDiaper;
+  const label = d.kind === 'wet' ? 'Wet' : d.kind === 'dirty' ? `Dirty (${d.texture})` : `Wet + Dirty (${d.texture})`;
+  state.timeline.unshift({
+    id: 't' + Date.now(), time: 'Just now', type: 'diaper',
+    title: `Diaper · ${label}`, ml: 0,
+    note: d.note || 'Skin clear, Pampers Pure Size 3.', by: 'Hannah'
+  });
+  state.draftDiaper.note = '';
+  state.modal = null;
+  showToast(1, 'Diaper logged & synced');
+}
+
+function saveSleepEntry() {
+  const d = state.draftSleep;
+  state.timeline.unshift({
+    id: 't' + Date.now(), time: 'Just now', type: 'sleep',
+    title: `Nap Logged · ${d.mins}m (${d.quality})`, ml: 0,
+    note: d.note, by: 'Hannah'
+  });
+  state.modal = null;
+  showToast(1, 'Sleep entry logged');
+}
+
+function toggleLiveSleepTimer() {
+  state.sleepTimer.running = !state.sleepTimer.running;
+  if (state.sleepTimer.running) state.sleepTimer.seconds = 0;
+  renderAll();
+}
+
+function finishLiveSleep(byWho = 'Hannah') {
+  const mins = Math.max(1, Math.round(state.sleepTimer.seconds / 60));
+  state.sleepTimer.running = false;
+  state.timeline.unshift({
+    id: 't' + Date.now(), time: 'Just now', type: 'sleep',
+    title: `Sleep Completed · ${mins}m`, ml: 0,
+    note: 'Logged from live multi-phone sleep timer.', by: byWho
+  });
+  showToast(1, `Saved ${mins}m sleep logged by ${byWho}`);
+}
+
+function saveMedOrSymptom() {
+  const d = state.draftMeds;
+  if (d.mode === 'med') {
+    state.timeline.unshift({
+      id: 't' + Date.now(), time: 'Just now', type: 'health',
+      title: `${d.medName} · ${d.dose}`, ml: 0,
+      note: 'Dose recorded on shared safety banner.', by: 'Hannah'
+    });
+    showToast(1, `${d.medName} logged & shared with Care Circle`);
+  } else {
+    state.timeline.unshift({
+      id: 't' + Date.now(), time: 'Just now', type: 'health',
+      title: `Symptom · ${d.symptom}`, ml: 0,
+      note: 'Linked to recent 12h meals for pattern tracking.', by: 'Hannah'
+    });
+    showToast(1, 'Symptom logged for food correlation check');
+  }
+  state.modal = null;
+}
+
+function caregiverQuickLog(kind) {
+  const who = state.members[state.caregiverLens].name;
+  if (kind === 'bottle') {
+    state.timeline.unshift({
+      id: 't' + Date.now(), time: 'Just now', type: 'feed',
+      title: 'Bedtime Bottle · Enfamil Gentlease', ml: 180,
+      note: 'Pre-measured counter bottle + 5m upright burp.', by: who
+    });
+  } else {
+    state.timeline.unshift({
+      id: 't' + Date.now(), time: 'Just now', type: 'diaper',
+      title: 'Diaper · Wet', ml: 0,
+      note: 'Quick-logged from Handoff Pass.', by: who
+    });
+  }
+  showToast(1, `Live update: Logged by ${who}`);
+}
+
+function toggleFoodGrocery(foodId) {
+  const f = state.foods.find(x => x.id === foodId);
+  if (!f) return;
+  f.onList = !f.onList;
+  if (f.onList) {
+    state.groceries.unshift({
+      id: 'g_' + foodId + '_' + Date.now(),
+      name: f.name,
+      spec: f.category,
+      pkg: f.pkg,
+      warn: 'Use exact approved brand from Playbook',
+      urgent: true,
+      checked: false
+    });
+    showToast(1, `Added ${f.name} to Shared Groceries`);
+  } else {
+    state.groceries = state.groceries.filter(g => !g.name.includes(f.name.split(' ')[0]));
+    renderAll();
+  }
+}
+
+function toggleGroceryCheck(gid, byWho) {
+  const item = state.groceries.find(x => x.id === gid);
+  if (!item) return;
+  item.checked = !item.checked;
+  if (item.checked) item.spec = `Picked up by ${byWho} · Just now`;
+  showToast(1, item.checked ? `Checked off by ${byWho}` : 'Unchecked item');
+}
+
+function sendGroceryCard(target) {
+  state.modal = null;
+  showToast(1, `Sent visual brand checklist to ${target}`);
+}
+
+function saveHandoffNote() {
+  state.modal = null;
+  showToast(1, 'Live Handoff Pass updated on caregiver phones');
+}
+
+function saveNewFoodRule() {
+  const d = state.draftNewFood;
+  if (!d.name.trim()) return;
+  state.foods.unshift({
+    id: 'f_' + Date.now(),
+    name: d.name.trim(),
+    category: d.status === 'approved' ? 'Approved Family Item' : d.status === 'testing' ? '3-Day Watchlist' : 'Avoid / Sensitivity',
+    status: d.status,
+    pkg: d.status === 'avoid' ? 'redSlash' : d.status === 'testing' ? 'peanutJar' : 'oatBox',
+    onList: false,
+    updated: 'Just now',
+    note: d.note.trim() || 'Added to shared Care Playbook.'
+  });
+  state.draftNewFood = { name: '', brand: '', status: 'approved', note: '' };
+  state.modal = null;
+  showToast(1, 'Added to Food & Brand Guide for all caregivers');
+}
+
+function toggleExpandMember(id) {
+  state.expandedMember = state.expandedMember === id ? '' : id;
+  renderAll();
+}
+
+function toggleMemberSwitch(memberId, switchKey, isLocked) {
+  if (isLocked) {
+    showToast(1, 'Safety Lock: Food & Med rules stay ON while care logs are shared');
+    return;
+  }
+  const m = state.members[memberId];
+  m.switches[switchKey] = !m.switches[switchKey];
+  if (switchKey === 'dailyLogs' || switchKey === 'playbook') {
+    if (m.switches.dailyLogs || m.switches.playbook) m.switches.safetyAndFood = true;
+  }
+  state.caregiverLens = memberId === 'david' ? state.caregiverLens : memberId;
+  renderAll();
+}
+
+function previewMemberOnFrame2(id) {
+  if (id === 'david') {
+    showToast(1, 'David has full Co-Parent access identical to Hannah');
+    return;
+  }
+  state.caregiverLens = id;
+  if (state.studioMode === 'single') {
+    showToast(1, 'Switch to Side-by-Side mode in top bar to see Caregiver Phone');
+  } else {
+    renderAll();
+  }
+}
+
+function askPresetPrompt(idx) {
+  const pairs = [
+    {
+      q: 'Which formula tub do we buy & how do we mix it?',
+      a: "Buy Enfamil NeuroPro Gentlease (Purple Tub) ONLY—never the yellow standard tub, which caused 4 days of pebble stools in early November. Serve warm in a Dr. Brown's Level 2 bottle with the green vent stem inside, and swirl gently in figure-8s rather than shaking.",
+      c: 'Food & Brand Guide + Bottle Prep Routine'
+    },
+    {
+      q: 'When is her next safe Acetaminophen dose?',
+      a: 'Not before 8:30 PM tonight. Hannah logged 2.5 mL (80 mg) Infant Acetaminophen at 4:30 PM for bottom central incisor teething. Simethicone gas drops (last given 1:15 PM) are safe now if needed.',
+      c: 'Medication Safety Lock · 4:30 PM Entry'
+    },
+    {
+      q: 'Why did we pause wheat cereal?',
+      a: "SunnyGrain Wheat Cereal triggered painful evening trapped gas and waking 5–7 hours after breakfast on Nov 12, Nov 15, and Nov 17. Since switching to Earth's Best Organic Oatmeal on Nov 19, Maya has had 16 straight days without evening gas.",
+      c: 'Symptom Correlation & Food Registry'
+    },
+    {
+      q: 'Summarize Maya’s week for Grandma',
+      a: `Maya is thriving at ${fmtWeight(8.1)}! She takes ${fmtVol(150)}–${fmtVol(180)} Purple Gentlease bottles, loves mashed sweet potato & oat cereal, naps twice a day, and goes down around 6:15 PM tonight in her Woolino sack with Rain white noise. Avoid wheat & scented wipes.`,
+      c: 'Weekly Summary + Tonight’s Handoff Pass'
+    }
+  ];
+  const item = pairs[idx];
+  state.chat.push({ sender: 'user', text: item.q });
+  state.chat.push({ sender: 'aliyah', text: item.a, cite: item.c });
+  renderAll();
+}
+
+function submitCustomChat(e) {
+  e.preventDefault();
+  const input = document.getElementById('aliyahInput');
+  if (!input || !input.value.trim()) return;
+  const q = input.value.trim();
+  const low = q.toLowerCase();
+  let ans = `Based on Maya's Playbook: she is currently on Enfamil Gentlease (Purple Tub) and Earth's Best Oat Cereal, with Wheat paused due to evening gas. Bedtime tonight is 6:15–6:30 PM, and Acetaminophen is locked until 8:30 PM.`;
+  let cite = 'Maya Care Playbook · Live State';
+  if (low.includes('peanut') || low.includes('allerg')) {
+    ans = 'Smooth Peanut Butter is currently on Day 2 of 3 testing (1/4 tsp thinned in lunch). Zero hives, rash, or GI upset on Day 1 or Day 2.';
+    cite = 'Food & Brand Guide · Watchlist';
+  } else if (low.includes('sleep') || low.includes('nap') || low.includes('bed')) {
+    ans = 'Maya slept 2h 30m across two naps today (last woke 2:45 PM). Put her down around 6:15 PM in her Woolino sack with Rain noise at 45%, after a full 5-minute upright burp.';
+    cite = 'Connected Sleep Coach & Bedtime Playbook';
+  } else if (low.includes('grocer') || low.includes('buy') || low.includes('wipe')) {
+    ans = '5 items are open on the family list: Purple Gentlease Formula, WaterWipes Unscented (Blue 4-pack), 2 Avocados, Earth’s Best Oat Cereal, and Size 3 Pampers Pure.';
+    cite = 'Shared Supply List';
+  }
+  state.chat.push({ sender: 'user', text: q });
+  state.chat.push({ sender: 'aliyah', text: ans, cite });
+  renderAll();
+}
+
+function toggleMdQuestion(qid) {
+  const q = state.mdQuestions.find(x => x.id === qid);
+  if (q) q.done = !q.done;
+  renderAll();
+}
+
+function toggleBreathing() {
+  state.breathingActive = !state.breathingActive;
+  renderAll();
+}
+
+function flipSanctuaryCard(cid) {
+  state.flippedCards[cid] = !state.flippedCards[cid];
+  renderAll();
+}
+
+function jumpFromGallery(tab, sub = null, modalType = null) {
+  state.studioMode = window.innerWidth < 920 ? 'single' : 'trio';
+  document.querySelectorAll('#layoutModeSeg button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === state.studioMode);
+  });
+  state.primaryTab = tab;
+  if (tab === 'playbook' && sub) state.playbookSub = sub;
+  if (tab === 'aliyah' && sub) state.aliyahSub = sub;
+  state.modal = modalType ? { frame: 1, type: modalType } : null;
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================================
+   MASTER RENDER (PRESERVES SCROLL POSITIONS INSIDE 390x844 VIEWPORTS)
+   ========================================================================= */
+
+function renderAll() {
+  const container = document.getElementById('stageContainer');
+  const prevScrolls = Array.from(container.querySelectorAll('.screen-body')).map(el => el.scrollTop);
+
+  if (state.studioMode === 'single') {
+    container.innerHTML = `
+      <div class="phone-column">
+        <div class="frame-caption">
+          <span class="frame-label"><span class="live-dot"></span>Interactive App · 390×844 (${escapeHtml(familyLabel())})</span>
+          <button class="mini-chip" onclick="openModal(1,'handoff')">Open Handoff Pass</button>
+        </div>
+        <div class="phone-shell">
+          <div class="phone-viewport">${renderPrimaryPhone()}</div>
+        </div>
+      </div>
+    `;
+  } else if (state.studioMode === 'trio') {
+    container.innerHTML = `
+      <!-- PHONE 1: FULL INTERACTIVE PARENT APP -->
+      <div class="phone-column">
+        <div class="frame-caption">
+          <span class="frame-label"><span class="live-dot"></span>1 · Parent App (Hannah · Full Access)</span>
+          <span style="font-size:11px;color:var(--ink-3);">Tap any tab or button</span>
+        </div>
+        <div class="phone-shell">
+          <div class="phone-viewport">${renderPrimaryPhone()}</div>
+        </div>
+      </div>
+
+      <!-- PHONE 2: LIVE-SYNCED CAREGIVER / HANDOFF PHONE -->
+      <div class="phone-column">
+        <div class="frame-caption">
+          <span class="frame-label"><span class="live-dot"></span>2 · Live Caregiver View</span>
+          <div class="mini-switcher">
+            <button class="mini-chip ${state.caregiverLens === 'elena' ? 'active' : ''}" onclick="setCaregiverLens('elena')">Grandma</button>
+            <button class="mini-chip ${state.caregiverLens === 'carlos' ? 'active' : ''}" onclick="setCaregiverLens('carlos')">Grandpa</button>
+            <button class="mini-chip ${state.caregiverLens === 'chloe' ? 'active' : ''}" onclick="setCaregiverLens('chloe')">Web Sitter</button>
+          </div>
+        </div>
+        <div class="phone-shell">
+          <div class="phone-viewport">${renderCaregiverPhone(true)}</div>
+        </div>
+      </div>
+
+      <!-- PHONE 3: SIDE-BY-SIDE PLAYBOOK / GROCERIES / COMPANION INSPECTOR -->
+      <div class="phone-column">
+        <div class="frame-caption">
+          <span class="frame-label">3 · Companion Screen</span>
+          <div class="mini-switcher">
+            <button class="mini-chip ${state.inspectorScreen === 'foods' ? 'active' : ''}" onclick="setInspectorScreen('foods')">Brands</button>
+            <button class="mini-chip ${state.inspectorScreen === 'routines' ? 'active' : ''}" onclick="setInspectorScreen('routines')">Routines</button>
+            <button class="mini-chip ${state.inspectorScreen === 'groceries' ? 'active' : ''}" onclick="setInspectorScreen('groceries')">Groceries</button>
+            <button class="mini-chip ${state.inspectorScreen === 'aliyah' ? 'active' : ''}" onclick="setInspectorScreen('aliyah')">Aliyah AI</button>
+            <button class="mini-chip ${state.inspectorScreen === 'insights' ? 'active' : ''}" onclick="setInspectorScreen('insights')">MD Insights</button>
+          </div>
+        </div>
+        <div class="phone-shell">
+          <div class="phone-viewport">${renderInspectorPhone()}</div>
+        </div>
+      </div>
+    `;
+  } else {
+    // ALL 10 SCREENS SIDE-BY-SIDE BLUEPRINT GALLERY
+    const savedFilter = state.foodFilter;
+    state.foodFilter = 'all';
+    const savedLens = state.caregiverLens;
+    state.caregiverLens = 'elena';
+
+    container.innerHTML = [
+      renderStaticScreenCard('01 · Today, Dose-Lock & Quick Log', 'today', renderTodayBody(false), "jumpFromGallery('today')"),
+      `<div class="phone-column">
+        <div class="frame-caption">
+          <span class="frame-label"><span class="live-dot"></span>02 · Grandma Handoff Pass</span>
+          <button class="mini-chip" onclick="jumpFromGallery('today',null,'handoff')">Interact →</button>
+        </div>
+        <div class="phone-shell"><div class="phone-viewport">${renderCaregiverPhone(false)}</div></div>
+      </div>`,
+      renderStaticScreenCard('03 · Playbook: Food & Brand Guide', 'playbook', renderPlaybookBody('foods', false), "jumpFromGallery('playbook','foods')"),
+      renderStaticScreenCard('04 · Playbook: What Works / Doesn’t', 'playbook', renderPlaybookBody('routines', false), "jumpFromGallery('playbook','routines')"),
+      renderStaticScreenCard('05 · Connected Sleep Coach', 'playbook', renderPlaybookBody('sleep', false), "jumpFromGallery('playbook','sleep')"),
+      renderStaticScreenCard('06 · Brand-Safe Groceries & Send', 'groceries', renderGroceriesBody(false), "jumpFromGallery('groceries')"),
+      renderStaticScreenCard('07 · Ask Aliyah Care Companion', 'aliyah', renderAliyahBody('ask', false), "jumpFromGallery('aliyah','ask')"),
+      renderStaticScreenCard('08 · Symptom Insights & Growth', 'aliyah', renderAliyahBody('insights', false), "jumpFromGallery('aliyah','insights')"),
+      renderStaticScreenCard('09 · Family Circle & Sharing Switches', 'family', renderFamilyBody(false), "jumpFromGallery('family')"),
+      renderStaticScreenCard('10 · Pediatrician Summary & Sanctuary', 'today', `
+        <div class="card">
+          <div style="font-size:13.5px;font-weight:800;">9-Month Pediatrician Visit Sheet</div>
+          <div style="font-size:11.5px;color:var(--ink-2);margin-top:3px;">${fmtWeight(8.1)} (64%) · Avg ${fmtVol(760)}/day · Wheat delayed gas noted</div>
+        </div>
+        <div class="breath-circle-wrap">
+          <div class="breath-orb breathing">Breathe</div>
+          <div style="font-size:11.5px;color:var(--brand-ink);font-weight:600;">Parent Sanctuary · Calm 4-4 Pacer</div>
+        </div>
+        <div class="flip-card flipped">
+          <div style="font-size:10px;font-weight:800;text-transform:uppercase;color:var(--brand);">Scripture Flip-Card (Optional)</div>
+          <div style="font-size:12.5px;font-weight:600;line-height:1.4;margin-top:5px;">“In peace I will lie down and sleep, for you alone, Lord, make me dwell in safety.” — Psalm 4:8</div>
+        </div>
+      `, "jumpFromGallery('today',null,'sanctuary')")
+    ].join('');
+
+    state.foodFilter = savedFilter;
+    state.caregiverLens = savedLens;
+  }
+
+  const newScrolls = container.querySelectorAll('.screen-body');
+  newScrolls.forEach((el, idx) => {
+    if (prevScrolls[idx] !== undefined) el.scrollTop = prevScrolls[idx];
+  });
+}
+
+// Initial boot
+document.querySelectorAll('#layoutModeSeg button').forEach(b => {
+  b.classList.toggle('active', b.dataset.mode === state.studioMode);
+});
+renderAll();
+</script>
+</body>
+</html>

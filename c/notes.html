@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design C: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; All designs</a>
+<h1>Design C: the designer's notes</h1>
+<p>The workspace is read-only, so I could not save <code>notes.md</code> or <code>mockup.html</code>. Below are the notes and the complete HTML fallback. No network was used.</p>
+<h2>notes.md</h2>
+<p>Aliyah is a private shared memory for a family. Its central promise is: <strong>the next person caring for your child knows what you know.</strong></p>
+<p>The sample household is Team Rivera: parents Ella and Daniel, children Maya and Leo, and grandmother Rosa. Maya is eight months old.</p>
+<p>The app has four main destinations:</p>
+<ul>
+<li><strong>Today:</strong> the selected child’s recent care, quick logging, sleep timer, daily timeline, and handoff.</li>
+<li><strong>Guide:</strong> current routines, products, food observations, important restrictions, contacts, and instruction history.</li>
+<li><strong>Plan:</strong> family-defined routines, appointments, tasks, and a shared shopping list with substitution instructions.</li>
+<li><strong>Family:</strong> members, access controls, caregiver previews, private parent notes, settings, and invitations.</li>
+</ul>
+<p>Supporting screens include a seven-day record summary, memories, and Aliyah’s record finder. The finder retrieves existing family information; it does not generate medical advice.</p>
+<p>The handoff is a distinct action. The incoming caregiver reviews recent care, instructions, the evening plan, and the outgoing caregiver’s note, then acknowledges taking over. Responsibility is visible afterward.</p>
+<p>Permissions distinguish no access, viewing, and contributing. They apply separately to the guide, logs, shopping, memories, and parent notes. Parents can also choose which children a member sees. A preview shows the resulting caregiver view.</p>
+<p>Foods distinguish clinician-confirmed restrictions recorded by the family from family observations. A report of gas remains an observation. The app does not establish causation.</p>
+<p>The visual direction is mature and quiet: warm ivory, forest green, restrained terracotta, readable system typography, generous spacing, and large controls. There is no mascot. Aliyah is the product and the optional record-finding companion.</p>
+<p>The prototype supports navigation, child switching, logging, event correction and deletion, sleep timing, handoff acknowledgement, guide editing and history, shopping, tasks, access editing and preview, invitation previews, memories, theme changes, and JSON export. Changes are stored locally when browser storage is available.</p>
+<p>Production scope includes authenticated accounts, reliable synchronization, offline queues, server-enforced permissions, expiring invitations, backups, and notification delivery. The HTML demonstrates the interaction design; it does not implement those services. Its invitation flow explicitly creates a preview without contacting anyone.</p>
+<p>I would leave public community, automated diagnoses, medication dosing, and predictive sleep coaching out of the first release. Encouragement and faith content can be optional additions after the shared care system works reliably.</p>
+<p>Six inline helper checks passed for permission behavior, escaping, shopping validation, and event ordering. The complete interface has not been browser-rendered in this run.</p>
+<h2>mockup.html</h2></main>
+</body>
+</html>

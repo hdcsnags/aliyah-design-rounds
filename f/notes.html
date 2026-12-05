@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design F: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; All designs</a>
+<h1>Design F: the designer's notes</h1>
+<h1>Aliyah (2027 iOS &amp; Android Edition) — Product &amp; Design Notes</h1>
+<h2>1. Core Thesis: Living Family Knowledge, Not Just Historical Timelines</h2>
+<p>Most baby trackers on the App Store only answer <strong>"What happened earlier?"</strong> (<em>150 mL bottle at 4:15 PM</em>). They fail at the exact moment a parent actually steps out the door and hands the baby to Dad, Grandma, Grandpa, or an evening sitter: <strong>"What are the rules right now?"</strong> (<em>Which formula tub won't constipate her? Did she already get Acetaminophen for teething? Is she allowed wheat puffs yet? How do we put her down without waking her up gassy 25 minutes later?</em>)</p>
+<p>In this design, <strong>Aliyah</strong> is built from the ground up as a <strong>multi-caregiver total care app</strong> for iPhone and Android:
+- <strong>Aliyah</strong> is both the name of the app and its calm, mature <strong>Care Companion</strong>—replacing the early cartoon mascots (<em>Woofie</em> and <em>Luna</em>) with a warm, trustworthy editorial aesthetic ready for a 2027 App Store launch.
+- Each household chooses its own greeting identity—<strong><code>Team Rivera</code></strong> or <strong><code>Rivera Family</code></strong>—switchable in Preferences, while caring for their own child (shown in the mockup with sample family <strong>Hannah &amp; David Rivera</strong>, baby <strong>Maya</strong>, 7 months 2 weeks old, <strong>Grandma Elena</strong>, <strong>Grandpa Carlos</strong>, and evening sitter <strong>Chloe</strong>).</p>
+<hr />
+<h2>2. What Features Aliyah Has</h2>
+<h3>A. Today Dashboard, Medication Dose-Lock &amp; 1-Tap Handoff Pass</h3>
+<ul>
+<li><strong>Shift Hero &amp; Pinned Handoff Note:</strong> Opens with <em>"Good evening, Team Rivera"</em>, who is currently on shift (<em>Grandma Elena · 6:00 PM – 10:30 PM</em>), expected bedtime (<em>~6:15 PM</em>), and a prominent sticky note from the outgoing parent (<em>pre-measured bedtime bottle on counter, extra drooly from bottom central incisor, full 5-min upright burp</em>).</li>
+<li><strong>Medication Safety &amp; Dose-Lock Banner:</strong> Solves a real multi-caregiver safety hazard. Because Hannah logged <strong>Infant Acetaminophen (2.5 mL / 80 mg)</strong> at <strong>4:30 PM</strong>, a red/rose safety banner pins <strong>"Safe 8:30 PM"</strong> across every authorized phone and blocks accidental double-dosing during a shift change.</li>
+<li><strong>Live Multi-Phone Sleep Timer:</strong> Starting a nap or bedtime timer syncs a live ticking banner across Mom's, Dad's, and Grandma's phones simultaneously so nobody walks into the nursery or texts to ask if the baby is asleep.</li>
+<li><strong>1-Tap Repeat &amp; Unified Quick Loggers:</strong> Oversized thumb-friendly loggers for <strong>+ Feed</strong> (Bottle <code>mL/oz</code>, Nursing <code>L/R mins</code>, and Solids linked directly to the Food Registry), <strong>+ Sleep</strong>, <strong>+ Diaper</strong>, and <strong>+ Med/Symptom</strong>, plus a 1-tap <strong>"Repeat 150 mL Enfamil Gentlease"</strong> bar for 3:00 AM one-handed logging.</li>
+<li><strong>Zero-Install Web Handoff Pass (QR + Expiring Link):</strong> Tapping <strong>Handoff</strong> in the top bar generates a time-boxed browser pass (<code>6:00 PM – 10:30 PM</code>) so an occasional sitter can scan a QR code on any phone, see live safety rules, and quick-log bottles or diapers without creating a permanent account.</li>
+</ul>
+<h3>B. Care Playbook (<code>Food &amp; Brands</code>, <code>What Works</code>, <code>Sleep Plan</code>)</h3>
+<ol>
+<li><strong>No-Guesswork Food &amp; Brand Guide:</strong>
+   - <strong>Approved (<code>Use This Brand</code>):</strong> Shows visual package thumbnails, preparation notes, and exact brand names (<em>Enfamil NeuroPro Gentlease Purple Tub</em>, <em>Earth's Best Organic Oatmeal Red Box</em>, <em>WaterWipes Blue 4-Pack</em>, <em>Pampers Pure Size 3</em>). Every approved card has a <strong>"+ Running Low → Add to Groceries"</strong> toggle.
+   - <strong>Testing / Watchlist:</strong> Tracks multi-day allergen or new-food introductions (<em>Smooth Peanut Butter · Day 2 of 3 clear</em>, <em>Green Peas</em>).
+   - <strong>Avoid / Paused:</strong> Explicit red cards explaining <em>why</em> the family switched brands (<em>SunnyGrain Wheat Cereal paused Nov 18 — caused painful evening trapped gas 5–7 hours later on 3 tries</em>; <em>Yellow Standard Formula Tub — caused 4 days of pebble constipation; buy Purple Gentlease only</em>). Selecting a paused food inside the Solids logger immediately surfaces a Playbook warning.</li>
+<li><strong>"What Works / What Doesn't" Routines (With Freshness Stamps):</strong>
+   - Structured cards for <strong>Bedtime &amp; Nap Put-Down</strong>, <strong>Gas, Burping &amp; Teething Rescues</strong>, and <strong>Bottle Prep &amp; Pumped Milk Stash</strong>.
+   - Splits clear <strong>✓ What Works Right Now</strong> bullets from <strong>✕ Skip / Doesn't Work</strong> bullets, stamped with <em>"Updated 2d ago by David"</em> so caregivers know the routine reflects Maya at 7.5 months, not 3 months.</li>
+<li><strong>Connected Sleep Coach:</strong>
+   - Automatically calculates today's wake windows and adjusts bedtime (<em>6:15 – 6:30 PM</em>, 15 minutes earlier than normal) directly from Maya's birth date and today's actual logged morning wake (<em>6:45 AM</em>) and Nap 2 wake-up (<em>2:45 PM</em>).</li>
+</ol>
+<h3>C. Brand-Safe Grocery List &amp; Quick-Send Supply Card</h3>
+<ul>
+<li>Groups items into <strong>Needed Tonight</strong> (<em>Grandpa Carlos's pickup</em>) and <strong>Nursery Restock</strong>, carrying each item's <strong>package illustration</strong> and <strong>red substitution warning</strong> (<em>"⚠ Do NOT buy Yellow Tub — causes constipation"</em>, <em>"⚠ NO Wheat or Multi-Grain box — evening gas"</em>).</li>
+<li><strong>Send List Sheet:</strong> Generates a clean, shareable checklist card to send directly to Grandpa Carlos or text via SMS/link, and syncs live check-offs across the family circle.</li>
+</ul>
+<h3>D. Aliyah Care Companion, Symptom Insights &amp; Pediatrician Visit Sheet</h3>
+<ul>
+<li><strong>Ask Aliyah (Grounded Family Companion):</strong> Answers caregiver and parent questions (<em>"Can Grandma give Maya wheat puffs?"</em>, <em>"Which formula tub do we buy?"</em>, <em>"When is her next safe Acetaminophen dose?"</em>) strictly from Maya's own Playbook and verified logs—with explicit source citations and zero improvised medical guessing.</li>
+<li><strong>Plain-English Symptom Correlations &amp; Weekly Summary:</strong> Replaces opaque percentage scores with transparent counts (<em>"Trapped gas was logged within 6 hours after 3 of 4 wheat meals; zero evening gas in 16 days since switching to Oat Cereal"</em>), alongside a 7-day intake/sleep chart and WHO growth percentiles (<code>8.1 kg · 64th %ile</code>).</li>
+<li><strong>1-Page Pediatrician Visit Summary:</strong> Exports 30-day intake, sleep, stool/GI history, flagged food sensitivities, and an interactive exam-room checklist of questions for the doctor.</li>
+</ul>
+<h3>E. Family Circle &amp; Granular Sharing Switches (With Safety Lock)</h3>
+<ul>
+<li>Gives parents tactile <strong>Sharing Switches</strong> per person (<em>Grandma Elena</em>, <em>Grandpa Carlos</em>, <em>Evening Sitter Chloe</em>, <em>Co-Parent David</em>), paired with starter role presets:
+  1. <code>Allergies, Meds Lock &amp; Food Brands</code> <em>(Automatically <strong>Safety-Locked ON</strong> whenever care logs or playbook routines are shared, preventing a parent from accidentally hiding a food reaction or Tylenol dose!)</em>
+  2. <code>Feed, Sleep &amp; Diaper Logs</code>
+  3. <code>What Works / Doesn't Playbook</code>
+  4. <code>Brand-Safe Grocery &amp; Supply List</code>
+  5. <code>Growth Charts &amp; Milestone Photos</code>
+  6. <code>Parent Sanctuary &amp; Reflections</code> <em>(OFF by default for caregivers and helpers)</em></li>
+</ul>
+<h3>F. Optional Parent Sanctuary (Calm Breathing, Blessings &amp; Scripture Flip-Cards)</h3>
+<ul>
+<li>Preserves the soul of the founder's original app—a slow 4-second inhale / 4-second exhale <strong>Breathing Pacer</strong> and interactive <strong>Affirmation / Scripture Flip-Cards</strong> (<em>Psalm 139:13, Psalm 4:8, Isaiah 40:11</em>)—while scoping them to Parent profiles and letting any family switch between <strong>Faith &amp; Verse</strong>, <strong>Mindful Encouragement</strong>, or <strong>Off</strong> in Preferences.</li>
+</ul>
+<hr />
+<h2>3. How a Person Moves Through the App (and the Mockup)</h2>
+<h3>Inside the <code>390×844</code> App</h3>
+<ol>
+<li><strong>Persistent Top Bar:</strong> Tap <strong>Maya · 7m 2w</strong> for her Child &amp; Medical Profile; tap <strong>Handoff</strong> from any screen to open the QR Web Pass and edit tonight's pinned note; tap the <strong>Gear</strong> icon to switch <code>Team Rivera ↔ Rivera Family</code>, <code>mL·kg ↔ oz·lb</code>, <code>Warm Daylight ↔ Night Nursery OLED Dark</code>, <code>Sleep-Safe Daytime Reminders</code>, and <code>Parent Sanctuary</code> mode.</li>
+<li><strong>5-Tab Bottom Bar:</strong>
+   - <strong><code>Today</code>:</strong> Shift hero, live timers, dose-lock banner, 4-tile snapshot, <code>+ Feed / + Sleep / + Diaper / + Med</code> bottom-sheet loggers, 1-tap bottle repeat, filterable timeline, and Parent Sanctuary card.
+   - <strong><code>Playbook</code>:</strong> Segmented control switching cleanly between <strong><code>Food &amp; Brands</code></strong> (filterable by <em>All, Avoid/Gas, Approved, Testing</em> + <code>+ Add</code> rule), <strong><code>What Works</code></strong> routines, and <strong><code>Sleep Plan</code></strong>.
+   - <strong><code>Groceries</code>:</strong> Checkable supply list with live badge count on the tab bar and <strong><code>Send List</code></strong> preview modal.
+   - <strong><code>Aliyah</code>:</strong> Segmented control between <strong><code>Ask Aliyah Companion</code></strong> (tap prompt chips or type any custom question) and <strong><code>Insights &amp; MD Visit</code></strong> (symptom correlation, 7-day SVG chart, growth, and <strong><code>1-Page Pediatrician Visit Summary</code></strong> modal).
+   - <strong><code>Family</code>:</strong> Expand any member card to toggle their 6 <strong>Sharing Switches</strong> live.</li>
+</ol>
+<h3>Wide-Screen Studio Modes in <code>mockup.html</code></h3>
+<ul>
+<li><strong><code>Side-by-Side Live Sync (3× 390×844)</code></strong> <em>(Default on wide screens)</em>: Displays <strong>Phone 1 (Hannah's Full Parent App)</strong>, <strong>Phone 2 (Live Caregiver View — switchable between Grandma Elena, Grandpa Carlos, and Web Sitter Chloe)</strong>, and <strong>Phone 3 (Companion Screen Inspector)</strong> side by side. Logging a bottle, starting a sleep timer, checking off groceries, or flipping Grandma's <strong>Sharing Switches</strong> on Phone 1 updates Phone 2 immediately.</li>
+<li><strong><code>Single Phone (390×844)</code></strong>: Focused single-device view (automatic on narrow viewports).</li>
+<li><strong><code>All 10 Screens Side-by-Side</code></strong>: Renders all 10 major screens simultaneously at <code>390×844</code> for side-by-side design inspection, each with an <strong><code>Interact →</code></strong> jump button.</li>
+</ul>
+<hr />
+<h2>4. What Was Changed, Unified, or Left Out (and Why)</h2>
+<ol>
+<li><strong>Replaced <code>Woofie</code> and <code>Luna</code> with <code>Aliyah</code> + Removed Daily Star-Rating Pop-Ups:</strong>
+   - Having two competing animated mascots and a daily <em>"Rate yesterday 1–5 stars"</em> pop-up undercut a mature 2027 App Store product and got in the way of tired parents or sitters trying to log a bottle. <strong>Aliyah</strong> is now a calm, unified Care Companion accessed intentionally from its own tab.</li>
+<li><strong>Evolved Role Presets + Sharing Switches Together:</strong>
+   - In Round 1 (<code>own-answer.md</code>), I warned against raw per-field checkboxes hiding critical allergy data; in Round 2, the founder specifically chose <strong>sharing switches</strong>. The mockup honors his sharing switches directly while adding a smart <strong>Safety Lock</strong> on <code>Allergies, Meds Lock &amp; Food Brands</code> whenever <code>Logs</code> or <code>Playbook</code> are shared—giving families simple switches <em>without</em> dangerous blind spots.</li>
+<li><strong>Deleted "Community Chat" in Favor of Stateful Playbook + Pinned Handoff:</strong>
+   - Group chats bury <em>"No more wheat cereal"</em> under 40 baby photos. Separating <strong>stateful current rules</strong> (<code>Playbook</code>) from <strong>chronological events</strong> (<code>Today</code>) ensures caregivers never guess.</li>
+<li><strong>Fixed Broken Diaper Categories (<code>wet, dry, both</code> → <code>Wet, Dirty, Both</code> + Stool Texture):</strong>
+   - The earlier stack lacked dirty/stool tracking altogether and allowed "wet + dry." Tracking formula constipation (<em>Yellow Tub</em>) vs. healthy stools (<em>Purple Gentlease</em>) requires <strong>Wet, Dirty, Both</strong> plus stool texture (<em>Normal/Seedy, Soft, Hard/Pebbles, Loose, Mucousy</em>).</li>
+<li><strong>Unified <code>Feeding</code> (Solids) and <code>Meals</code> into One Registry-Backed Logger:</strong>
+   - Eliminated duplicate solid-food trackers and connected solid meals directly to items in the <strong>Food &amp; Brand Guide</strong> so reaction tracking and paused-food warnings work automatically.</li>
+<li><strong>Connected <code>Sleep Coach</code> &amp; Made Feed Alerts Sleep-Safe:</strong>
+   - Removed manual re-entry of baby's age and wake time in Sleep Coach, and added a <strong>7:00 AM – 8:00 PM Sleep-Safe Reminder</strong> setting so a blanket "&gt;3 hours since last feed" alert never wakes sleeping parents at 2:00 AM.</li>
+<li><strong>Added <code>oz / lb / in</code> Live Unit Conversion &amp; True OLED Night Theme:</strong>
+   - Essential for US App Store launch (where bottles are discussed in ounces alongside mL medication syringes) and nursery night feeds.</li>
+</ol></main>
+</body>
+</html>

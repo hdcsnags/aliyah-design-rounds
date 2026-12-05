@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Aliyah design E: notes</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:720px;margin:0 auto}
+main.wide{max-width:none}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead{color:var(--soft)}
+a{color:var(--acc)}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.links a,button.reveal{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px;background:none;color:var(--acc);cursor:pointer;font-family:inherit}
+.links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.maker{display:none}
+body.shown .maker{display:inline}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:28px;padding:18px 4px 24px;align-items:flex-start}
+.phone{flex:0 0 auto;width:640px;max-width:100%}
+.phone h2{margin:0 0 10px;font-size:18px}
+.phone .fr{width:640px;height:450px;overflow:hidden;border:1px solid var(--rule);border-radius:14px;background:#fff}
+.phone iframe{width:1280px;height:900px;border:0;transform:scale(.5);transform-origin:0 0}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; All designs</a>
+<h1>Design E: the designer's notes</h1>
+<h1>Aliyah: design notes</h1>
+<p>Files: <code>mockup.html</code> (one self-contained file, 27 screens, no external requests) and these notes.</p>
+<p>How to view the mockup:
+- <strong>Tap through</strong> (the default): one phone in the middle. Every screen is listed on the left, grouped by story. On the right is a note explaining what each screen is for.
+- <strong>All screens</strong>: every screen side by side. Opening the page with <code>?all</code> goes straight to this view.
+- <strong>Arrow keys</strong> step through every screen in order.
+- <strong>Show tappable areas</strong> outlines everything that leads somewhere.
+- <strong>Light/Dark</strong> works across the whole mockup, and from the You screen inside the app.
+- <code>#/s-handoff</code> (or any screen id) links straight to one screen.</p>
+<p>The sample family is <strong>Team Marchetti</strong>. Dana and Theo are the parents, <strong>Isla</strong> is 9 months old (born March 2, 2026), Rosa is Theo's mother, Walt is Dana's father, and Priya is a babysitter. Mira is an aunt with an invite pending. Most of the mockup takes place on one Friday, December 4. Isla tries yogurt melts for the first time and gets gassy. That evening Dana and Theo go out to dinner and Rosa looks after Isla. Every number lines up across screens:
+- the medicine gap and its countdown
+- milk totals and diaper counts
+- the formula switch date
+- who logged what</p>
+<hr />
+<h2>What the app is, in one line</h2>
+<p><strong>A private care space for the people who look after one child.</strong> It holds the day's log, the family's current rules (the Care Sheet), and a proper handoff when someone else takes over.</p>
+<p>the founder's idea treats two kinds of information as one, and the app separates them:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Logs (events)</th>
+<th>Care Sheet (standing facts)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Example</td>
+<td>"Bottle 150 ml at 3:20, Theo"</td>
+<td>"We use Haven Stage 2 now. Brightstart gave her gas."</td>
+</tr>
+<tr>
+<td>Who needs it</td>
+<td>Parents, the doctor</td>
+<td>Anyone taking over: grandma, sitter, the other parent</td>
+</tr>
+<tr>
+<td>Changes</td>
+<td>Constantly</td>
+<td>Rarely, and every change is announced</td>
+</tr>
+</tbody>
+</table></div>
+<p>The earlier attempts only had logs. Grandma doesn't need last Tuesday's feeds; she needs to know what's true <strong>now</strong>, and why. Every Care Sheet entry records who set it, when, why, and what it replaced. When it changes, everyone is told, and the next handoff lists it under "New since your last visit".</p>
+<h2>Decisions taken from the founder's brief</h2>
+<ul>
+<li><strong>Name of the family space</strong>: "Team {Surname}" by default; "The {Surname} Family" or plain "Family" can be picked at setup. The sample uses Team Marchetti.</li>
+<li><strong>Sharing switches</strong>: one switch per area per person (screen 23), set by role presets.</li>
+<li><strong>Companion = Aliyah</strong>: a calm assistant with a simple mark (a four-point spark on a teal circle). It's not a character, not a cartoon and not a pup. The app's name and the assistant's name are the same, which keeps the brand simple ("Ask Aliyah").</li>
+<li><strong>Mature and professional</strong>:</li>
+<li>colours: warm paper background, deep teal, muted category colours, clay for stop or avoid</li>
+<li>fonts: the system ones (SF Pro on iPhone, Roboto on Android)</li>
+<li>no emoji, no mascot, no exclamation marks in the copy</li>
+<li><strong>Audience: other families</strong>:</li>
+<li>nothing in the sample is specific to the founder's family</li>
+<li>faith content is a per-person option (see below)</li>
+<li>the copy assumes nothing about who the parents are</li>
+<li><strong>iPhone + Android through KMP</strong>: every design here can be built in shared Compose Multiplatform UI. The lock-screen sleep timer (Live Activity on iOS, ongoing notification on Android) and the home-screen widget need small native parts.</li>
+</ul>
+<h2>Features</h2>
+<h3>1. Today (home)</h3>
+<ul>
+<li>Greeting, child switcher, and a card for the shift that's coming up ("Rosa takes over at 6:00").</li>
+<li><strong>Now</strong> tiles: last bottle, awake time, last diaper, and the medicine lock. Each shows how long ago and who logged it.</li>
+<li><strong>Up next</strong> strip: dinner, bath, bottle, bed. It comes from the sleep plan (the old sleep coach, now shared with the team).</li>
+<li><strong>Changed this week</strong>: Care Sheet changes, kept above the timeline on purpose.</li>
+<li>Today's totals and a timeline where every entry shows who logged it.</li>
+<li>"For you": an optional daily line that only this person sees.</li>
+</ul>
+<h3>2. Logging</h3>
+<ul>
+<li>One + sheet with 12 kinds of entry: bottle, nursing, meal, sleep, diaper, medicine, tummy &amp; skin, growth, milestone, temperature, pumping and note.</li>
+<li><strong>Live shared timers</strong> for sleep, nursing and pumping, so two people don't log the same nap.</li>
+<li><strong>Meal</strong>: foods come from the Care Sheet. Avoid and Watch foods appear struck through with their reason, so a caregiver finds out at the moment they go to log toast.</li>
+<li><strong>Diaper</strong>: adds colour and texture, which the old app lacked (it couldn't record constipation). It warns about the colours a doctor should hear about (black, red, very pale) without being alarmist.</li>
+<li><strong>Tummy &amp; skin</strong>: answers "what made her gassy".</li>
+<li>Log the reaction, and the app lists everything eaten in the last 24 hours, with new foods first.</li>
+<li>It <strong>points out what's new and doesn't diagnose</strong>.</li>
+<li>One switch marks a food as <strong>Watch</strong> on the Care Sheet, and that's what puts it in Rosa's handoff that evening.</li>
+<li><strong>Bottle</strong>: records what was made and what was drunk. The formula is filled in from the Care Sheet, so using a different product has to be a deliberate choice, and the parents are told.</li>
+</ul>
+<h3>3. Care Sheet</h3>
+<ul>
+<li><strong>Always shared</strong> block, which nobody can switch off for anyone caring for the child: don't-give list, allergies, medicines and last dose, emergency card.</li>
+<li><strong>Foods</strong> in three states (she eats / trying / not right now). Every "not right now" has a reason, a date and a name. Foods being tried get a three-day counter.</li>
+<li><strong>Formula &amp; bottles</strong>:</li>
+<li>photo of the product with "Use this" next to "Not this"</li>
+<li>step-by-step how-to written for someone who has never made this bottle</li>
+<li>amounts, and a history of every change</li>
+<li><strong>Sleep</strong>: bedtime routine as a checklist, naps, and what to do if she wakes.</li>
+<li><strong>Comfort</strong>: what works and what doesn't, in the family's own words.</li>
+<li><strong>Health &amp; daily care</strong>: doctor, bath, car seat (a how-to video from Theo).</li>
+<li><strong>Emergency card</strong>: works offline. It includes the weight, because a paramedic or pharmacist will ask. It says where the health card is kept and doesn't store its number.</li>
+</ul>
+<h3>4. Medicine dose guard</h3>
+<p>Each medicine stores the dose the doctor confirmed, the minimum gap between doses and the daily maximum. Until the gap has passed, logging another dose is locked behind a reason, and the parents are told if someone overrides it. The countdown shows on every caregiver's phone, in the handoff and in Ask Aliyah. <strong>The app never works out a dose.</strong> I think this is the most important safety feature. Once two or three people give medicine, a double dose becomes a real risk.</p>
+<h3>5. Handoff and handback (the parents' night out)</h3>
+<ul>
+<li><strong>Handoff</strong>: Aliyah drafts it from the logs and the Care Sheet, and the parent checks it.</li>
+<li>Right now</li>
+<li>Tonight</li>
+<li><strong>Please don't</strong>: built automatically from the medicine gap, the Avoid list and Watch foods</li>
+<li><strong>New since your last visit</strong>: the Care Sheet compared with that person's last shift</li>
+<li>the parent's own note</li>
+<li>who gets alerts during the shift</li>
+<li><strong>Send as a link</strong> instead, for a caregiver without the app. The link expires when the shift ends.</li>
+<li><strong>Caregiver's view (Simple view)</strong>:</li>
+<li>a "Read first" box</li>
+<li>six large buttons</li>
+<li>the bedtime routine as a checklist</li>
+<li>one-tap calls to the parents</li>
+<li><strong>Lock screen</strong>: the parents get a few quiet updates (sleep, medicine, anything flagged), not a stream. The sleep timer is live.</li>
+<li><strong>Handback</strong>:</li>
+<li>a one-screen summary of the shift</li>
+<li>"Things to know" (only what was unusual)</li>
+<li>the caregiver's note, word for word</li>
+<li>a <strong>Thank Rosa</strong> button, on purpose: it's what keeps grandparents willing to do it again</li>
+</ul>
+<h3>6. Lists</h3>
+<ul>
+<li>Shared lists with several named lists (Groceries, Pharmacy, Bag for Saturday).</li>
+<li><strong>Brand-locked items</strong> carry the Care Sheet photo and the "not the pink one" warning.</li>
+<li>Supplies the logs track (diapers, formula) <strong>add themselves</strong> when they run low.</li>
+<li><strong>"I'll get it"</strong> claims an item; done items show who bought them and when.</li>
+<li>Send a list to a team member, or text a copy to someone who isn't on the team.</li>
+</ul>
+<h3>7. Family &amp; sharing</h3>
+<ul>
+<li><strong>Roles</strong>: Parent (admin), Grandparent, Caregiver, Sitter. A role sets the switches to defaults, and the parent can change each one.</li>
+<li><strong>Sharing switches</strong>, one per area: feeding, sleep, diapers &amp; tummy, health history, growth &amp; milestones, photos, lists, patterns &amp; reports, parents' private notes. Seeing and doing are separate: Rosa can <em>suggest</em> a Care Sheet change, and a parent approves it.</li>
+<li><strong>Access for a set time</strong>: one evening, a date range, or ongoing. The sitter's access opens 30 minutes early and closes by itself.</li>
+<li>Invite by text, link or QR code, with a "Preview as Priya" option. Remove someone in one tap.</li>
+<li>An <strong>activity log</strong> of who viewed or changed what.</li>
+</ul>
+<h3>8. Ask Aliyah</h3>
+<ul>
+<li>Answers from the family's own Care Sheet and logs first, and says where each answer came from ("Care Sheet · Foods · set by Dana").</li>
+<li><strong>Medical questions</strong>:</li>
+<li>never diagnoses</li>
+<li>gives the safe next step and applies the medicine gap</li>
+<li>lists the signs that mean calling 911</li>
+<li>offers buttons to call the parent or the nurse line</li>
+<li>Each person can turn it off.</li>
+</ul>
+<h3>9. Patterns &amp; growth</h3>
+<ul>
+<li>A modest weekly view:</li>
+<li>sleep per day</li>
+<li>formula per day</li>
+<li>new foods</li>
+<li>"gas 5 times on Brightstart, once since switching", with the switch date on the chart</li>
+<li><strong>No confidence percentages.</strong> I removed them because they suggest medical certainty the app doesn't have.</li>
+<li><strong>Sharing the load</strong> (parents only): who did the night wake-ups.</li>
+<li><strong>A PDF report for the doctor.</strong></li>
+<li><strong>Growth</strong>: weight, length and head from doctor visits, and a weight chart. No percentile chart is drawn by default.</li>
+<li><strong>Milestones</strong>: kept as memories with photos, not as a checklist to pass or fail.</li>
+</ul>
+<h3>10. You &amp; settings</h3>
+<ul>
+<li>Appearance (light, dark, match phone), Simple view, units (ml · kg · °C, or imperial).</li>
+<li><strong>Daily words: Off / Encouragement / Scripture</strong>, per person and seen only by that person. This keeps what the founder built for his own family (the verses, the blessings, the breathing card) without pushing it on a sitter or on families who don't want it.</li>
+<li>Notifications: the 3-hour alert goes to <strong>whoever has the child</strong>, plus quiet hours.</li>
+<li>Data: export everything, doctor report, where your data lives, delete the family.</li>
+</ul>
+<h2>How a person moves through it</h2>
+<p><strong>Bottom tabs:</strong> Today · Care Sheet · <strong>+</strong> (log) · Lists · Family. "You" opens from the avatar on Today. Patterns opens from Today and Growth from the child's name. Ask Aliyah opens from the spark button on Today and on the Care Sheet.</p>
+<p>Simple view (for grandparents and sitters) has three tabs: <strong>Tonight · Care Sheet · Ask Aliyah</strong>.</p>
+<p>The main paths in the mockup:
+1. <strong>Setup</strong>: Welcome → Your family → Today. A joining grandparent goes Invite → Joining → Rosa's Simple view.
+2. <strong>Normal day</strong>: Today → + → Tummy &amp; skin. That marks yogurt melts as Watch, and the change appears on Today, in Foods and in the handoff.
+3. <strong>Night out</strong>: Today's shift card → Handoff → Start Rosa's shift → Rosa's view → Bottle → Asleep → Dana's lock screen → Handback.
+4. <strong>Brand-locked shopping</strong>: Care Sheet → Formula → On Groceries → Lists.
+5. <strong>Sharing</strong>: Family → Rosa → switches. Family → Invite → one-evening sitter.</p>
+<h2>What I left out or changed, and why</h2>
+<ul>
+<li><strong>A public "community" of strangers: left out.</strong> the founder said "community", but his examples are all about a private family circle: grandma, the other parent, a sitter. A public forum brings moderation, safety and app-store review problems a 2027 launch doesn't need. The empty "Community Chat" button became <strong>Family</strong>.</li>
+<li><strong>General chat: left out.</strong> Every family already has a group chat. Aliyah has notes to a parent, comments on entries, and the handoff note, all tied to the child.</li>
+<li><strong>Per-entry permissions: left out.</strong> Switches are per area. Per-entry settings get confusing quickly, and a wrong one could hide something important.</li>
+<li><strong>Woofie and Luna: dropped</strong>, as the founder asked. The companion is Aliyah, shown as a simple mark. A mascot could come back later as an optional theme.</li>
+<li><strong>Faith content: kept, as an opt-in per person</strong>, not built into the app's voice.</li>
+<li><strong>"Mood"</strong>: the old version didn't say whose mood it was. The baby's discomfort goes under Tummy &amp; skin. The parent's wellbeing appears as the "For you" line and the sharing-the-load card, not as a log entry.</li>
+<li><strong>Insights with confidence figures and "Take Action" buttons: replaced</strong> by plain counts and dates, plus a doctor report.</li>
+<li><strong>"Smart predictions": replaced</strong> by the Up next strip from a sleep plan the parents can see and edit, which is more honest than a prediction.</li>
+<li><strong>The 3-hour "not fed" alert: kept, but it goes to whoever is caring for the child</strong>, not always to one parent's phone.</li>
+<li><strong>Breathing card: not drawn.</strong> It could sit under "For you". It isn't central enough to take up a screen in the mockup.</li>
+<li><strong>Multiple children</strong>: designed in (child switcher on Today, "Add a child") but not drawn in detail.</li>
+</ul>
+<h2>Things the build will need (not drawn)</h2>
+<ul>
+<li><strong>Accounts and sync</strong> are the foundation. Sign in with Apple, Google or email. Work offline first, sync when there's signal, and resolve conflicts per entry. Timers need a single shared record.</li>
+<li><strong>Privacy</strong>: this is a child's health record. It needs:</li>
+<li>encryption on the phone and in transit</li>
+<li>a stated region where the data is stored</li>
+<li>export, deletion and an activity log</li>
+<li>the privacy labels both stores ask for</li>
+<li>no ads and no selling of data, ever</li>
+<li><strong>Web link for caregivers without the app</strong>: a small web page showing the Care Sheet and the handoff, with access that expires.</li>
+<li><strong>Pricing suggestion</strong>: keep safety features free, always: Care Sheet, medicines, emergency card and handoff. Charge a family subscription for things like more than about four members, the doctor reports, photo storage and unlimited history.</li>
+<li><strong>Suggested build order for stage one</strong>:
+  1. accounts, sync, and the family with roles and switches
+  2. logging and Today
+  3. Care Sheet with always-shared items, medicine guard, emergency card
+  4. handoff, handback and Simple view
+  5. lists
+  6. patterns, the doctor report, then Ask Aliyah</li>
+</ul>
+<h2>Open questions for the founder</h2>
+<ul>
+<li>Data region and backend (Firebase, Supabase or his own server). This affects the privacy wording on the You screen.</li>
+<li>Whether Ask Aliyah ships in 1.0 or after launch. It's the feature with the most risk around medical answers.</li>
+<li>Whether the mascot comes back later as an optional theme.</li>
+<li>Pricing, and whether caregivers using the web link count as members.</li>
+</ul></main>
+</body>
+</html>
